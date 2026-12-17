@@ -1,0 +1,158 @@
+
+--- PAGE 1 ---
+AWS RI/SP Savings & Billing Discount
+Model – Meeting Notes
+1. Project Overview
+Develop a web application based on PLB billing discount model a AWS cost
+optimisation and savings recommendation solution using AWS public APIs.
+The solution will allow sales personnel to upload customer billing reports, generate
+potential savings recommendations, review the recommendations, and share customer-
+facing reports.
+Development approach: Spec-Driven Development.
+2. Savings Calculation – Key Variables
+The solution will use configurable variables to determine the percentage of workload
+eligible for Reserved Instances (RI) and Savings Plans (SP).
+Variable Default value
+Workload percentage moved to 80%(Max threshold) above this needs
+RI/SP special flag for admin approval
+1-year commitment percentage 50%
+3-year commitment percentage 50%
+● Sales personnel may modify the values through web app.
+● The system must retain the original recommended values and the modified
+values for audit and approval purposes.
+3. Customer-Facing Report
+Report persona: End Customer
+The report should provide a clear view of the customer's existing AWS expenditure,
+potential savings, and cost optimisation opportunities and will contain existing bill ,
+potential savings , cost optimisation (2nd part) - reource level detailed breakdown in
+appendix like ec2 - linux , ec2 - windows , rds - sql , windows + Ec2 + sql
+A.Table
+
+--- PAGE 2 ---
+The table should include:
+● Instance/resource details
+● On-Demand pricing
+● 1-year RI/SP pricing
+● 3-year RI/SP pricing
+● Current RI/SP commitments
+● Potential savings with 1-year commitment
+● Potential savings with 3-year commitment
+● Recommended plan(will be presented as a button which can be changed via
+click, default recommended will be highlighted)
+■ On-Demand
+■ 1-year RI/SP
+■ 3-year RI/SP
+● Projected savings
+● Net customer savings
+● Additional remarks
+If a client using t,m or c series then we can suggest the plan accordingly because he
+can switch in between these families, if r and g or any other series where we can switch
+easily we can suggest the plan
+at the end a total of
+total saving to customer
+before saving bill
+after saving bill
+B. Cost and savings summary
+The report should clearly present:
+1. Total savings to the customer.
+2. Bill before savings.
+3. Projected bill after savings.
+4. Additional cost optimisation opportunities.
+C. Report segregation
+Reports should support the following views:
+● Region-wise segregation.
+
+--- PAGE 3 ---
+● Consolidated view across regions.
+● Resource/service-level breakdown.
+Resource categories:
+● EC2 – Linux
+● EC2 – Windows
+● RDS – SQL
+● Consolidated view of Windows, EC2 and SQL resources.
+A detailed resource-level breakdown should also be included in the report appendix.
+4. Internal Approval Report
+Phase 2
+A separate internal report will be generated for approval purposes.
+Approval workflow:
+● Sales personnel generate and save the recommendations.
+● An administrator reviews the recommendations and modified variables.
+● Superadmins (approver) reviews the workload allocation and commitment
+assumptions.
+● Approval is provided before the recommendations are finalised.
+The approval report must capture:
+● Percentage of workload moved to RI/SP.
+● 1-year allocation percentage (50%).
+● 3-year allocation percentage (50%).
+● Original system-recommended values.
+● Changes made by the sales team through web app.
+● User/person responsible for each modification.
+● Final approved recommendations.
+Access control:
+● Three administrators will have administrative access.
+● Approval reports will be accessible to authorised reviewers.
+5. MVP Scope – Phase 1
+
+--- PAGE 4 ---
+The initial MVP will cover the following workflow:
+1. Salesperson logins to the web app.
+2. Salesperson uploads customer billing report.
+3. System processes the report and retrieves pricing/recommendation data using
+AWS public APIs.
+4. Generate savings recommendations for On-Demand, 1-year RI/SP and 3-year
+RI/SP(calculated using AWS public apis)
+5. Salesperson reviews recommendations and can save and modify the generated
+report.
+6. Generate customer-facing report
+AWS APIs will be used to retrieve the relevant pricing and commitment information,
+including 1-year and 3-year Savings Plans recommendations.
+Only the salesperson working on thee particular client can view their reports. (need to
+verify how will we know which sales person is working on which client)
+6. Future Enhancements – Phase 2
+AI-powered chatbot for sales personnel
+Integrate an AI chatbot to help sales personnel safely modify discounts and
+recommendation parameters.
+Expected capabilities:
+● Assist sales personnel in understanding discount structures.
+● Allow controlled modifications to discount values.
+● Validate changes against predefined business rules.
+● Prevent unsafe or unauthorised discount modifications.
+● Maintain an audit trail of changes.
+Approval and administration module
+● Separate internal approval report.
+● Admin review and approval workflow.
+● Tracking of who made changes.
+● Tracking of original versus modified recommendations.
+7. Additional Technical / Business Considerations
+Commitment family grouping
+● T, M and C instance families can be grouped under a common 3-year
+
+--- PAGE 5 ---
+commitment family.
+● R and G instance families require separate consideration.
+Recommendation reset
+Provide a Reset to Recommendations option so sales personnel can revert modified
+values to the system-generated recommendations.
+8. Consolidated Requirements & Open Points
+Area Requirement / Decision
+Development Spec-driven development
+Input Customer billing report
+Data source AWS public APIs
+Commitment
+1-year and 3-year RI/SP
+options
+Review, modify and save
+Sales access
+recommendations
+Customer report Existing bill, projected bill and savings
+Internal report Approval report – Phase 2
+Admin access 3 administrators
+AI chatbot Phase 2
+Reset functionality Reset to Recommendations
+Track changes made by sales
+Auditability
+personnel
+Items requiring further clarification:
+Overall objective: Build a solution that helps sales personnel generate reliable AWS cost
+optimisation recommendations, quantify customer savings, and eventually introduce
+controlled discount management with an administrative approval mechanism.

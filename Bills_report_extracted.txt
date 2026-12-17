@@ -1,0 +1,1130 @@
+
+--- PAGE 1 ---
+Billingperiod AccountID Billstatus Billissued Dateprinted
+Oct1-Oct31,2026 Issued Nov1,2026 Nov25,2026
+AWS bill summary
+Serviceprovider Totalininvoicecurrency TotalinUSD
+Amazon Web Services EMEA SARL USD 13,914.24 USD 13,914.24
+AmazonWebServicesEMEASARL-Marketplace USD 0.00 USD 0.00
+Grand total: USD 13,914.24
+Payment information (2) Total received payments USD 13,914.24
+Serviceprovider Charge Document InvoiceID Payment Received TotalinUSD
+type type status
+Amazon Web Services EMEA SARL Usage Invoice Received 11/02/2026 USD 13,914.24
+AmazonWebServicesEMEASARL- Usage Invoice Waived 11/01/2026 USD0.00
+Marketplace
+Highest cost by service provider
+AmazonWebServicesEMEASARL
+Highestservicespend
+Servicename ElasticComputeCloud
+Highestservicespend USD 9,231.18
+Trendcomparedtopriormonth 32.0%
+HighestAWSRegionspend
+Regionname AsiaPacific(Singapore)
+HighestAWSRegionspend USD 12,780.96
+Trendcomparedtopriormonth 5.9%
+AmazonWebServicesEMEASARL- Marketplace
+Highestservicespend
+Servicename FortinetFortiGateVMNext-GenerationFirewall|NetworkSecurity(soldbyFortinet,Inc.)
+Highestservicespend USD0.00
+Trendcomparedtopriormonth Nodata
+HighestAWSRegionspend
+Regionname AsiaPacific(Singapore)
+HighestAWSRegionspend USD0.00
+Trendcomparedtopriormonth Nodata
+Charges by service
+
+--- PAGE 2 ---
+AmazonWebServicesEMEASARL (21) Totalpre-tax USD13,251.66
+Description UsageQuantity AmountinUSD
+ElasticComputeCloud USD9,231.18
+AsiaPacific(Mumbai) USD421.09
+EBS USD421.09
+$0.05perGB-Monthofsnapshotdatastored-AsiaPacific(Mumbai) 8,421.762 GB-Month USD421.09
+AsiaPacific(Singapore) USD8,810.09
+AmazonElasticComputeCloudNatGateway USD58.82
+$0.059perGBDataProcessedbyNATGateways 253.032GB USD14.93
+$0.059perNATGatewayHour 744Hrs USD43.90
+AmazonElasticComputeCloudrunningLinux/UNIX USD5,994.78
+$0.0118perOnDemandLinuxt3a.microInstanceHour 743.883Hrs USD8.78
+$0.0132perOnDemandLinuxt3.microInstanceHour 17.459Hrs USD0.23
+$0.0236perOnDemandLinuxt3a.smallInstanceHour 1,130.691Hrs USD26.68
+$0.0472perOnDemandLinuxt3a.mediumInstanceHour 4,908.146Hrs USD231.66
+$0.0528perOnDemandLinuxt3.mediumInstanceHour 744Hrs USD39.28
+$0.0944perOnDemandLinuxt3a.largeInstanceHour 2,107.962Hrs USD198.99
+$0.12perOnDemandLinuxm5.largeInstanceHour 744Hrs USD89.28
+$0.136perOnDemandLinuxr5a.largeInstanceHour 744Hrs USD101.18
+$0.176perOnDemandLinuxc5a.xlargeInstanceHour 1,093.43Hrs USD192.44
+$0.1888perOnDemandLinuxt3a.xlargeInstanceHour 2,544.162Hrs USD480.34
+$0.272perOnDemandLinuxr5a.xlargeInstanceHour 1,361.367Hrs USD370.29
+$0.352perOnDemandLinuxc5a.2xlargeInstanceHour 1,393.034Hrs USD490.35
+$0.3776perOnDemandLinuxt3a.2xlargeInstanceHour 483.99Hrs USD182.75
+$0.404perOnDemandLinuxc5ad.2xlargeInstanceHour 494.23Hrs USD199.67
+$0.704perOnDemandLinuxc5a.4xlargeInstanceHour 1,488Hrs USD1,047.55
+$0.736perOnDemandLinuxg4dn.xlargeInstanceHour 42.19Hrs USD31.05
+$1.408perOnDemandLinuxc5a.8xlargeInstanceHour 742.375Hrs USD1,045.26
+$3.8395perOnDemandLinuxg5g.16xlargeInstanceHour 327.9Hrs USD1,258.97
+AmazonElasticComputeCloudrunningWindows USD678.28
+$0.0656perOnDemandWindowst3a.mediumInstanceHour 671.547Hrs USD44.05
+$0.122perOnDemandWindowst3a.largeInstanceHour 811.838Hrs USD99.04
+$0.228perOnDemandWindowsr5a.largeInstanceHour 618.547Hrs USD141.03
+$0.2624perOnDemandWindowst3a.xlargeInstanceHour 481.364Hrs USD126.31
+$0.36perOnDemandWindowsc5a.xlargeInstanceHour 744Hrs USD267.84
+AmazonElasticComputeCloudrunningWindowsandSQLServerStandard USD91.82
+$0.708perOnDemandWindowswithSQLStdr5a.largeInstanceHour 129.695Hrs USD91.82
+AmazonElasticComputeCloudT3ACPUCredits USD32.11
+$0.05pervCPU-HourofT3ACPUCredits 642.286vCPU-Hours USD32.11
+AmazonElasticComputeCloudWindowsT3ACPUCredits USD0.00
+$0.096pervCPU-HourofT3ACPUCredits 0.009vCPU-Hours USD0.00
+EBS USD1,954.27
+$0.00for1580Mbpsperc5a.4xlargeinstance-hour(orpartialhour) 1,488Hrs USD0.00
+$0.00for175Mbpspert3a.smallinstance-hour(orpartialhour) 1,126.731Hrs USD0.00
+$0.00for19000Mbpsperg5g.16xlargeinstance-hour(orpartialhour) 327.9Hrs USD0.00
+$0.00for3170Mbpsperc5a.8xlargeinstance-hour(orpartialhour) 743Hrs USD0.00
+$0.00for347Mbpspert3.mediuminstance-hour(orpartialhour) 743Hrs USD0.00
+$0.00for347Mbpspert3a.mediuminstance-hour(orpartialhour) 5,572.063Hrs USD0.00
+$0.00for3500Mbpsperg4dn.xlargeinstance-hour(orpartialhour) 42.19Hrs USD0.00
+$0.00for400Mbpsperc5a.xlargeinstance-hour(orpartialhour) 1,837.197Hrs USD0.00
+$0.00for480Mbpsperm5.largeinstance-hour(orpartialhour) 743Hrs USD0.00
+$0.00for480Mbpsperr5a.largeinstance-hour(orpartialhour) 1,491.969Hrs USD0.00
+$0.00for695Mbpspert3a.2xlargeinstance-hour(orpartialhour) 483.461Hrs USD0.00
+$0.00for695Mbpspert3a.largeinstance-hour(orpartialhour) 2,582.489Hrs USD0.00
+$0.00for695Mbpspert3a.xlargeinstance-hour(orpartialhour) 3,018.965Hrs USD0.00
+$0.00for800Mbpsperc5a.2xlargeinstance-hour(orpartialhour) 1,393.034Hrs USD0.00
+$0.00for800Mbpsperc5ad.2xlargeinstance-hour(orpartialhour) 494.23Hrs USD0.00
+$0.00for800Mbpsperr5a.xlargeinstance-hour(orpartialhour) 1,360.723Hrs USD0.00
+$0.00for87Mbpspert3.microinstance-hour(orpartialhour) 16.64Hrs USD0.00
+$0.00for87Mbpspert3a.microinstance-hour(orpartialhour) 743.797Hrs USD0.00
+$0.048perprovisionedMiBps-monthofgp3-AsiaPacific(Singapore) 0.137 GiBps-mo USD6.72
+$0.05perGB-Monthofsnapshotdatastored-AsiaPacific(Singapore) 24,687.133 GB-Month USD1,234.36
+$0.096perGB-monthofGeneralPurpose(gp3)provisionedstorage-AsiaPacific 7,429.059 GB-Month USD713.19
+(Singapore)
+DataTransfer USD1,823.59
+AsiaPacific(Mumbai) USD0.00
+AWSDataTransferAPS3-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Mumbai)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferAPS3-APS1-AWS-Out-Bytes USD0.00
+$0.086perGB-AsiaPacific(Mumbai)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0.002GB USD0.00
+$0.1093perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+AsiaPacific(Osaka) USD0.00
+AWSDataTransferAPN3-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Osaka)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferAPN3-APS1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Osaka)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.114perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+AsiaPacific(Seoul) USD0.00
+AWSDataTransferAPN2-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Seoul)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferAPN2-APS1-AWS-Out-Bytes USD0.00
+$0.080perGB-AsiaPacific(Seoul)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+
+--- PAGE 3 ---
+Description UsageQuantity AmountinUSD
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.000perGB-datatransferoutunderthemonthlyglobalfreetier 0GB USD0.00
+AsiaPacific(Singapore) USD1,823.51
+AWSDataTransferAPS1-AFS1-AWS-In-Bytes USD0.00
+USD0.0perGBforAPS1-AWS-In-BytesinAfrica(CapeTown) 0GB USD0.00
+AWSDataTransferAPS1-AFS1-AWS-Out-Bytes USD0.00
+USD0.09perGBforEUN1-AWS-Out-BytesinAfrica(CapeTown) 0GB USD0.00
+AWSDataTransferAPS1-AKL1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromNewZealand(Auckland) 0GB USD0.00
+AWSDataTransferAPS1-AKL1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoNewZealand(Auckland) 0GB USD0.00
+AWSDataTransferAPS1-APE1-AWS-In-Bytes USD0.00
+$0.0perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(HongKong) 0.042GB USD0.00
+AWSDataTransferAPS1-APE1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(HongKong) 0.042GB USD0.00
+AWSDataTransferAPS1-APE2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Taipei) 0.028GB USD0.00
+AWSDataTransferAPS1-APE2-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Taipei) 0.028GB USD0.00
+AWSDataTransferAPS1-APN1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Tokyo) 0.046GB USD0.00
+AWSDataTransferAPS1-APN1-AWS-Out-Bytes USD0.01
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Tokyo) 0.062GB USD0.01
+AWSDataTransferAPS1-APN2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Seoul) 0.045GB USD0.00
+AWSDataTransferAPS1-APN2-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Seoul) 0.052GB USD0.00
+AWSDataTransferAPS1-APN3-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Osaka) 0.002GB USD0.00
+AWSDataTransferAPS1-APN3-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Osaka) 0.001GB USD0.00
+AWSDataTransferAPS1-APS2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Sydney) 0.567GB USD0.00
+AWSDataTransferAPS1-APS2-AWS-Out-Bytes USD0.01
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Sydney) 0.151GB USD0.01
+AWSDataTransferAPS1-APS3-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Mumbai) 4.565GB USD0.00
+AWSDataTransferAPS1-APS3-AWS-Out-Bytes USD875.58
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Mumbai) 9,728.71GB USD875.58
+AWSDataTransferAPS1-APS4-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Jakarta) 0.028GB USD0.00
+AWSDataTransferAPS1-APS4-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Jakarta) 0.028GB USD0.00
+AWSDataTransferAPS1-APS5-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Hyderabad) 0GB USD0.00
+AWSDataTransferAPS1-APS5-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Hyderabad) 0.005GB USD0.00
+AWSDataTransferAPS1-APS6-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Melbourne) 0GB USD0.00
+AWSDataTransferAPS1-APS6-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Melbourne) 0GB USD0.00
+AWSDataTransferAPS1-APS7-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Malaysia) 0.014GB USD0.00
+AWSDataTransferAPS1-APS7-AWS-Out-Bytes USD0.00
+$0.080perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Malaysia) 0.014GB USD0.00
+AWSDataTransferAPS1-APS8-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(NewZealand) 0GB USD0.00
+AWSDataTransferAPS1-APS8-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(NewZealand) 0GB USD0.00
+AWSDataTransferAPS1-APS9-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAsiaPacific(Thailand) 0.028GB USD0.00
+AWSDataTransferAPS1-APS9-AWS-Out-Bytes USD0.00
+$0.08perGB-AsiaPacific(Singapore)datatransfertoAsiaPacific(Thailand) 0.028GB USD0.00
+AWSDataTransferAPS1-ATL1-AWS-In-Bytes USD0.00
+$0perGB-AsiaPacific(Singapore)DataTransfertoUSEast(Atlanta) 0GB USD0.00
+AWSDataTransferAPS1-ATL1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)DataTransferfromUSEast(Atlanta) 0GB USD0.00
+AWSDataTransferAPS1-BUE1-AWS-In-Bytes USD0.00
+$0.0perGB-AsiaPacific(Singapore)datatransferfromArgentina(BuenosAires) 0GB USD0.00
+AWSDataTransferAPS1-BUE1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoArgentina(BuenosAires) 0GB USD0.00
+AWSDataTransferAPS1-CAN1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromCanada(Central) 0.017GB USD0.00
+AWSDataTransferAPS1-CAN1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoCanada(Central) 0.018GB USD0.00
+AWSDataTransferAPS1-CAN2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromCanadaWest(Calgary) 0GB USD0.00
+AWSDataTransferAPS1-CAN2-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoCanadaWest(Calgary) 0.005GB USD0.00
+AWSDataTransferAPS1-CCU1-AWS-In-Bytes USD0.00
+$0.0perGB-AsiaPacific(Singapore)datatransferfromIndia(Kolkata) 0GB USD0.00
+AWSDataTransferAPS1-CCU1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoIndia(Kolkata) 0GB USD0.00
+AWS Data Transfer APS1-CloudFront-In-Bytes USD0.00
+$0.00perGBdatatransferintoAsiaPacific(Singapore)fromCloudFront 228.505GB USD0.00
+AWS Data Transfer APS1-CloudFront-Out-Bytes USD0.00
+$0.00perGBdatatransferoutofAsiaPacific(Singapore)toCloudFront 0.77GB USD0.00
+AWSDataTransferAPS1-DEL1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromIndia(Delhi) 0GB USD0.00
+AWSDataTransferAPS1-DEL1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoIndia(Delhi) 0GB USD0.00
+AWSDataTransferAPS1-EU-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromEU(Ireland) 0.043GB USD0.00
+
+--- PAGE 4 ---
+Description UsageQuantity AmountinUSD
+AWSDataTransferAPS1-EU-AWS-Out-Bytes USD0.01
+$0.09perGB-AsiaPacific(Singapore)datatransfertoEU(Ireland) 0.056GB USD0.01
+AWSDataTransferAPS1-EUC1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromEU(Germany) 0.048GB USD0.00
+AWSDataTransferAPS1-EUC1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoEU(Germany) 0.052GB USD0.00
+AWSDataTransferAPS1-EUC2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromEurope(Zurich) 0GB USD0.00
+AWSDataTransferAPS1-EUC2-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoEurope(Zurich) 0.027GB USD0.00
+AWSDataTransferAPS1-EUN1-AWS-In-Bytes USD0.00
+USD0.0perGBforEUN1-AWS-In-BytesinEU(Stockholm) 0.049GB USD0.00
+AWSDataTransferAPS1-EUN1-AWS-Out-Bytes USD0.00
+USD0.09perGBforEUN1-AWS-Out-BytesinEU(Stockholm) 0.035GB USD0.00
+AWSDataTransferAPS1-EUS1-AWS-In-Bytes USD0.00
+USD0perGBforAPS1-EUS1-AWS-In-BytesinEU(Milan) 0.028GB USD0.00
+AWSDataTransferAPS1-EUS1-AWS-Out-Bytes USD0.00
+USD0.09perGBforAPS1-EUS1-AWS-Out-BytesinEU(Milan) 0.028GB USD0.00
+AWSDataTransferAPS1-EUS2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromEurope(Spain) 0GB USD0.00
+AWSDataTransferAPS1-EUS2-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoEurope(Spain) 0.001GB USD0.00
+AWSDataTransferAPS1-EUW2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromEU(London) 0.046GB USD0.00
+AWSDataTransferAPS1-EUW2-AWS-Out-Bytes USD0.01
+$0.09perGB-AsiaPacific(Singapore)datatransfertoEU(London) 0.057GB USD0.01
+AWSDataTransferAPS1-EUW3-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromEU(Paris) 0.032GB USD0.00
+AWSDataTransferAPS1-EUW3-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoEU(Paris) 0.029GB USD0.00
+AWSDataTransferAPS1-HAM1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromGermany(Hamburg) 0GB USD0.00
+AWSDataTransferAPS1-HAM1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoGermany(Hamburg) 0GB USD0.00
+AWSDataTransferAPS1-IAH1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSEast(Houston) 0GB USD0.00
+AWSDataTransferAPS1-IAH1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSEast(Houston) 0GB USD0.00
+AWSDataTransferAPS1-ILC1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromIsrael(TelAviv) 0GB USD0.00
+AWSDataTransferAPS1-ILC1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoIsrael(TelAviv) 0GB USD0.00
+AWSDataTransferAPS1-LAX1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSWest(LosAngeles) 0GB USD0.00
+AWSDataTransferAPS1-LAX1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSWest(LosAngeles) 0GB USD0.00
+AWSDataTransferAPS1-LIM1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromPeru(Lima) 0GB USD0.00
+AWSDataTransferAPS1-LIM1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoPeru(Lima) 0GB USD0.00
+AWSDataTransferAPS1-LOS1-AWS-In-Bytes USD0.00
+$0.000perGB-AsiaPacific(Singapore)datatransferfromNigeria(Lagos) 0GB USD0.00
+AWSDataTransferAPS1-LOS1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoNigeria(Lagos) 0GB USD0.00
+AWSDataTransferAPS1-MNL1-AWS-In-Bytes USD0.00
+$0.0perGB-AsiaPacific(Singapore)datatransferfromPhilippines(Manila) 0GB USD0.00
+AWSDataTransferAPS1-MNL1-AWS-Out-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransfertoPhilippines(Manila) 0GB USD0.00
+AWSDataTransferAPS1-MSP1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSEast 0GB USD0.00
+AWSDataTransferAPS1-MSP1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSEast 0GB USD0.00
+AWSDataTransferAPS1-MXC1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromMexico(Central) 0.014GB USD0.00
+AWSDataTransferAPS1-MXC1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoMexico(Central) 0.014GB USD0.00
+AWSDataTransferAPS1-NYC1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSEast 0GB USD0.00
+AWSDataTransferAPS1-NYC1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSEast 0.004GB USD0.00
+AWSDataTransferAPS1-PDX1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSWest(Portland) 0GB USD0.00
+AWSDataTransferAPS1-PDX1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSWest(Portland) 0GB USD0.00
+AWSDataTransferAPS1-PER1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAustralia(Perth) 0GB USD0.00
+AWSDataTransferAPS1-PER1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAustralia(Perth) 0GB USD0.00
+AWSDataTransferAPS1-PHL1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSEast(Philadelphia) 0GB USD0.00
+AWSDataTransferAPS1-PHL1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSEast(Philadelphia) 0GB USD0.00
+AWSDataTransferAPS1-PHX1-AWS-In-Bytes USD0.00
+$0perGB-AsiaPacific(Singapore)DataTransfertoUSWest(Phoenix) 0GB USD0.00
+AWSDataTransferAPS1-PHX1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)DataTransferfromUSWest(Phoenix) 0GB USD0.00
+AWSDataTransferAPS1-QRO1-AWS-In-Bytes USD0.00
+$0.000perGB-AsiaPacific(Singapore)datatransferfromMexico(Queretaro) 0GB USD0.00
+AWSDataTransferAPS1-QRO1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoMexico(Queretaro) 0GB USD0.00
+AWSDataTransferAPS1-SAE1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromSouthAmerica(SaoPaulo) 0.044GB USD0.00
+AWSDataTransferAPS1-SAE1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoSouthAmerica(SaoPaulo) 0.043GB USD0.00
+
+--- PAGE 5 ---
+Description UsageQuantity AmountinUSD
+AWSDataTransferAPS1-SCL1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromChile(Santiago) 0GB USD0.00
+AWSDataTransferAPS1-SCL1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoChile(Santiago) 0GB USD0.00
+AWSDataTransferAPS1-SEA1-AWS-In-Bytes USD0.00
+$0perGB-AsiaPacific(Singapore)DataTransfertoUSWest(Seattle) 0GB USD0.00
+AWSDataTransferAPS1-SEA1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)DataTransferfromUSWest(Seattle) 0GB USD0.00
+AWSDataTransferAPS1-TPE1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromTaiwan(Taipei) 0GB USD0.00
+AWSDataTransferAPS1-TPE1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoTaiwan(Taipei) 0GB USD0.00
+AWSDataTransferAPS1-UGW1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromAWSGovCloud(US) 0GB USD0.00
+AWSDataTransferAPS1-UGW1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoAWSGovCloud(US) 0GB USD0.00
+AWSDataTransferAPS1-USE1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSEast(NorthernVirginia) 6.003GB USD0.00
+AWSDataTransferAPS1-USE1-AWS-Out-Bytes USD10.61
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSEast(NorthernVirginia) 117.938GB USD10.61
+AWSDataTransferAPS1-USE2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSEast(Ohio) 0.118GB USD0.00
+AWSDataTransferAPS1-USE2-AWS-Out-Bytes USD0.03
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSEast(Ohio) 0.295GB USD0.03
+AWSDataTransferAPS1-USW1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSWest(NorthernCalifornia) 0.031GB USD0.00
+AWSDataTransferAPS1-USW1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSWest(NorthernCalifornia) 0.037GB USD0.00
+AWSDataTransferAPS1-USW2-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromUSWest(Oregon) 0.365GB USD0.00
+AWSDataTransferAPS1-USW2-AWS-Out-Bytes USD0.02
+$0.09perGB-AsiaPacific(Singapore)datatransfertoUSWest(Oregon) 0.267GB USD0.02
+AWSDataTransferAPS1-WAW1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)datatransferfromPoland(Warsaw) 0GB USD0.00
+AWSDataTransferAPS1-WAW1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Singapore)datatransfertoPoland(Warsaw) 0GB USD0.00
+Bandwidth USD937.19
+$0.000perGB-datatransferinpermonth 7,405.855GB USD0.00
+$0.000perGB-datatransferoutunderthemonthlyglobalfreetier 100GB USD0.00
+$0.000perGB-regionaldatatransferunderthemonthlyglobalfreetier 1GB USD0.00
+$0.010perGB-regionaldatatransfer-in/out/betweenEC2AZsorusingelasticIPsorELB 33,704.585 GB USD337.05
+$0.120perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 5,001.16GB USD600.14
+USD0.0perGB forAPS1-DataTransfer-AZ-In-Bytes 0.033GB USD0.00
+USD0.0 per GB for APS1-DataTransfer-AZ-Out-Bytes 0.008GB USD0.00
+AsiaPacific(Sydney) USD0.00
+AWSDataTransferAPS2-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Sydney)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferAPS2-APS1-AWS-Out-Bytes USD0.00
+$0.098perGB-AsiaPacific(Sydney)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.114perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+AsiaPacific(Tokyo) USD0.00
+AWSDataTransferAPN1-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Tokyo)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferAPN1-APS1-AWS-Out-Bytes USD0.00
+$0.09perGB-AsiaPacific(Tokyo)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.114perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+Canada(Central) USD0.00
+AWSDataTransferCAN1-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-Canada(Central)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferCAN1-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-Canada(Central)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+Europe(Frankfurt) USD0.00
+AWSDataTransferEUC1-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-EU(Germany)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferEUC1-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-EU(Germany)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+Europe(Ireland) USD0.00
+AWSDataTransferEU-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-EU(Ireland)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferEU-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-EU(Ireland)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+Europe(London) USD0.00
+AWSDataTransferEUW2-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-EU(London)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferEUW2-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-EU(London)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+
+--- PAGE 6 ---
+Description UsageQuantity AmountinUSD
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+Europe(Paris) USD0.00
+AWSDataTransferEUW3-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-EU(Paris)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferEUW3-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-EU(Paris)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+Europe(Stockholm) USD0.00
+AWSDataTransferEUN1-APS1-AWS-In-Bytes USD0.00
+USD0.0perGBforAPS1-AWS-In-BytesinEU(Stockholm) 0GB USD0.00
+AWSDataTransferEUN1-APS1-AWS-Out-Bytes USD0.00
+USD0.02perGBforAPS1-AWS-Out-BytesinEU(Stockholm) 0GB USD0.00
+Bandwidth USD0.00
+USD0.0perGBforDataTransfer-In-BytesinEU(Stockholm) 0GB USD0.00
+USD0.09perGBforDataTransfer-Out-BytesinEU(Stockholm) 0GB USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+AWSDataTransferSAE1-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-SouthAmerica(SaoPaulo)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferSAE1-APS1-AWS-Out-Bytes USD0.00
+$0.138perGB-SouthAmerica(SaoPaulo)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.000perGB-datatransferoutunderthemonthlyglobalfreetier 0GB USD0.00
+USEast(N.Virginia) USD0.09
+AWSDataTransferUSE1-APN1-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoAsiaPacific(Tokyo) 0GB USD0.00
+AWSDataTransferUSE1-APN3-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoAsiaPacific(Osaka) 0GB USD0.00
+AWSDataTransferUSE1-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-USEast(NorthernVirginia)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferUSE1-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoAsiaPacific(Singapore) 0.06GB USD0.00
+AWSDataTransferUSE1-APS2-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoAsiaPacific(Sydney) 0GB USD0.00
+AWSDataTransferUSE1-APS3-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoAsiaPacific(Mumbai) 0GB USD0.00
+AWSDataTransferUSE1-CAN1-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoCanada(Central) 0GB USD0.00
+AWSDataTransferUSE1-EU-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoEU(Ireland) 0GB USD0.00
+AWSDataTransferUSE1-EUW2-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoEU(London) 0GB USD0.00
+AWSDataTransferUSE1-EUW3-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(NorthernVirginia)datatransfertoEU(Paris) 0GB USD0.00
+AWSDataTransferUSE1-USE2-AWS-Out-Bytes USD0.00
+$0.01perGB-USEast(NorthernVirginia)datatransfertoUSEast(Ohio) 0GB USD0.00
+Bandwidth USD0.09
+$0.000perGB-datatransferinpermonth 0.044GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0.952GB USD0.09
+USEast(Ohio) USD0.00
+AWSDataTransferUSE2-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-USEast(Ohio)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferUSE2-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-USEast(Ohio)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+USWest(N.California) USD0.00
+AWSDataTransferUSW1-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-USWest(NorthernCalifornia)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferUSW1-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-USWest(NorthernCalifornia)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+USWest(Oregon) USD0.00
+AWSDataTransferUSW2-APS1-AWS-In-Bytes USD0.00
+$0.00perGB-USWest(Oregon)datatransferfromAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferUSW2-APS1-AWS-Out-Bytes USD0.00
+$0.02perGB-USWest(Oregon)datatransfertoAsiaPacific(Singapore) 0GB USD0.00
+AWSDataTransferUSW2-USE1-AWS-Out-Bytes USD0.00
+$0.02perGB-USWest(Oregon)datatransfertoUSEast(NorthernVirginia) 0GB USD0.00
+Bandwidth USD0.00
+$0.000perGB-datatransferinpermonth 0GB USD0.00
+$0.090perGB-first10TB/monthdatatransferoutbeyondtheglobalfreetier 0GB USD0.00
+SimpleStorageService USD1,369.73
+AsiaPacific(Mumbai) USD2.91
+Amazon Simple Storage Service APS3-Requests-Tier1 USD0.00
+$0.005per1,000PUT,COPY,POST,orLISTrequests 236Requests USD0.00
+Amazon Simple Storage Service APS3-Requests-Tier2 USD0.00
+$0.004per10,000GETandallotherrequests 883Requests USD0.00
+Amazon Simple Storage Service APS3-TimedStorage-ByteHrs USD2.91
+$0.025perGB-first50TB/monthofstorageused 116.402GB-Month USD2.91
+Amazon Simple Storage Service APS3-TimedStorage-GIR-SmObjects USD0.00
+$0.005perGB-Monthofstorageusedforsmallobjects 0GB-Month USD0.00
+AsiaPacific(Singapore) USD1,365.61
+
+--- PAGE 7 ---
+Description UsageQuantity AmountinUSD
+AmazonSimpleStorageServiceAPS1-APS1-S3RTC-In-Bytes USD0.00
+$0.00perGB-AsiaPacific(Singapore)DataTransferforReplicationTimeControltoAsia 109.118GB USD0.00
+Pacific(Singapore)
+AmazonSimpleStorageServiceAPS1-APS1-S3RTC-Out-Bytes USD1.64
+$0.015perGB-AsiaPacific(Singapore)DataTransferforReplicationTimeControltoAsia 109.118GB USD1.64
+Pacific(Singapore)
+AmazonSimple Storage Service APS1-EarlyDelete-GIR USD0.00
+$0.005perGB-Monthproratedforobjectsdeletedoroverwrittenbefore90daysinGlacier 0.1GB-Month USD0.00
+InstantRetrieval
+AmazonSimpleStorageService APS1-EarlyDelete-SIA USD0.08
+$0.0138perGB-Monthproratedforobjectsdeletedoroverwrittenbefore30daysin 5.613GB-Month USD0.08
+Standard-InfrequentAccess
+Amazon Simple Storage Service APS1-Inventory-ObjectsListed USD2.19
+$0.0028per1millionobjectslistedinS3Inventory 780,757,390Objects USD2.19
+Amazon Simple Storage Service APS1-Requests-Annotation-Tier1 USD0.00
+$0.005per1,000Tier1AnnotationRequests 29Requests USD0.00
+Amazon Simple Storage Service APS1-Requests-GDA-Tier2 USD0.00
+$0.004per10,000GETandallotherrequestsfromGlacier 11Requests USD0.00
+Amazon Simple Storage Service APS1-Requests-GIR-Tier1 USD0.28
+$0.02per1,000PUT,COPY,POSTorLISTrequeststoGlacierInstantRetrieval 13,830Requests USD0.28
+Amazon Simple Storage Service APS1-Requests-GIR-Tier2 USD1.09
+$0.1per10,000GETandallotherrequeststoGlacierInstantRetrieval 109,105Requests USD1.09
+Amazon Simple Storage Service APS1-Requests-SIA-Tier1 USD2.12
+$0.01per1,000PUT,COPY,POSTorLISTrequeststoStandard-InfrequentAccess 211,618Requests USD2.12
+Amazon Simple Storage Service APS1-Requests-SIA-Tier2 USD0.00
+$0.01per10,000GETandallotherrequeststoStandard-InfrequentAccess 4Requests USD0.00
+Amazon Simple Storage Service APS1-Requests-Tier1 USD74.42
+$0.005per1,000PUT,COPY,POST,orLISTrequests 14,884,372 Requests USD74.42
+Amazon Simple Storage Service APS1-Requests-Tier2 USD1.66
+$0.004per10,000GETandallotherrequests 4,140,149Requests USD1.66
+AmazonSimpleStorageServiceAPS1-Retrieval-GIR USD0.84
+$0.03perGB-flatfeeforallbytesretrievedinGlacierInstantRetrieval 27.842GB USD0.84
+AmazonSimpleStorageServiceAPS1-Retrieval-SIA USD0.00
+$0.01perGB-flatfeeforallbytesretrievedinStandard-InfrequentAccess 0GB USD0.00
+Amazon Simple Storage Service APS1-TimedStorage-ByteHrs USD1,200.00
+$0.025perGB-first50TB/monthofstorageused 47,999.973 GB-Month USD1,200.00
+Amazon Simple Storage Service APS1-TimedStorage-GDA-Staging USD0.05
+$0.023perGB-MonthofstorageusedinGlacierStagingStorage 1.996GB-Month USD0.05
+Amazon Simple Storage Service APS1-TimedStorage-GIR-ByteHrs USD22.38
+$0.005perGB-MonthofstorageusedinGlacierInstantRetrieval 4,476.616 GB-Month USD22.38
+Amazon Simple Storage Service APS1-TimedStorage-GIR-SmObjects USD0.00
+$0.005perGB-Monthofstorageusedforsmallobjects 0.665GB-Month USD0.00
+Amazon Simple Storage Service APS1-TimedStorage-GlacierByteHrs USD20.59
+$0.0045perGB/monthofstorageused-AmazonGlacier 4,576.209 GB-Month USD20.59
+Amazon Simple Storage Service APS1-TimedStorage-GlacierStaging USD0.99
+$0.023perGB-MonthofstorageusedinGlacierStagingStorage 42.969GB-Month USD0.99
+Amazon Simple Storage Service APS1-TimedStorage-SIA-ByteHrs USD32.27
+$0.0138perGB-MonthofstorageusedinStandard-InfrequentAccess 2,338.54 GB-Month USD32.27
+Amazon Simple Storage Service APS1-TimedStorage-SIA-SmObjects USD2.05
+$0.0138perGB-Monthofstorageusedforsmallobjects 148.537GB-Month USD2.05
+AmazonSimpleStorageServiceS3-GDATransition USD0.00
+$0.06per1,000LifecyclerequeststoGlacierDeepArchiveinAsiaPacific(Singapore) 3Requests USD0.00
+AmazonSimpleStorageServiceS3-GIRTransition USD2.97
+$0.02per1,000transitionstoGlacierInstantRetrieval 148,730Requests USD2.97
+AmazonSimpleStorageServiceS3-SIATransition USD0.00
+$0.01per1,000transitionstoStandard-InfrequentAccess 496Requests USD0.00
+AsiaPacific(Sydney) USD0.00
+Amazon Simple Storage Service APS2-Requests-Tier1 USD0.00
+$0.0055per1,000PUT,COPY,POST,orLISTrequests 3Requests USD0.00
+AsiaPacific(Tokyo) USD0.00
+Amazon Simple Storage Service APN1-Requests-Tier1 USD0.00
+$0.0047per1,000PUT,COPY,POST,orLISTrequests 3Requests USD0.00
+Canada(Central) USD0.00
+AmazonSimpleStorageServiceCAN1-Requests-Tier1 USD0.00
+$0.0055per1,000PUT,COPY,POST,orLISTrequests 4Requests USD0.00
+Europe(Frankfurt) USD0.00
+AmazonSimpleStorageServiceEUC1-Requests-Tier1 USD0.00
+$0.0054per1,000PUT,COPY,POST,orLISTrequests 3Requests USD0.00
+Europe(Ireland) USD0.00
+AmazonSimpleStorageServiceEU-Requests-Tier1 USD0.00
+$0.005per1,000PUT,COPY,POST,orLISTrequests 106Requests USD0.00
+AmazonSimpleStorageServiceEU-Requests-Tier2 USD0.00
+$0.004per10,000GETandallotherrequests 21Requests USD0.00
+Europe(London) USD0.00
+Amazon Simple Storage Service EUW2-Requests-Tier1 USD0.00
+$0.0053per1,000PUT,COPY,POST,orLISTrequests 1Requests USD0.00
+Europe(Paris) USD0.00
+Amazon Simple Storage Service EUW3-Requests-Tier1 USD0.00
+$0.0053per1,000PUT,COPY,POST,orLISTrequests 3Requests USD0.00
+Europe(Stockholm) USD0.00
+AmazonSimple Storage Service EUN1-Requests-Tier1 USD0.00
+$0.005per1,000PUT,COPY,POST,orLISTrequests 18Requests USD0.00
+AmazonSimpleStorageServiceEUN1-Vectors-Request-Tier1 USD0.00
+$0.055per1,000Tier1VectorsAPIRequests 2Requests USD0.00
+Global USD0.00
+AmazonSimpleStorageServiceGeneralPurposeBuckets USD0.00
+$0.00perbucket/monthforthefirst2000generalpurposebucketsinyouraccount 3.16Bucket-Mo USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+Amazon Simple Storage Service SAE1-Requests-Tier1 USD0.00
+
+--- PAGE 8 ---
+Description UsageQuantity AmountinUSD
+$0.007per1,000PUT,COPY,POST,orLISTrequests 4Requests USD0.00
+USEast(N.Virginia) USD1.21
+AmazonSimpleStorageServiceAPS1-USE1-S3RTC-In-Bytes USD0.00
+$0.00perGB-USEast(N.Virginia)DataTransferforReplicationTimeControltoAsiaPacific 0.044GB USD0.00
+(Singapore)
+AmazonSimpleStorageServiceRequests-GIR-Tier2 USD0.01
+$0.1per10,000GETandallotherrequeststoGlacierInstantRetrieval 535Requests USD0.01
+AmazonSimpleStorageServiceRequests-Tier1 USD0.04
+$0.005per1,000PUT,COPY,POST,orLISTrequests 7,920Requests USD0.04
+AmazonSimpleStorageServiceRequests-Tier2 USD0.00
+$0.004per10,000GETandallotherrequests 1,783Requests USD0.00
+AmazonSimpleStorageServiceRetrieval-GIR USD0.00
+$0.03perGB-flatfeeforallbytesretrievedinGlacierInstantRetrieval 0.02GB USD0.00
+AmazonSimpleStorageServiceS3-GIRTransition USD0.00
+$0.02per1,000transitionstoGlacierInstantRetrieval 208Requests USD0.00
+AmazonSimpleStorageServiceTimedStorage-ByteHrs USD1.08
+$0.023perGB-first50TB/monthofstorageused 46.881GB-Month USD1.08
+AmazonSimple StorageService TimedStorage-GIR-ByteHrs USD0.08
+$0.004perGB-MonthofstorageusedinGlacierInstantRetrieval 19.144GB-Month USD0.08
+AmazonSimpleStorageServiceUSE1-APS1-S3RTC-Out-Bytes USD0.00
+$0.015perGB-USEast(N.Virginia)DataTransferforReplicationTimeControltoAsia 0.044GB USD0.00
+Pacific(Singapore)
+USEast(Ohio) USD0.00
+Amazon Simple Storage Service USE2-Requests-Tier1 USD0.00
+$0.005per1,000PUT,COPY,POST,orLISTrequests 3Requests USD0.00
+USWest(N.California) USD0.00
+Amazon Simple Storage Service USW1-Requests-Tier1 USD0.00
+$0.0055per1,000PUT,COPY,POST,orLISTrequests 5Requests USD0.00
+USWest(Oregon) USD0.00
+Amazon Simple Storage Service USW2-Requests-Tier1 USD0.00
+$0.005per1,000PUT,COPY,POST,orLISTrequests 4Requests USD0.00
+S3GlacierDeepArchive USD189.93
+AsiaPacific(Singapore) USD189.93
+AmazonS3GlacierDeepArchiveAPS1-EarlyDelete-GDA USD0.00
+$0.002perGB-Monthproratedforobjectsdeletedbefore180daysinGlacierDeepArchive 0.008GB-Month USD0.00
+inAsiaPacific(Singapore)
+AmazonS3GlacierDeepArchiveAPS1-TimedStorage-GDA-ByteHrs USD20.19
+$0.002perGB-MonthforstorageusedinGlacierDeepArchiveinAsiaPacific(Singapore) 10,097.207 GB-Month USD20.19
+AmazonS3GlacierDeepArchiveCompleteMultipartUpload USD1.61
+$0.06per1,000CompleteMultipartUploadrequeststoGlacierDeepArchiveinAsiaPacific 26,875Requests USD1.61
+(Singapore)
+AmazonS3GlacierDeepArchiveInitiateMultipartUpload USD0.13
+$0.005per1,000InitiateMultipartUploadrequestsinAsiaPacific(Singapore) 26,892Requests USD0.13
+AmazonS3GlacierDeepArchivePutObject USD165.30
+$0.06per1,000PutObjectrequeststoGlacierDeepArchiveinAsiaPacific(Singapore) 2,755,074Requests USD165.30
+AmazonS3GlacierDeepArchiveUploadPart USD2.69
+$0.005per1,000UploadPartrequestsinAsiaPacific(Singapore) 537,004Requests USD2.69
+VirtualPrivateCloud USD128.71
+AsiaPacific(Singapore) USD128.71
+AmazonVirtualPrivateCloudAPS1-VpcPeering-In-Bytes USD0.01
+$0.01perGBforAPS1-VpcPeering-In-Bytes 1.481GB USD0.01
+AmazonVirtual Private Cloud APS1-VpcPeering-Out-Bytes USD0.07
+$0.01perGBforAPS1-VpcPeering-Out-Bytes 6.924GB USD0.07
+AmazonVirtualPrivateCloudCreateVpnConnection USD37.20
+$0.05perVPNConnection-Hour 744Hrs USD37.20
+AmazonVirtualPrivateCloudPublicIPv4Addresses USD91.43
+$0.005perIdlepublicIPv4addressperhour 6,646.663Hrs USD33.23
+$0.005perIn-usepublicIPv4addressperhour 11,638.999 Hrs USD58.19
+CloudWatch USD120.85
+AsiaPacific(Mumbai) USD0.00
+AmazonCloudWatch APS3-TimedStorage-ByteHrs USD0.00
+$0.03perGB-mooflogstorage-AsiaPacific(Mumbai) 0.002GB-Month USD0.00
+First5GB-mopermonthoflogsstorageisfree. 0GB-Month USD0.00
+AsiaPacific(Singapore) USD120.82
+AmazonCloudWatch USD10.13
+$0.00peralarmmetricmonth-first10alarmmetrics 10Alarms USD0.00
+$0.00permetric-month-first10metrics 9.953Metrics USD0.00
+$0.00perrequest-first1,000,000requests 18,382Requests USD0.00
+$0.10peralarmmetricmonth(standardresolution)-AsiaPacific(Singapore) 52Alarms USD5.20
+$0.30permetric-monthforthefirst10,000metrics-AsiaPacific(Singapore) 16.429Metrics USD4.93
+AmazonCloudWatchAPS1-S3-Egress-Bytes USD77.27
+$0.35perGBoflogdatadeliveredtoS3forthefirst10TB-AsiaPacific(Singapore) 220.764GB USD77.27
+First5GBpermonthoflogdatadeliveredtoS3isfree 5GB USD0.00
+AmazonCloudWatch APS1-TimedStorage-ByteHrs USD3.39
+$0.03perGB-mooflogstorage-AsiaPacific(Singapore) 112.887GB-Month USD3.39
+First5GB-mopermonthoflogsstorageisfree. 5GB-Month USD0.00
+AmazonCloudWatchPutLogEvents USD30.03
+$0.70perGBcustomlogdataingestedinStandardlogclass-AsiaPacific(Singapore) 42.905GB USD30.03
+$0.70perGBofvendedlogsingestedinStandardlogclassforthefirst10TB-AsiaPacific 0.002GB USD0.00
+(Singapore)
+First5GBpermonthoflogdataingestedisfree. 5GB USD0.00
+First5GBpermonthoflogdataingestedisfree. 0GB USD0.00
+Global USD0.00
+AmazonCloudWatchDashboardHour USD0.00
+First3Dashboardspermontharefree. 1Dashboards USD0.00
+USEast(N.Virginia) USD0.03
+
+--- PAGE 9 ---
+Description UsageQuantity AmountinUSD
+AmazonCloudWatch USD0.03
+$0.00permetric-month-first10metrics 0.047Metrics USD0.00
+$0.00perrequest-first1,000,000requests 9Requests USD0.00
+$0.30permetric-monthforthefirst10,000metrics-USEast(NorthernVirginia) 0.102Metrics USD0.03
+DirectoryService USD105.65
+AsiaPacific(Singapore) USD105.65
+AWSDirectoryServiceHourly USD105.65
+$0.071perhourforMicrosoftAD(StandardEdition)domaincontrollersintheAsiaPacific 1,487.972Hrs USD105.65
+(Singapore)region
+DatabaseMigrationService USD83.33
+AsiaPacific(Singapore) USD83.33
+AWSDatabaseMigrationServiceCreateDMSInstance USD83.33
+$0.112perOnDemandDMSt3.mediumInstanceHour 744Hrs USD83.33
+GuardDuty USD78.09
+AsiaPacific(Singapore) USD78.09
+AmazonGuardDutyAPS1-PaidEventsAnalyzed USD2.62
+$0.0000046perCloudTraileventanalyzedinAsiaPacific(Singapore)region 568,996Events USD2.62
+Amazon GuardDuty APS1-PaidEventsAnalyzed-Bytes USD51.22
+$1.15perGBforthefirst500GB/monthofdataanalyzedAsiaPacific(Singapore)region 44.542GB USD51.22
+AmazonGuardDutyAPS1-PaidS3DataEventsAnalyzed USD24.25
+$0.00000116perS3DataEventforthefirst500000000events/monthanalyzedinAsia 20,908,641 Events USD24.25
+Pacific(Singapore)region
+SecurityHub USD54.37
+AsiaPacific(Singapore) USD54.37
+AWSSecurityHubAPS1-OtherProduct:PaidFindingsIngestion USD0.00
+First10,000findingingestioneventseachmonthperaccountperregionarefree 36FindingIngestionEvents USD0.00
+AWSSecurityHubAPS1-PaidComplianceCheck USD54.37
+Thefirst100,000securitychecksperaccountperregionpermonthcostUSD0.001per 54,371SecurityChecks USD54.37
+check
+AWSSecurityHubAPS1-SecurityHubProduct:FreeFindingsIngestion USD0.00
+FindingsgeneratedbySecurityHubsecuritychecksarealwaysfree 205,176FindingIngestion USD0.00
+Events
+CloudTrail USD34.64
+AsiaPacific(Mumbai) USD0.00
+AWSCloudTrailAPS3-FreeEventsRecorded USD0.00
+0.0perfreeeventrecordedinAsiaPacific(Mumbai)region 10,338Events USD0.00
+AsiaPacific(Singapore) USD2.14
+AWSCloudTrailAPS1-FreeEventsRecorded USD0.00
+0.0perfreeeventrecordedinAsiaPacific(Singapore)region 383,325Events USD0.00
+AWS CloudTrail APS1-Ingestion-Bytes-1yearstore-Live-CloudTrail-Logs USD2.14
+$0.75/GBforIngestionwith1yearretentionforliveCloudTraillogsinAsiaPacific 2.85GB USD2.14
+(Singapore)
+Europe(Ireland) USD0.00
+AWSCloudTrailEU-FreeEventsRecorded USD0.00
+0.0perfreeeventrecordedinEU(Dublin)region 281Events USD0.00
+USEast(N.Virginia) USD32.50
+AWSCloudTrailUSE1-FreeEventsRecorded USD0.00
+0.0perfreeeventrecordedinUSEast(N.Virginia)region 108Events USD0.00
+AWS CloudTrail USE1-Ingestion-Bytes-1yearstore-Live-CloudTrail-Logs USD32.50
+$0.75/GBforIngestionwith1yearretentionforliveCloudTraillogsinUSEast(N.Virginia) 43.338GB USD32.50
+USEast(Ohio) USD0.00
+AWSCloudTrailUSE2-FreeEventsRecorded USD0.00
+0.0perfreeeventrecordedinUSEast(Ohio)region 2Events USD0.00
+USWest(Oregon) USD0.00
+AWSCloudTrailUSW2-FreeEventsRecorded USD0.00
+0.0perfreeeventrecordedinUSWest(Oregon)region 6Events USD0.00
+Config USD15.81
+AsiaPacific(Mumbai) USD0.10
+AWSConfigAPS3-ConfigurationItemRecorded USD0.10
+$0.003perConfigurationItemrecordedinAsiaPacific(Mumbai)region 32APS3- USD0.10
+ConfigurationItemRecorded
+AsiaPacific(Singapore) USD15.61
+AWSConfigAPS1-ConfigurationItemRecorded USD15.61
+$0.003perConfigurationItemrecordedinAsiaPacific(Singapore)region 5,204APS1- USD15.61
+ConfigurationItemRecorded
+Europe(Ireland) USD0.10
+AWSConfigEU-ConfigurationItemRecorded USD0.10
+$0.003perConfigurationItemrecordedinEU(Ireland)region 33EU- USD0.10
+ConfigurationItemRecorded
+KeyManagementService USD10.93
+AsiaPacific(Mumbai) USD0.00
+AWSKeyManagementServiceap-south-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 3,613Requests USD0.00
+AsiaPacific(Osaka) USD0.00
+AWS Key Management Service ap-northeast-3-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 13Requests USD0.00
+AsiaPacific(Seoul) USD0.00
+AWS Key Management Service ap-northeast-2-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+
+--- PAGE 10 ---
+Description UsageQuantity AmountinUSD
+AsiaPacific(Singapore) USD3.00
+AWSKeyManagementServiceap-southeast-1-KMS-Keys USD3.00
+$1percustomermanagedKMSkeyversioninAsiaPacific(Singapore) 3Keys USD3.00
+AWSKeyManagementServiceap-southeast-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 7,361Requests USD0.00
+AsiaPacific(Sydney) USD0.00
+AWSKeyManagementServiceap-southeast-2-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+AsiaPacific(Tokyo) USD0.00
+AWS Key Management Service ap-northeast-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+Canada(Central) USD0.00
+AWS Key Management Service ca-central-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+Europe(Frankfurt) USD0.00
+AWS Key Management Service eu-central-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+Europe(Ireland) USD6.94
+AWSKeyManagementServiceeu-west-1-KMS-Keys USD6.94
+$1percustomermanagedKMSkeyversioninEU(Ireland) 6.944Keys USD6.94
+AWSKeyManagementServiceeu-west-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 749Requests USD0.00
+Europe(London) USD0.00
+AWSKeyManagementServiceeu-west-2-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 6Requests USD0.00
+Europe(Paris) USD0.00
+AWSKeyManagementServiceeu-west-3-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 6Requests USD0.00
+Europe(Stockholm) USD0.00
+AWSKeyManagementServiceeu-north-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+AWSKeyManagementServicesa-east-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 15Requests USD0.00
+USEast(N.Virginia) USD0.99
+AWSKeyManagementServiceus-east-1-KMS-Keys USD0.99
+$1percustomermanagedKMSkeyversioninUSEast(N.Virginia) 0.987Keys USD0.99
+AWSKeyManagementServiceus-east-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 26Requests USD0.00
+USEast(Ohio) USD0.00
+AWSKeyManagementServiceus-east-2-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+USWest(N.California) USD0.00
+AWSKeyManagementServiceus-west-1-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 6Requests USD0.00
+USWest(Oregon) USD0.00
+AWSKeyManagementServiceus-west-2-KMS-Requests USD0.00
+$0.00perrequest-MonthlyGlobalFreeTierforKMSrequests 5Requests USD0.00
+CostExplorer USD4.41
+USEast(N.Virginia) USD4.41
+AWSCostExplorerUSE1-APIRequest USD4.41
+$0.01perAPIRequest 441Requests USD4.41
+EC2ContainerRegistry(ECR) USD0.34
+AsiaPacific(Mumbai) USD0.33
+AmazonEC2ContainerRegistry(ECR)APS3-TimedStorage-ByteHrs USD0.33
+$0.10perGB-monthofdatastorage 3.341GB-Month USD0.33
+AsiaPacific(Singapore) USD0.01
+AmazonEC2ContainerRegistry(ECR)APS1-TimedStorage-ByteHrs USD0.01
+$0.10perGB-monthofdatastorage 0.07GB-Month USD0.01
+SimpleNotificationService USD0.09
+AsiaPacific(Mumbai) USD0.00
+AmazonSimpleNotificationServiceAPS3-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 1,277Requests USD0.00
+AsiaPacific(Osaka) USD0.00
+AmazonSimpleNotificationServiceAPN3-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+AsiaPacific(Seoul) USD0.00
+AmazonSimpleNotificationServiceAPN2-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+AsiaPacific(Singapore) USD0.09
+AmazonSimple NotificationService APS1-DeliveryAttempts-SMTP USD0.09
+$2.00per100,000AmazonSNSEmail/Email-JSONNotificationsthereafter 4,657Notifications USD0.09
+First1,000AmazonSNSEmail/Email-JSONNotificationspermontharefree 1,000Notifications USD0.00
+AmazonSimpleNotificationServiceAPS1-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 6,648Requests USD0.00
+AsiaPacific(Sydney) USD0.00
+AmazonSimpleNotificationServiceAPS2-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+AsiaPacific(Tokyo) USD0.00
+
+--- PAGE 11 ---
+Description UsageQuantity AmountinUSD
+AmazonSimpleNotificationServiceAPN1-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+Canada(Central) USD0.00
+AmazonSimpleNotificationServiceCAN1-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+Europe(Frankfurt) USD0.00
+AmazonSimpleNotificationServiceEUC1-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 4Requests USD0.00
+Europe(Ireland) USD0.00
+AmazonSimpleNotificationServiceEU-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 107Requests USD0.00
+Europe(London) USD0.00
+AmazonSimpleNotificationServiceEUW2-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+Europe(Paris) USD0.00
+AmazonSimpleNotificationServiceEUW3-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+Europe(Stockholm) USD0.00
+AmazonSimpleNotificationServiceEUN1-Requests-Tier1 USD0.00
+USD0.0perRequestsforRequests-Tier1inEU(Stockholm) 3Requests USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+AmazonSimpleNotificationServiceSAE1-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+USEast(N.Virginia) USD0.00
+AmazonSimpleNotificationServiceDeliveryAttempts-SMTP USD0.00
+First1,000AmazonSNSEmail/Email-JSONNotificationspermontharefree 19Notifications USD0.00
+AmazonSimpleNotificationServiceRequests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 100Requests USD0.00
+USEast(Ohio) USD0.00
+AmazonSimpleNotificationServiceUSE2-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+USWest(N.California) USD0.00
+AmazonSimpleNotificationServiceUSW1-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+USWest(Oregon) USD0.00
+AmazonSimpleNotificationServiceUSW2-Requests-Tier1 USD0.00
+First1,000,000AmazonSNSAPIRequestspermontharefree 3Requests USD0.00
+SecretsManager USD0.00
+AsiaPacific(Mumbai) USD0.00
+AWSSecretsManagerAPS3-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+AsiaPacific(Osaka) USD0.00
+AWSSecretsManagerAPN3-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+AsiaPacific(Seoul) USD0.00
+AWSSecretsManagerAPN2-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+AsiaPacific(Singapore) USD0.00
+AWSSecretsManagerAPS1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 129APIRequests USD0.00
+AsiaPacific(Sydney) USD0.00
+AWSSecretsManagerAPS2-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+AsiaPacific(Tokyo) USD0.00
+AWSSecretsManagerAPN1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+Canada(Central) USD0.00
+AWSSecretsManagerCAN1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+Europe(Frankfurt) USD0.00
+AWSSecretsManagerEUC1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+Europe(Ireland) USD0.00
+AWSSecretsManagerEU-AWSSecretsManager-APIRequests USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+Europe(London) USD0.00
+AWSSecretsManagerEUW2-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+Europe(Paris) USD0.00
+AWSSecretsManagerEUW3-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+Europe(Stockholm) USD0.00
+AWSSecretsManagerEUN1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+AWSSecretsManagerSAE1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 6APIRequests USD0.00
+USEast(N.Virginia) USD0.00
+AWSSecretsManagerUSE1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+
+--- PAGE 12 ---
+Description UsageQuantity AmountinUSD
+USEast(Ohio) USD0.00
+AWSSecretsManagerUSE2-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+USWest(N.California) USD0.00
+AWSSecretsManagerUSW1-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+USWest(Oregon) USD0.00
+AWSSecretsManagerUSW2-AWSSecretsManagerAPIRequest USD0.00
+$0.05per10000APIRequests 5APIRequests USD0.00
+ElasticFileSystem USD0.00
+AsiaPacific(Singapore) USD0.00
+AmazonElasticFileSystemStandardStorageClass USD0.00
+USD$0.36perGB-MoforStandardstorage(APS1) 0GB-Month USD0.00
+Glue USD0.00
+AsiaPacific(Mumbai) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 95Requests USD0.00
+AsiaPacific(Osaka) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+AsiaPacific(Singapore) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 195Requests USD0.00
+AWSGlueStorage USD0.00
+$0forAWSGlueDataCatalogstorageunderthefreetier 782Obj-Month USD0.00
+AsiaPacific(Sydney) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 63Requests USD0.00
+AsiaPacific(Tokyo) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+Canada(Central) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+Europe(Frankfurt) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 57Requests USD0.00
+Europe(Ireland) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 93Requests USD0.00
+Europe(London) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 63Requests USD0.00
+Europe(Paris) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+Europe(Stockholm) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 61Requests USD0.00
+USEast(N.Virginia) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 63Requests USD0.00
+USEast(Ohio) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+USWest(N.California) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 62Requests USD0.00
+USWest(Oregon) USD0.00
+AWSGlueRequest USD0.00
+$0forAWSGlueDataCatalogrequestsunderthefreetier 23Requests USD0.00
+Lambda USD0.00
+AsiaPacific(Singapore) USD0.00
+AWSLambdaAPS1-Lambda-GB-Second USD0.00
+AWSLambda-ComputeFreeTier-400,000GB-Seconds-AsiaPacific(Singapore) 7,574.124 Lambda-GB- USD0.00
+Second
+AWSLambdaAPS1-Request USD0.00
+AWSLambda-RequestsFreeTier-1,000,000Requests-AsiaPacific(Singapore) 2,418Requests USD0.00
+SimpleQueueService USD0.00
+AsiaPacific(Mumbai) USD0.00
+AmazonSimpleQueue ServiceAPS3-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 34Requests USD0.00
+AsiaPacific(Osaka) USD0.00
+AmazonSimpleQueueServiceAPN3-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 4Requests USD0.00
+
+--- PAGE 13 ---
+Description UsageQuantity AmountinUSD
+AsiaPacific(Seoul) USD0.00
+AmazonSimpleQueueServiceAPN2-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+AsiaPacific(Singapore) USD0.00
+AmazonSimpleQueue ServiceAPS1-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 331,490Requests USD0.00
+AsiaPacific(Sydney) USD0.00
+AmazonSimpleQueue ServiceAPS2-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+AsiaPacific(Tokyo) USD0.00
+AmazonSimpleQueueServiceAPN1-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+Canada(Central) USD0.00
+AmazonSimpleQueueServiceCAN1-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+Europe(Frankfurt) USD0.00
+AmazonSimpleQueueServiceEUC1-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+Europe(Ireland) USD0.00
+AmazonSimpleQueueServiceEU-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 35Requests USD0.00
+Europe(London) USD0.00
+AmazonSimpleQueueServiceEUW2-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+Europe(Paris) USD0.00
+AmazonSimpleQueueServiceEUW3-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+Europe(Stockholm) USD0.00
+AmazonSimpleQueueServiceEUN1-Requests-Tier1 USD0.00
+USD0.0perRequestsforRequests-Tier1inEU(Stockholm) 3Requests USD0.00
+SouthAmerica(SaoPaulo) USD0.00
+AmazonSimpleQueueServiceSAE1-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+USEast(N.Virginia) USD0.00
+AmazonSimpleQueueServiceRequests-RBP USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 217Requests USD0.00
+USEast(Ohio) USD0.00
+AmazonSimpleQueueServiceUSE2-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 4Requests USD0.00
+USWest(N.California) USD0.00
+Amazon Simple Queue Service USW1-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+USWest(Oregon) USD0.00
+Amazon Simple Queue Service USW2-Requests-Tier1 USD0.00
+First1,000,000AmazonSQSRequestspermontharefree 3Requests USD0.00
+Totaltax USD662.58
+AmazonWebServicesEMEASARL- Marketplace (1) Totalpre-tax USD0.00
+Description UsageQuantity AmountinUSD
+FortinetFortiGateVMNext-GenerationFirewall|NetworkSecurity USD0.00
+AsiaPacific(Singapore) USD0.00
+FortinetFortiGateVMNext-GenerationFirewall|NetworkSecurityHourly USD0.00
+AWSMarketplaceannualsoftwareusage|ap-southeast-1|t3.medium 743Hrs USD0.00
+Totaltax USD0.00
+Charges by account (1) Total post-tax USD 13,914.24
+AccountID AccountName AmountinUSD
+Stemz Global FZCO USD 13,914.24
+Invoices
+AmazonWebServicesEMEASARL (1) Totalinvoicedcharges USD13,914.24
+Chargetype Documenttype InvoiceID Invoicedate TotalinUSD
+(UTC)
+Usage Invoice 11/01/2026 USD 13,914.24
+
+[TABLE 1 on page 13]
+
+Description |  | UsageQuantity AmountinUSD
+
+[TABLE 2 on page 13]
+
+AccountID AccountName |  | AmountinUSD
+
+[TABLE 3 on page 13]
+
+Chargetype Documenttype InvoiceID | Invoicedate
+(UTC) | TotalinUSD
+
+--- PAGE 14 ---
+AmazonWebServices EMEASARL-Marketplace (2) Totalinvoicedcharges USD0.00
+Chargetype Documenttype InvoiceID Invoicedate TotalinUSD
+(UTC)
+Usage Invoice 11/01/2026 USD0.00
+Usage Invoice 11/01/2026 (USD 0.00)
+TaxInvoicesandAdditionalDocuments
+No data to display.
+Savings (0) Total savings USD 0.00
+No data to display.
+Taxes by service
+AmazonWebServicesEMEASARL (15) Totaltax USD 662.58
+Servicename Post-taxcharges Pre-taxcharges Taxes
+ElasticComputeCloud USD 9,692.74 USD 9,231.18 USD 461.56
+DataTransfer USD 1,914.77 USD 1,823.59 USD 91.18
+Simple Storage Service USD 1,438.22 USD 1,369.73 USD 68.49
+S3GlacierDeepArchive USD 199.43 USD 189.93 USD9.50
+VirtualPrivateCloud USD 135.14 USD 128.71 USD6.43
+CloudWatch USD 126.89 USD 120.85 USD6.04
+DirectoryService USD 110.93 USD 105.65 USD5.28
+Database Migration Service USD 87.50 USD 83.33 USD4.17
+GuardDuty USD 81.99 USD 78.09 USD3.90
+SecurityHub USD 57.09 USD 54.37 USD2.72
+CloudTrail USD 36.37 USD 34.64 USD1.73
+Config USD 16.60 USD 15.81 USD0.79
+Key Management Service USD 11.48 USD 10.93 USD0.55
+CostExplorer USD4.63 USD4.41 USD0.22
+EC2ContainerRegistry(ECR) USD0.36 USD0.34 USD0.02
+AmazonWebServices EMEASARL-Marketplace (0) Totaltax USD0.00
+No data to display.
+Usageandrecurringchargesforthisstatementperiodwillbechargedonyournextbillingdate.Estimatedchargesshownonthis
+page,orshownonanynotificationsthatwesendtoyou,maydifferfromyouractualchargesforthisstatementperiod.Thisis
+becauseestimatedchargespresentedonthispagedonotincludeusagechargesaccruedduringthisstatementperiodafterthe
+dateyouviewthispage.Similarly,informationaboutestimatedchargessenttoyouinanotificationdonotincludeusagecharges
+accruedduringthisstatementperiodafterthedatewesendyouthenotification.One-timefeesandsubscriptionchargesare
+assessedseparatelyfromusageandreoccurringcharges,onthedatethattheyoccur.Thechargesonthispageexcludetaxes,
+unlessitislistedasaseparatelineitem.Toaccessyourtaxinformation,contactyourAWSOrganization’smanagementowner.
+
+[TABLE 1 on page 14]
+
+Servicename | Post-taxcharges | Pre-taxcharges | Taxes

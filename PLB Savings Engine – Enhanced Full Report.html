@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f0f2f5;font-family:system-ui,-apple-system,sans-serif;color:#1a1a2e;line-height:1.5}
+.topnav{background:#0f1b2d;color:#fff;padding:0 24px;height:50px;display:flex;align-items:center;justify-content:space-between}
+.topnav .logo{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.topnav .logo svg{width:22px;height:22px}
+.topnav .user{display:flex;align-items:center;gap:10px;font-size:11px}
+.topnav .av{width:28px;height:28px;border-radius:50%;background:#ff9900;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.bc{padding:8px 24px;font-size:10px;color:#666;background:#fff;border-bottom:1px solid #e0e0e0}
+.bc span{color:#0073bb}
+.ch{background:#fff;padding:14px 24px;border-bottom:1px solid #e0e0e0;display:flex;justify-content:space-between;align-items:center}
+.ch h1{font-size:16px;font-weight:700;color:#0f1b2d}
+.ch .meta{font-size:11px;color:#555;margin-top:2px}
+.ch .acts{display:flex;gap:6px}
+.btn{padding:6px 14px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-p{background:#0073bb;color:#fff}.btn-p:hover{background:#005a94}
+.btn-o{background:#fff;color:#0073bb;border:1px solid #0073bb}
+.btn-r{background:#fff;color:#d32f2f;border:1px solid #d32f2f}
+.cfg{background:#eaf4fc;border:1px solid #b8daff;margin:12px 24px 0;border-radius:8px;padding:12px 18px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.cfg .ci{display:flex;flex-direction:column;gap:2px}
+.cfg label{font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.cfg .cv{background:#fff;border:1px solid #ccc;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;color:#0f1b2d;font-family:monospace;min-width:60px;text-align:center}
+.cfg .cv.ed{border-color:#0073bb}
+.pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:8px;font-weight:700}
+.pill-g{background:#d4edda;color:#155724}.pill-b{background:#e6f2fa;color:#0073bb}.pill-o{background:#fff3cd;color:#856404}.pill-r{background:#fdecea;color:#d32f2f}.pill-p{background:#e8daef;color:#6c3483}
+input[name="mt"],input[name="rt"],input[name="vt"],input[name="nc"]{display:none}
+.tc{padding:10px 24px 0;background:#fff;border-bottom:1px solid #e0e0e0}
+.tabs{display:flex;gap:0}
+.tabs label{padding:8px 14px;font-size:11px;font-weight:600;color:#555;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s}
+.tabs label:hover{color:#0073bb}
+#mt1:checked~.tc .tabs label[for="mt1"],#mt2:checked~.tc .tabs label[for="mt2"],#mt3:checked~.tc .tabs label[for="mt3"],#mt4:checked~.tc .tabs label[for="mt4"],#mt5:checked~.tc .tabs label[for="mt5"],#mt6:checked~.tc .tabs label[for="mt6"]{color:#0073bb;border-bottom-color:#0073bb}
+.ct{padding:14px 24px 24px}
+.mp1,.mp2,.mp3,.mp4,.mp5,.mp6{display:none}
+#mt1:checked~.ct .mp1{display:block}#mt2:checked~.ct .mp2{display:block}#mt3:checked~.ct .mp3{display:block}#mt4:checked~.ct .mp4{display:block}#mt5:checked~.ct .mp5{display:block}#mt6:checked~.ct .mp6{display:block}
+.sc{display:grid;gap:10px;margin-bottom:16px}
+.sc5{grid-template-columns:repeat(5,1fr)}.sc4{grid-template-columns:repeat(4,1fr)}.sc3{grid-template-columns:repeat(3,1fr)}.sc2{grid-template-columns:repeat(2,1fr)}
+.cd{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:14px}
+.cd .cl{font-size:9px;color:#666;text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-bottom:5px}
+.cd .cv2{font-size:20px;font-weight:700;font-family:monospace;color:#0f1b2d}
+.cd .cs{font-size:10px;color:#888;margin-top:2px}
+.cd.hl{border-left:4px solid #15803d}.cd.hl .cv2{color:#15803d}
+.cd.wr{border-left:4px solid #ff9900}.cd.wr .cv2{color:#b45309}
+.cd.bl{border-left:4px solid #0073bb}.cd.bl .cv2{color:#0073bb}
+.cd.rd{border-left:4px solid #dc2626}.cd.rd .cv2{color:#dc2626}
+.cd.pp{border-left:4px solid #6c3483}.cd.pp .cv2{color:#6c3483}
+.stabs{display:flex;gap:0;margin-bottom:12px;background:#f5f5f5;border-radius:8px;padding:3px;width:fit-content}
+.stabs label{padding:6px 12px;font-size:10px;font-weight:600;color:#555;cursor:pointer;border-radius:6px;transition:all .15s}
+#rt1:checked~.ct .stabs:not(.stabs2):not(.stabs3) label[for="rt1"],#rt2:checked~.ct .stabs:not(.stabs2):not(.stabs3) label[for="rt2"],#rt3:checked~.ct .stabs:not(.stabs2):not(.stabs3) label[for="rt3"],#rt4:checked~.ct .stabs:not(.stabs2):not(.stabs3) label[for="rt4"]{background:#fff;color:#0073bb;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.rp{display:none}
+#rt1:checked~.ct .mp2 .rp1{display:block}#rt2:checked~.ct .mp2 .rp2{display:block}#rt3:checked~.ct .mp2 .rp3{display:block}#rt4:checked~.ct .mp2 .rp4{display:block}
+#vt1:checked~.ct .stabs2 label[for="vt1"],#vt2:checked~.ct .stabs2 label[for="vt2"]{background:#fff;color:#0073bb;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.vp{display:none}
+#vt1:checked~.ct .mp4 .vp1{display:block}#vt2:checked~.ct .mp4 .vp2{display:block}
+#nc1:checked~.ct .stabs3 label[for="nc1"],#nc2:checked~.ct .stabs3 label[for="nc2"],#nc3:checked~.ct .stabs3 label[for="nc3"]{background:#fff;color:#0073bb;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.np{display:none}
+#nc1:checked~.ct .mp5 .np1{display:block}#nc2:checked~.ct .mp5 .np2{display:block}#nc3:checked~.ct .mp5 .np3{display:block}
+.tw{background:#fff;border:1px solid #e8e8e8;border-radius:8px;overflow-x:auto;margin-bottom:14px}
+.tt{padding:12px 16px;font-size:12px;font-weight:700;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.tt .bg{font-size:9px;background:#e6f2fa;color:#0073bb;padding:2px 8px;border-radius:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{text-align:left;color:#555;font-weight:600;padding:7px 8px;border-bottom:2px solid #e0e0e0;background:#fafafa;white-space:nowrap;font-size:9px;text-transform:uppercase;letter-spacing:.03em}
+td{padding:7px 8px;border-bottom:1px solid #f0f0f0;color:#222;font-family:monospace;font-size:10px;white-space:nowrap}
+tr:hover td{background:#f8fafc}
+td.i{font-family:system-ui,sans-serif;font-weight:600;color:#0f1b2d}
+td.s{color:#15803d;font-weight:700}
+td.rm{font-family:system-ui,sans-serif;font-size:9px;color:#666;white-space:normal;max-width:130px}
+td.w{color:#dc2626;font-weight:600}
+.pb{display:flex;gap:2px}
+.p{padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;border:1px solid #ccc;background:#f5f5f5;color:#555}
+.p.a1{background:#0073bb;color:#fff;border-color:#0073bb}
+.p.a3{background:#15803d;color:#fff;border-color:#15803d}
+.p.ao{background:#b45309;color:#fff;border-color:#b45309}
+tr.tot td{font-weight:700;background:#f0f7ff;border-top:2px solid #0073bb;font-size:11px}
+.sh{font-size:13px;font-weight:700;color:#0f1b2d;margin:18px 0 10px;display:flex;align-items:center;gap:6px}
+.csum{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:18px;margin-bottom:14px}
+.cr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0}
+.cr:last-child{border-bottom:none}
+.cr .lb{font-size:12px;color:#444}
+.cr .vl{font-size:12px;font-weight:700;font-family:monospace;color:#0f1b2d}
+.cr.tl{border-top:2px solid #0073bb;padding-top:10px;margin-top:4px}
+.cr.tl .lb,.cr.tl .vl{font-size:14px}
+.cr.sub .lb{padding-left:20px;font-size:11px;color:#666}
+.cr.sub .vl{font-size:11px}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.oc{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:16px}
+.oc .ot{font-size:11px;font-weight:700;color:#0f1b2d;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.oc .od{font-size:10px;color:#555;margin-bottom:6px;line-height:1.4}
+.oc .os{font-size:14px;font-weight:700;font-family:monospace;color:#15803d}
+.oc .ol{font-size:9px;color:#666}
+.bar{height:5px;background:#e8e8e8;border-radius:3px;margin-top:6px;overflow:hidden}
+.bf{height:100%;border-radius:3px}
+.bf.b{background:#0073bb}.bf.g{background:#15803d}.bf.o{background:#ff9900}.bf.r{background:#dc2626}.bf.p{background:#6c3483}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.rc{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:12px}
+.rc .rn{font-size:11px;font-weight:700;color:#0f1b2d;margin-bottom:4px}
+.rc .rv{font-size:18px;font-weight:700;font-family:monospace}
+.rc .rp2{font-size:10px;color:#666}
+.rc.pr{border-left:4px solid #0073bb}
+.ft{padding:14px 24px;text-align:center;font-size:9px;color:#999;border-top:1px solid #e8e8e8;background:#fff;margin-top:14px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.fc{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:14px}
+.fc .fn{font-size:11px;font-weight:700;margin-bottom:3px}
+.fc .fv{font-size:16px;font-weight:700;font-family:monospace}
+.fc .fd{font-size:9px;color:#666;margin-top:3px;line-height:1.4}
+.fc.f1{border-left:4px solid #0073bb}.fc.f2{border-left:4px solid #ff9900}.fc.f3{border-left:4px solid #dc2626}
+.alert{background:#fef3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px}
+.alert.alert-r{background:#fdecea;border-color:#f5c6cb}
+.alert .alert-icon{font-size:16px;flex-shrink:0}
+.alert .alert-text{font-size:11px;color:#444;line-height:1.5}
+.alert .alert-text strong{color:#0f1b2d}
+.disc-banner{background:linear-gradient(135deg,#0f1b2d 0%,#1a3a5c 100%);border-radius:10px;padding:20px 24px;margin-bottom:16px;color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.disc-banner .disc-main{text-align:center}
+.disc-banner .disc-label{font-size:9px;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:4px}
+.disc-banner .disc-value{font-size:32px;font-weight:800;font-family:monospace}
+.disc-banner .disc-value.green{color:#4ade80}
+.disc-banner .disc-value.gold{color:#fbbf24}
+.disc-banner .disc-sub{font-size:10px;opacity:.6;margin-top:2px}
+.disc-banner .disc-divider{width:1px;height:60px;background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+
+<input type="radio" name="mt" id="mt1" checked>
+<input type="radio" name="mt" id="mt2">
+<input type="radio" name="mt" id="mt3">
+<input type="radio" name="mt" id="mt4">
+<input type="radio" name="mt" id="mt5">
+<input type="radio" name="mt" id="mt6">
+<input type="radio" name="rt" id="rt1" checked>
+<input type="radio" name="rt" id="rt2">
+<input type="radio" name="rt" id="rt3">
+<input type="radio" name="rt" id="rt4">
+<input type="radio" name="vt" id="vt1" checked>
+<input type="radio" name="vt" id="vt2">
+<input type="radio" name="nc" id="nc1" checked>
+<input type="radio" name="nc" id="nc2">
+<input type="radio" name="nc" id="nc3">
+
+<!-- NAV -->
+<div class="topnav">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#ff9900"/></svg>PLB Savings Engine</div>
+  <div class="user"><span>Srishti &middot; Sales Portal</span><div class="av">SR</div></div>
+</div>
+<div class="bc"><span>Dashboard</span> &rsaquo; <span>Clients</span> &rsaquo; Stemz Global FZCO &rsaquo; Customer Report</div>
+
+<!-- HEADER -->
+<div class="ch">
+  <div>
+    <h1>Stemz Global FZCO — Customer Savings Report</h1>
+    <div class="meta">Billing: Oct 1–31, 2026 &nbsp;|&nbsp; Region: ap-southeast-1 &nbsp;|&nbsp; Invoice: $13,914.24 (incl. tax) &nbsp;|&nbsp; EC2: +32% vs prior month &nbsp;|&nbsp; Region: +5.9% vs prior month</div>
+  </div>
+  <div class="acts">
+    <button class="btn btn-r">⟲ Reset</button>
+    <button class="btn btn-o">Save Draft</button>
+    <button class="btn btn-p">Generate Customer Report</button>
+  </div>
+</div>
+
+<!-- CONFIG -->
+<div class="cfg">
+  <div class="ci"><label>Workload to RI/SP</label><div class="cv ed">80%</div></div>
+  <div class="ci"><label>1-Year Split</label><div class="cv ed">50%</div></div>
+  <div class="ci"><label>3-Year Split</label><div class="cv ed">50%</div></div>
+  <div class="ci"><label>Current RI/SP</label><div class="cv">None</div></div>
+  <div class="ci"><label>Status</label><span class="pill pill-g">✓ Within Threshold</span></div>
+  <div class="ci"><label>Values</label><span class="pill pill-o">Original</span></div>
+</div>
+
+<!-- TABS -->
+<div class="tc">
+  <div class="tabs">
+    <label for="mt1">Consolidated Summary</label>
+    <label for="mt2">Pricing Table</label>
+    <label for="mt3">Cost & Savings</label>
+    <label for="mt4">Region-Wise</label>
+    <label for="mt5">Non-Compute Recommendations</label>
+    <label for="mt6">Anomalies & Alerts</label>
+  </div>
+</div>
+
+<div class="ct">
+
+<!-- ========== TAB 1: CONSOLIDATED SUMMARY (FIRST) ========== -->
+<div class="mp1">
+
+  <!-- DISCOUNT BANNER -->
+  <div class="disc-banner">
+    <div class="disc-main"><div class="disc-label">Total Customer Discount %</div><div class="disc-value green">28.7% – 37.7%</div><div class="disc-sub">All optimisations combined</div></div>
+    <div class="disc-divider"></div>
+    <div class="disc-main"><div class="disc-label">RI/SP Compute Discount</div><div class="disc-value gold">34.5%</div><div class="disc-sub">On compute spend only</div></div>
+    <div class="disc-divider"></div>
+    <div class="disc-main"><div class="disc-label">RI/SP Bill Discount</div><div class="disc-value gold">17.6%</div><div class="disc-sub">On total pre-tax bill</div></div>
+    <div class="disc-divider"></div>
+    <div class="disc-main"><div class="disc-label">Monthly Savings</div><div class="disc-value green">$3,807 – $4,995</div><div class="disc-sub">RI/SP + Non-Compute</div></div>
+    <div class="disc-divider"></div>
+    <div class="disc-main"><div class="disc-label">Annual Savings</div><div class="disc-value green">$45,687 – $59,941</div><div class="disc-sub">Projected yearly impact</div></div>
+  </div>
+
+  <!-- TOP CARDS -->
+  <div class="sc sc5">
+    <div class="cd bl"><div class="cl">Current Bill (Pre-Tax)</div><div class="cv2">$13,251.66</div><div class="cs">Oct 2026 &middot; +5.9% MoM</div></div>
+    <div class="cd hl"><div class="cl">Projected Bill (Conservative)</div><div class="cv2">$9,444</div><div class="cs">After all optimisations</div></div>
+    <div class="cd hl"><div class="cl">Projected Bill (Aggressive)</div><div class="cv2">$8,257</div><div class="cs">Maximum optimisation</div></div>
+    <div class="cd wr"><div class="cl">RI/SP Savings Only</div><div class="cv2">$2,336.70</div><div class="cs">Compute commitments</div></div>
+    <div class="cd pp"><div class="cl">Non-Compute Savings</div><div class="cv2">$1,471 – $2,658</div><div class="cs">15 recommendations</div></div>
+  </div>
+
+  <!-- CONSOLIDATED SAVINGS TABLE -->
+  <div class="tw">
+    <div class="tt">Consolidated Savings Summary — All Optimisation Areas <span class="bg">RI/SP + Non-Compute + Anomalies</span></div>
+    <table>
+      <thead><tr><th>Category</th><th>Current Cost</th><th>Savings (Low)</th><th>Savings (High)</th><th>Discount %</th><th>Priority</th><th>Effort</th></tr></thead>
+      <tbody>
+        <tr style="background:#f0f7ff"><td class="i" colspan="7" style="color:#0073bb;font-size:11px">COMPUTE — RI/SP COMMITMENTS (PLB MODEL)</td></tr>
+        <tr><td class="i">EC2 – Linux/UNIX (18 instances)</td><td>$5,994.75</td><td class="s">$2,067.80</td><td class="s">$2,067.80</td><td class="s">34.5%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">EC2 – Windows (5 instances)</td><td>$678.27</td><td class="s">$236.58</td><td class="s">$236.58</td><td class="s">34.9%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">RDS – SQL Server (1 instance)</td><td>$91.82</td><td class="s">$32.32</td><td class="s">$32.32</td><td class="s">35.2%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr style="background:#f0f7ff"><td class="i" colspan="7" style="color:#0073bb;font-size:11px">STORAGE OPTIMISATION</td></tr>
+        <tr><td class="i">EBS Snapshot Cleanup</td><td>$1,655.45</td><td class="s">$497</td><td class="s">$828</td><td class="s">30–50%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">S3 Storage Tiering</td><td>$1,369.73</td><td class="s">$274</td><td class="s">$479</td><td class="s">20–35%</td><td><span class="pill pill-o">P2</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">S3 Glacier DA Request Batching</td><td>$189.93</td><td class="s">$80</td><td class="s">$120</td><td class="s">42–63%</td><td><span class="pill pill-o">P2</span></td><td><span class="pill pill-o">Med</span></td></tr>
+        <tr><td class="i">EBS gp3 Volume Review</td><td>$719.91</td><td class="s">$50</td><td class="s">$150</td><td class="s">7–21%</td><td><span class="pill pill-b">P3</span></td><td><span class="pill pill-o">Med</span></td></tr>
+        <tr style="background:#f0f7ff"><td class="i" colspan="7" style="color:#0073bb;font-size:11px">NETWORK & TRANSFER</td></tr>
+        <tr><td class="i">Data Transfer Optimisation</td><td>$1,823.59</td><td class="s">$365</td><td class="s">$729</td><td class="s">20–40%</td><td><span class="pill pill-o">P2</span></td><td><span class="pill pill-o">Med</span></td></tr>
+        <tr><td class="i">VPC – Release Idle IPv4</td><td>$128.71</td><td class="s">$33</td><td class="s">$53</td><td class="s">26–41%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">NAT Gateway + VPC Endpoints</td><td>$58.82</td><td class="s">$5</td><td class="s">$10</td><td class="s">9–17%</td><td><span class="pill pill-b">P3</span></td><td><span class="pill pill-o">Med</span></td></tr>
+        <tr style="background:#f0f7ff"><td class="i" colspan="7" style="color:#0073bb;font-size:11px">MANAGEMENT & SECURITY SERVICES</td></tr>
+        <tr><td class="i">CloudWatch Log Optimisation</td><td>$120.85</td><td class="s">$30</td><td class="s">$50</td><td class="s">25–41%</td><td><span class="pill pill-o">P2</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">Directory Service Downgrade</td><td>$105.65</td><td class="s">$30</td><td class="s">$40</td><td class="s">28–38%</td><td><span class="pill pill-b">P3</span></td><td><span class="pill pill-o">Med</span></td></tr>
+        <tr><td class="i">DMS Termination (if complete)</td><td>$83.33</td><td class="s">$40</td><td class="s">$83</td><td class="s">48–100%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">GuardDuty Scope Reduction</td><td>$78.09</td><td class="s">$10</td><td class="s">$20</td><td class="s">13–26%</td><td><span class="pill pill-b">P3</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">Security Hub Optimisation</td><td>$54.37</td><td class="s">$15</td><td class="s">$25</td><td class="s">28–46%</td><td><span class="pill pill-b">P3</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">CloudTrail Consolidation</td><td>$34.64</td><td class="s">$20</td><td class="s">$33</td><td class="s">58–93%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td class="i">KMS Key Cleanup</td><td>$10.93</td><td class="s">$7</td><td class="s">$8</td><td class="s">64–73%</td><td><span class="pill pill-r">P1</span></td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr style="background:#f0f7ff"><td class="i" colspan="7" style="color:#0073bb;font-size:11px">COMPUTE RIGHT-SIZING</td></tr>
+        <tr><td class="i">CPU Credit Right-Sizing</td><td>$32.11</td><td class="s">$15</td><td class="s">$30</td><td class="s">47–93%</td><td><span class="pill pill-b">P3</span></td><td><span class="pill pill-o">Med</span></td></tr>
+        <tr class="tot"><td class="i">GRAND TOTAL</td><td>$13,251.66</td><td class="s">$3,807.23</td><td class="s">$4,995.10</td><td class="s">28.7–37.7%</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FAMILY GROUPING -->
+  <div class="sh">Instance Family Commitment Strategy</div>
+  <div class="fg">
+    <div class="fc f1"><div class="fn" style="color:#0073bb">T / M / C Flexible Pool</div><div class="fv" style="color:#0073bb">$4,770.50</div><div class="fd">T: $1,437.49 | M: $89.28 | C: $3,243.73<br>One Compute SP covers all &middot; <strong>Savings: $1,696.61/mo</strong></div></div>
+    <div class="fc f2"><div class="fn" style="color:#b45309">R Family (Separate RI)</div><div class="fv" style="color:#b45309">$704.32</div><div class="fd">Linux: $471.47 | Win: $141.03 | RDS: $91.82<br>Separate RI required &middot; <strong>Savings: $247.92/mo</strong></div></div>
+    <div class="fc f3"><div class="fn" style="color:#dc2626">G Family – GPU (Evaluate)</div><div class="fv" style="color:#dc2626">$1,290.02</div><div class="fd">g4dn: 42 hrs | g5g: 328 hrs<br>Assess before committing &middot; <strong>Potential: $392.17/mo</strong></div></div>
+  </div>
+</div>
+
+<!-- ========== TAB 2: PRICING TABLE ========== -->
+<div class="mp2">
+  <div class="sc sc4">
+    <div class="cd hl"><div class="cl">RI/SP Monthly Savings</div><div class="cv2">$2,336.70</div><div class="cs">34.5% compute discount</div></div>
+    <div class="cd bl"><div class="cl">Bill Before</div><div class="cv2">$13,251.66</div></div>
+    <div class="cd hl"><div class="cl">Bill After (RI/SP)</div><div class="cv2">$10,914.96</div></div>
+    <div class="cd wr"><div class="cl">Annual Savings</div><div class="cv2">$28,040</div></div>
+  </div>
+
+  <div class="stabs">
+    <label for="rt1">EC2 – Linux (18)</label>
+    <label for="rt2">EC2 – Windows (5)</label>
+    <label for="rt3">RDS – SQL (1)</label>
+    <label for="rt4">Consolidated</label>
+  </div>
+
+  <!-- EC2 LINUX -->
+  <div class="rp rp1">
+    <div class="tw">
+      <div class="tt">EC2 – Linux/UNIX (ap-southeast-1) <span class="bg">18 instances &middot; $5,994.75 OD</span></div>
+      <table>
+        <thead><tr><th>Instance</th><th>Family</th><th>Hours</th><th>OD Rate</th><th>OD Cost</th><th>1-Yr RI/SP</th><th>3-Yr RI/SP</th><th>Current</th><th>Rec. Plan</th><th>Proj. Savings</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td class="i">t3a.micro</td><td>T</td><td>743.9</td><td>$0.0118</td><td>$8.78</td><td>$6.15</td><td>$4.21</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$2.88</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">t3.micro</td><td>T</td><td>17.5</td><td>$0.0132</td><td>$0.23</td><td>$0.16</td><td>$0.11</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$0.08</td><td class="rm">Low usage</td></tr>
+          <tr><td class="i">t3a.small</td><td>T</td><td>1,130.7</td><td>$0.0236</td><td>$26.68</td><td>$18.68</td><td>$12.81</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$8.75</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">t3a.medium</td><td>T</td><td>4,908.1</td><td>$0.0472</td><td>$231.66</td><td>$162.16</td><td>$111.20</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$75.98</td><td class="rm">High usage</td></tr>
+          <tr><td class="i">t3.medium</td><td>T</td><td>744.0</td><td>$0.0528</td><td>$39.28</td><td>$27.50</td><td>$18.85</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$12.88</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">t3a.large</td><td>T</td><td>2,108.0</td><td>$0.0944</td><td>$198.99</td><td>$139.29</td><td>$95.52</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$65.27</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">m5.large</td><td>M</td><td>744.0</td><td>$0.1200</td><td>$89.28</td><td>$59.82</td><td>$40.18</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$31.43</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">r5a.large</td><td>R</td><td>744.0</td><td>$0.1360</td><td>$101.18</td><td>$67.79</td><td>$45.53</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p a1">1Y</span><span class="p">3Y</span></div></td><td class="s">$35.62</td><td class="rm">R-family separate</td></tr>
+          <tr><td class="i">c5a.xlarge</td><td>C</td><td>1,093.4</td><td>$0.1760</td><td>$192.44</td><td>$125.09</td><td>$82.75</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$70.82</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">t3a.xlarge</td><td>T</td><td>2,544.2</td><td>$0.1888</td><td>$480.34</td><td>$336.24</td><td>$230.56</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$157.55</td><td class="rm">Top saver</td></tr>
+          <tr><td class="i">r5a.xlarge</td><td>R</td><td>1,361.4</td><td>$0.2720</td><td>$370.29</td><td>$248.09</td><td>$166.63</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p a1">1Y</span><span class="p">3Y</span></div></td><td class="s">$130.34</td><td class="rm">R-family separate</td></tr>
+          <tr><td class="i">c5a.2xlarge</td><td>C</td><td>1,393.0</td><td>$0.3520</td><td>$490.35</td><td>$318.73</td><td>$210.85</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$180.45</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">t3a.2xlarge</td><td>T</td><td>484.0</td><td>$0.3776</td><td>$182.75</td><td>$127.92</td><td>$87.72</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$59.94</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">c5ad.2xlarge</td><td>C</td><td>494.2</td><td>$0.4040</td><td>$199.67</td><td>$129.79</td><td>$85.86</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$73.48</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">c5a.4xlarge</td><td>C</td><td>1,488.0</td><td>$0.7040</td><td>$1,047.55</td><td>$680.91</td><td>$450.45</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$385.50</td><td class="rm">Top saver – T/M/C</td></tr>
+          <tr><td class="i">g4dn.xlarge</td><td>G</td><td>42.2</td><td>$0.7360</td><td>$31.05</td><td>$22.36</td><td>$16.15</td><td>—</td><td><div class="pb"><span class="p ao">OD</span><span class="p">1Y</span><span class="p">3Y</span></div></td><td class="s">$9.44</td><td class="rm">GPU – low hrs</td></tr>
+          <tr><td class="i">c5a.8xlarge</td><td>C</td><td>742.4</td><td>$1.4080</td><td>$1,045.26</td><td>$679.42</td><td>$449.46</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$384.66</td><td class="rm">Top saver – T/M/C</td></tr>
+          <tr><td class="i">g5g.16xlarge</td><td>G</td><td>327.9</td><td>$3.8395</td><td>$1,258.97</td><td>$906.46</td><td>$654.66</td><td>—</td><td><div class="pb"><span class="p ao">OD</span><span class="p">1Y</span><span class="p">3Y</span></div></td><td class="s">$382.73</td><td class="rm">GPU – assess</td></tr>
+          <tr class="tot"><td class="i">TOTAL</td><td></td><td></td><td></td><td>$5,994.75</td><td></td><td></td><td></td><td></td><td class="s">$2,067.80</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- EC2 WINDOWS -->
+  <div class="rp rp2">
+    <div class="tw">
+      <div class="tt">EC2 – Windows (ap-southeast-1) <span class="bg">5 instances &middot; $678.27 OD</span></div>
+      <table>
+        <thead><tr><th>Instance</th><th>Family</th><th>Hours</th><th>OD Rate</th><th>OD Cost</th><th>1-Yr RI/SP</th><th>3-Yr RI/SP</th><th>Current</th><th>Rec. Plan</th><th>Proj. Savings</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td class="i">t3a.medium</td><td>T</td><td>671.5</td><td>$0.0656</td><td>$44.05</td><td>$30.83</td><td>$21.14</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$14.45</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">t3a.large</td><td>T</td><td>811.8</td><td>$0.1220</td><td>$99.04</td><td>$69.33</td><td>$47.54</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$32.49</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">r5a.large</td><td>R</td><td>618.5</td><td>$0.2280</td><td>$141.03</td><td>$94.49</td><td>$63.46</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p a1">1Y</span><span class="p">3Y</span></div></td><td class="s">$49.64</td><td class="rm">R-family separate</td></tr>
+          <tr><td class="i">t3a.xlarge</td><td>T</td><td>481.4</td><td>$0.2624</td><td>$126.31</td><td>$88.42</td><td>$60.63</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$41.43</td><td class="rm">T/M/C flex</td></tr>
+          <tr><td class="i">c5a.xlarge</td><td>C</td><td>744.0</td><td>$0.3600</td><td>$267.84</td><td>$174.10</td><td>$115.17</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p">1Y</span><span class="p a3">3Y</span></div></td><td class="s">$98.57</td><td class="rm">T/M/C flex</td></tr>
+          <tr class="tot"><td class="i">TOTAL</td><td></td><td></td><td></td><td>$678.27</td><td></td><td></td><td></td><td></td><td class="s">$236.58</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RDS SQL -->
+  <div class="rp rp3">
+    <div class="tw">
+      <div class="tt">RDS – SQL Server (ap-southeast-1) <span class="bg">1 instance &middot; $91.82 OD</span></div>
+      <table>
+        <thead><tr><th>Instance</th><th>Family</th><th>Hours</th><th>OD Rate</th><th>OD Cost</th><th>1-Yr RI/SP</th><th>3-Yr RI/SP</th><th>Current</th><th>Rec. Plan</th><th>Proj. Savings</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td class="i">r5a.large</td><td>R</td><td>129.7</td><td>$0.7080</td><td>$91.82</td><td>$61.52</td><td>$41.32</td><td>—</td><td><div class="pb"><span class="p">OD</span><span class="p a1">1Y</span><span class="p">3Y</span></div></td><td class="s">$32.32</td><td class="rm">Low hrs – evaluate</td></tr>
+          <tr class="tot"><td class="i">TOTAL</td><td></td><td></td><td></td><td>$91.82</td><td></td><td></td><td></td><td></td><td class="s">$32.32</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONSOLIDATED -->
+  <div class="rp rp4">
+    <div class="tw">
+      <div class="tt">Consolidated – All Compute <span class="bg">24 instances</span></div>
+      <table>
+        <thead><tr><th>Category</th><th>Count</th><th>On-Demand</th><th>Projected (Blended)</th><th>Savings</th><th>Discount %</th></tr></thead>
+        <tbody>
+          <tr><td class="i">EC2 – Linux/UNIX</td><td>18</td><td>$5,994.75</td><td>$3,926.95</td><td class="s">$2,067.80</td><td class="s">34.5%</td></tr>
+          <tr><td class="i">EC2 – Windows</td><td>5</td><td>$678.27</td><td>$441.69</td><td class="s">$236.58</td><td class="s">34.9%</td></tr>
+          <tr><td class="i">RDS – SQL Server</td><td>1</td><td>$91.82</td><td>$59.50</td><td class="s">$32.32</td><td class="s">35.2%</td></tr>
+          <tr class="tot"><td class="i">TOTAL</td><td>24</td><td>$6,764.84</td><td>$4,428.14</td><td class="s">$2,336.70</td><td class="s">34.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB 3: COST & SAVINGS ========== -->
+<div class="mp3">
+  <div class="csum">
+    <div class="cr"><span class="lb">Current Bill (Pre-Tax)</span><span class="vl">$13,251.66</span></div>
+    <div class="cr sub"><span class="lb">Compute (RI/SP eligible)</span><span class="vl">$6,764.84</span></div>
+    <div class="cr sub"><span class="lb">Non-Compute Services</span><span class="vl">$6,486.82</span></div>
+    <div class="cr"><span class="lb">RI/SP Savings (Compute)</span><span class="vl" style="color:#15803d">– $2,336.70</span></div>
+    <div class="cr sub"><span class="lb">EC2 Linux</span><span class="vl" style="color:#15803d">– $2,067.80</span></div>
+    <div class="cr sub"><span class="lb">EC2 Windows</span><span class="vl" style="color:#15803d">– $236.58</span></div>
+    <div class="cr sub"><span class="lb">RDS SQL</span><span class="vl" style="color:#15803d">– $32.32</span></div>
+    <div class="cr"><span class="lb">Non-Compute Savings (Est.)</span><span class="vl" style="color:#15803d">– $1,471 to $2,658</span></div>
+    <div class="cr tl"><span class="lb">Projected Bill (Conservative)</span><span class="vl" style="color:#15803d">$9,444 /mo</span></div>
+    <div class="cr tl"><span class="lb">Projected Bill (Aggressive)</span><span class="vl" style="color:#15803d">$8,257 /mo</span></div>
+  </div>
+  <div class="sc sc3">
+    <div class="cd hl"><div class="cl">Annual Savings (Conservative)</div><div class="cv2">$45,687</div></div>
+    <div class="cd hl"><div class="cl">Annual Savings (Aggressive)</div><div class="cv2">$59,941</div></div>
+    <div class="cd pp"><div class="cl">Total Customer Discount</div><div class="cv2">28.7% – 37.7%</div></div>
+  </div>
+</div>
+
+<!-- ========== TAB 4: REGION-WISE ========== -->
+<div class="mp4">
+  <div class="stabs stabs2">
+    <label for="vt1">Region View</label>
+    <label for="vt2">Cross-Region</label>
+  </div>
+  <div class="vp vp1">
+    <div class="rg">
+      <div class="rc pr"><div class="rn">Asia Pacific (Singapore)</div><div class="rv" style="color:#0073bb">$12,780.96</div><div class="rp2">96.4% &middot; +5.9% MoM</div><div class="bar"><div class="bf b" style="width:96.4%"></div></div></div>
+      <div class="rc"><div class="rn">Asia Pacific (Mumbai)</div><div class="rv">$421.09</div><div class="rp2">3.2% &middot; EBS Snapshots only</div><div class="bar"><div class="bf b" style="width:3.2%"></div></div></div>
+      <div class="rc"><div class="rn">Other Regions</div><div class="rv">$49.61</div><div class="rp2">0.4% &middot; CloudTrail, KMS, S3</div><div class="bar"><div class="bf b" style="width:0.4%"></div></div></div>
+    </div>
+    <div class="tw">
+      <div class="tt">Singapore – Full Breakdown <span class="bg">Primary</span></div>
+      <table>
+        <thead><tr><th>Service</th><th>Cost</th><th>% of Region</th><th>RI/SP</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td class="i">EC2 Linux Compute</td><td>$5,994.75</td><td>46.9%</td><td style="color:#15803d;font-weight:700">✓</td><td class="rm">18 instances, 100% OD</td></tr>
+          <tr><td class="i">EC2 Windows Compute</td><td>$678.27</td><td>5.3%</td><td style="color:#15803d;font-weight:700">✓</td><td class="rm">5 instances, 100% OD</td></tr>
+          <tr><td class="i">EBS Snapshots</td><td>$1,234.36</td><td>9.7%</td><td>—</td><td class="rm">24,687 GB – review stale</td></tr>
+          <tr><td class="i">EBS gp3 Storage</td><td>$719.91</td><td>5.6%</td><td>—</td><td class="rm">7,429 GB provisioned</td></tr>
+          <tr><td class="i">Data Transfer</td><td>$1,823.59</td><td>14.3%</td><td>—</td><td class="rm">SG→Mum: $876 | Internet: $600</td></tr>
+          <tr><td class="i">S3 Standard</td><td>$1,365.61</td><td>10.7%</td><td>—</td><td class="rm">48,000 GB standard storage</td></tr>
+          <tr><td class="i">S3 Glacier Deep Archive</td><td>$189.93</td><td>1.5%</td><td>—</td><td class="rm">2.76M PUT requests!</td></tr>
+          <tr><td class="i">VPC</td><td>$128.71</td><td>1.0%</td><td>—</td><td class="rm">9 idle IPs ($33.23 waste)</td></tr>
+          <tr><td class="i">CloudWatch</td><td>$120.85</td><td>0.9%</td><td>—</td><td class="rm">221 GB log delivery to S3</td></tr>
+          <tr><td class="i">Directory Service</td><td>$105.65</td><td>0.8%</td><td>—</td><td class="rm">MS AD Standard, 1,488 hrs</td></tr>
+          <tr><td class="i">RDS SQL Server</td><td>$91.82</td><td>0.7%</td><td style="color:#15803d;font-weight:700">✓</td><td class="rm">r5a.large, only 130 hrs</td></tr>
+          <tr><td class="i">DMS</td><td>$83.33</td><td>0.7%</td><td>—</td><td class="rm">t3.medium, full month – active?</td></tr>
+          <tr><td class="i">GuardDuty</td><td>$78.09</td><td>0.6%</td><td>—</td><td class="rm">VPC: $51 | S3: $24</td></tr>
+          <tr><td class="i">NAT Gateway</td><td>$58.82</td><td>0.5%</td><td>—</td><td class="rm">744 hrs + 253 GB</td></tr>
+          <tr><td class="i">Security Hub</td><td>$54.37</td><td>0.4%</td><td>—</td><td class="rm">54,371 compliance checks</td></tr>
+          <tr><td class="i">CPU Credits</td><td>$32.11</td><td>0.3%</td><td>—</td><td class="rm">T3A burst – right-size?</td></tr>
+          <tr><td class="i">Other</td><td>$20.78</td><td>0.2%</td><td>—</td><td class="rm">Config, ECR, SNS</td></tr>
+          <tr class="tot"><td class="i">SINGAPORE TOTAL</td><td>$12,780.96</td><td>100%</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="vp vp2">
+    <div class="tw">
+      <div class="tt">Cross-Region Consolidated <span class="bg">3 regions</span></div>
+      <table>
+        <thead><tr><th>Region</th><th>Compute</th><th>Storage</th><th>Transfer</th><th>S3</th><th>Security</th><th>Other</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td class="i">Singapore</td><td>$6,764.84</td><td>$1,954.27</td><td>$1,823.59</td><td>$1,555.54</td><td>$186.83</td><td>$496.89</td><td style="font-weight:700">$12,780.96</td></tr

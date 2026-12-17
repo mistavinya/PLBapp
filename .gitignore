@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.local
+*.env.*.local
+
+# Logs
+*.log
+server_err.log
+server_out.log
+
+# Build output
+dist/
+build/
+
+# Uploads (runtime data, not source)
+plb-savings-engine/apps/api/uploads/*
+!plb-savings-engine/apps/api/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
