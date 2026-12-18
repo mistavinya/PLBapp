@@ -47,12 +47,13 @@ export function getRecommendation(id) {
     });
 }
 
-/** Recomputes the recommendation with a different 1yr/3yr customer discount pass-through %. */
-export function recomputeRecommendation(id, { oneYrSplitPct, threeYrSplitPct }) {
+/** Recomputes the recommendation with a different customer pass-through % and/or 1yr/3yr
+ *  commitment split % — per "PLB Algorithm Spec.md" §2 (split3yrPct is implied as 100 - split1yrPct). */
+export function recomputeRecommendation(id, { passThroughPct, split1yrPct, workloadPct, leftoverMinHours, hoursBasis }) {
   return request(`/api/reports/${id}/recommendation`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ oneYrSplitPct, threeYrSplitPct }),
+    body: JSON.stringify({ passThroughPct, split1yrPct, workloadPct, leftoverMinHours, hoursBasis }),
   }).then((body) => body.recommendation);
 }
 

@@ -196,7 +196,7 @@ tr.tot td { font-weight: 700; background: #f0f7ff; border-top: 2px solid #0073bb
 .dropzone:hover { background: #eaf4fc; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 
-/* Discount control (editable 1yr/3yr customer discount %, Pricing Table tab) */
+/* Discount control (editable customer pass-through % + 1yr/3yr commitment split, Pricing Table) */
 .discount-control {
   display: flex; align-items: flex-end; gap: 20px; background: #fff; border: 1px solid #e8e8e8;
   border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; flex-wrap: wrap;
@@ -205,6 +205,47 @@ tr.tot td { font-weight: 700; background: #f0f7ff; border-top: 2px solid #0073bb
 .discount-control input[type="number"] {
   width: 100px; padding: 9px 12px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 15px; font-family: inherit;
 }
+.discount-control .hint { font-size: 12px; color: #888; font-weight: 500; }
+
+/* Plan badge — the "clean RI/SP/1Y/3Y" indicator on the Pricing Table */
+.plan-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.plan-pill.sp { background: #e6f2fa; color: #0073bb; }
+.plan-pill.ri { background: #f1e9fb; color: #6b3fa0; }
+.plan-pill.rds { background: #e3f6f3; color: #0e7c6b; }
+.plan-pill.od { background: #f0f0f0; color: #555; }
+.plan-review-tag {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+  color: #b45309; background: #fff3cd; padding: 3px 8px; border-radius: 6px; margin-top: 4px;
+}
+.term-split { font-size: 12px; color: #666; margin-top: 5px; display: flex; gap: 8px; }
+.term-split b { color: #0f1b2d; }
+
+.compare-btn {
+  display: inline-flex; align-items: center; gap: 5px; background: none; border: 1px solid #d0d7de;
+  color: #0073bb; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+}
+.compare-btn:hover { background: #f5f8fb; }
+
+.compare-row td { background: #f7f9fc; padding: 0; border-bottom: 1px solid #e0e6ef; }
+.compare-panel { padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.compare-card { background: #fff; border: 1px solid #e3e8ef; border-radius: 8px; padding: 14px 16px; }
+.compare-card .cc-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #888; margin-bottom: 6px; font-weight: 700; }
+.compare-card .cc-value { font-size: 20px; font-weight: 800; font-family: monospace; color: #0f1b2d; }
+.compare-card.highlight { border-color: #0073bb; background: #f3f9ff; }
+.compare-card.highlight .cc-value { color: #0073bb; }
+.compare-blocks { display: flex; flex-wrap: wrap; gap: 6px; }
+.block-chip {
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #eef2f7; color: #444;
+}
+.block-chip.full { background: #e6f2fa; color: #0073bb; }
+.block-chip.leftover_promoted { background: #f1e9fb; color: #6b3fa0; }
+.block-chip.leftover_on_demand, .block-chip.on_demand { background: #f0f0f0; color: #555; }
+.compare-rates { font-size: 13px; color: #555; display: flex; flex-wrap: wrap; gap: 16px; }
+.compare-rates b { color: #0f1b2d; }
 
 /* Print-only report export — every tab stays in the DOM; CSS controls what's visible where. */
 .print-section-title { display: none; }

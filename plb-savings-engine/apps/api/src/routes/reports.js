@@ -71,11 +71,15 @@ router.get("/:id/recommendation", async (req, res, next) => {
   }
 });
 
-// POST /api/reports/:id/recommendation — recompute with salesperson-edited allocation values (FR-5).
+// POST /api/reports/:id/recommendation — recompute with salesperson-edited allocation values
+// (FR-5), per "PLB Algorithm Spec.md" §2. split1yrPct implies split3yrPct = 100 - split1yrPct,
+// so only one needs sending.
 const recomputeBodySchema = z.object({
   workloadPct: z.number().min(0).max(100).optional(),
-  oneYrSplitPct: z.number().min(0).max(100).optional(),
-  threeYrSplitPct: z.number().min(0).max(100).optional(),
+  passThroughPct: z.number().min(0).max(100).optional(),
+  split1yrPct: z.number().min(0).max(100).optional(),
+  leftoverMinHours: z.number().min(0).optional(),
+  hoursBasis: z.enum(["actual", "standard"]).optional(),
 });
 
 router.post("/:id/recommendation", async (req, res, next) => {

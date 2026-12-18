@@ -26958,16 +26958,46 @@
       "createdAt": "2026-12-18T06:31:24.034Z"
     },
     {
-      "id": "af2c76aa-5a30-49f6-b1a7-e63bd60f5b08",
+      "id": "bb05bb7d-0da3-4300-9a4c-4fea0305a531",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
       "workloadPct": 80,
-      "oneYrSplitPct": 50,
-      "threeYrSplitPct": 50,
-      "committedPct": 72.05,
-      "coverageStatus": "amber",
-      "requiresAdminApproval": true,
+      "committedPct": 63.6,
+      "coverageStatus": "green",
+      "requiresAdminApproval": false,
       "createdBy": "00000000-0000-0000-0000-000000000001",
-      "createdAt": "2026-12-18T06:41:37.316Z"
+      "config": {
+        "hoursBasis": "actual",
+        "leftoverMinHours": 500,
+        "split1yrPct": 50,
+        "split3yrPct": 50,
+        "passThroughPct": 50,
+        "workloadCapPct": 80,
+        "amberBandPct": 10,
+        "minMarginPct": 5
+      },
+      "defaultConfig": {
+        "hoursBasis": "actual",
+        "leftoverMinHours": 500,
+        "split1yrPct": 50,
+        "split3yrPct": 50,
+        "passThroughPct": 50,
+        "workloadCapPct": 80,
+        "amberBandPct": 10,
+        "minMarginPct": 5
+      },
+      "passThroughPct": 50,
+      "split1yrPct": 50,
+      "split3yrPct": 50,
+      "leftoverMinHours": 500,
+      "hoursBasis": "actual",
+      "monthHours": 744,
+      "annualFactor": 11.774193548387096,
+      "billingYear": 2026,
+      "billingMonthNum": 10,
+      "totalCustomerSavings": 1007.47,
+      "totalMistMargin": 1007.47,
+      "mistMarginPct": 17.5,
+      "createdAt": "2026-12-18T10:59:59.539Z"
     }
   ],
   "recommendationItems": [
@@ -28100,292 +28130,1172 @@
       "remarks": "Only 130 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "3b6757f9-b1d3-4718-b779-544644c99378",
+      "id": "e84f4944-ac2d-43cf-99ab-a1e1f7ea7bf0",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "99790ff6-7abd-46e4-ad7f-8983e298e83a",
-      "onDemandCost": 8.78,
-      "oneYrCost": 5.5,
-      "threeYrCost": 3.72,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 1.86,
-      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "t3a.micro|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3a.micro",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 743.88,
+      "lineItemIds": [
+        "99790ff6-7abd-46e4-ad7f-8983e298e83a"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "leftover_promoted",
+          "hours": 743.88,
+          "billedAsHours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.01,
+        "ri1yr": 0.0074,
+        "ri3yr": 0.005,
+        "sp1yr": 0.0074,
+        "sp3yr": 0.005
+      },
+      "costs": {
+        "onDemandCost": 8.78,
+        "commitCost": 4.61,
+        "odValue": 8.78,
+        "customerPays": 6.7,
+        "awsCost": 4.61
+      },
+      "savings": {
+        "grossDiscount": 4.17,
+        "customerSavings": 2.08,
+        "mistMargin": 2.08
+      },
+      "reason": "744 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "744 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)"
     },
     {
-      "id": "6e0b14bd-db20-437d-9755-499276f22137",
+      "id": "d23ad7cf-9692-4314-8894-a069b6649cc2",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "d6d5f68f-37f4-4c39-8e7b-c87592f87125",
-      "onDemandCost": 0.23,
-      "oneYrCost": 0.14,
-      "threeYrCost": 0.1,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 17 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "t3.micro|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3.micro",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 17.46,
+      "lineItemIds": [
+        "d6d5f68f-37f4-4c39-8e7b-c87592f87125"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 17.46,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 17.46
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 0.23,
+        "commitCost": 0,
+        "odValue": 0.23,
+        "customerPays": 0.23,
+        "awsCost": 0.23
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "17 hrs/mo (< 500) — kept On-Demand.",
+      "notes": [],
+      "review": false,
+      "remarks": "17 hrs/mo (< 500) — kept On-Demand."
     },
     {
-      "id": "7b6a5b12-056b-4fa9-a46c-b5498f27f197",
+      "id": "4d8bc45d-7848-4129-b16a-5aafe043e44b",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "b30f4afc-645d-49d6-9363-8d420f9b9b9a",
-      "onDemandCost": 26.68,
-      "oneYrCost": 16.73,
-      "threeYrCost": 11.31,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 5.65,
-      "remarks": "1131 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "t3a.small|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3a.small",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 1130.69,
+      "lineItemIds": [
+        "b30f4afc-645d-49d6-9363-8d420f9b9b9a"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 386.69,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_on_demand",
+          "hours": 386.69
+        }
+      ],
+      "rates": {
+        "onDemand": 0.02,
+        "ri1yr": 0.0148,
+        "ri3yr": 0.01,
+        "sp1yr": 0.0148,
+        "sp3yr": 0.01
+      },
+      "costs": {
+        "onDemandCost": 26.68,
+        "commitCost": 9.23,
+        "odValue": 17.56,
+        "customerPays": 22.52,
+        "awsCost": 18.35
+      },
+      "savings": {
+        "grossDiscount": 8.33,
+        "customerSavings": 4.16,
+        "mistMargin": 4.16
+      },
+      "reason": "1 full-month instance committed to a Savings Plan; 387 leftover hrs kept On-Demand (< 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Savings Plan; 387 leftover hrs kept On-Demand (< 500 hrs)"
     },
     {
-      "id": "e7418b95-d82f-478b-87d1-5233c1a515ec",
+      "id": "4b79c9a1-0478-45f1-83e4-6c20c783ab6b",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "55da31b0-9294-401f-9539-1f58eea188dd",
-      "onDemandCost": 231.66,
-      "oneYrCost": 145.77,
-      "threeYrCost": 98.16,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 49.08,
-      "remarks": "4908 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "t3a.medium|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3a.medium",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 4908.15,
+      "lineItemIds": [
+        "55da31b0-9294-401f-9539-1f58eea188dd"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 6,
+      "commit1yrQuantity": 3,
+      "commit3yrQuantity": 3,
+      "odHours": 444.15,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_on_demand",
+          "hours": 444.15
+        }
+      ],
+      "rates": {
+        "onDemand": 0.05,
+        "ri1yr": 0.0297,
+        "ri3yr": 0.02,
+        "sp1yr": 0.0297,
+        "sp3yr": 0.02
+      },
+      "costs": {
+        "onDemandCost": 231.66,
+        "commitCost": 110.93,
+        "odValue": 210.7,
+        "customerPays": 181.78,
+        "awsCost": 131.89
+      },
+      "savings": {
+        "grossDiscount": 99.77,
+        "customerSavings": 49.88,
+        "mistMargin": 49.88
+      },
+      "reason": "6 full-month instances committed to a Savings Plan; 444 leftover hrs kept On-Demand (< 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "6 full-month instances committed to a Savings Plan; 444 leftover hrs kept On-Demand (< 500 hrs)"
     },
     {
-      "id": "e75a7ffd-4150-4196-b7af-143b8c072c1d",
+      "id": "bae322d2-e2c0-4110-a32d-398c655182bf",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "2de87c59-21b4-43d9-a431-acebd36c2bc5",
-      "onDemandCost": 39.28,
-      "oneYrCost": 24.7,
-      "threeYrCost": 16.67,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 8.33,
-      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "t3.medium|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3.medium",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 744,
+      "lineItemIds": [
+        "2de87c59-21b4-43d9-a431-acebd36c2bc5"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.05,
+        "ri1yr": 0.0332,
+        "ri3yr": 0.0224,
+        "sp1yr": 0.0332,
+        "sp3yr": 0.0224
+      },
+      "costs": {
+        "onDemandCost": 39.28,
+        "commitCost": 20.68,
+        "odValue": 39.28,
+        "customerPays": 29.98,
+        "awsCost": 20.68
+      },
+      "savings": {
+        "grossDiscount": 18.6,
+        "customerSavings": 9.3,
+        "mistMargin": 9.3
+      },
+      "reason": "1 full-month instance committed to a Savings Plan",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Savings Plan"
     },
     {
-      "id": "720883d0-2cb8-4d98-9fd2-1107febaed08",
+      "id": "de3f70be-7e4a-44ef-8c9b-3e1295872f3d",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "c19ec394-8b48-4117-a480-6276912e5d45",
-      "onDemandCost": 198.99,
-      "oneYrCost": 125.21,
-      "threeYrCost": 84.32,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 42.16,
-      "remarks": "2108 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "t3a.large|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3a.large",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 2107.96,
+      "lineItemIds": [
+        "c19ec394-8b48-4117-a480-6276912e5d45"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 3,
+      "commit1yrQuantity": 1.5,
+      "commit3yrQuantity": 1.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_promoted",
+          "hours": 619.96,
+          "billedAsHours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.09,
+        "ri1yr": 0.0594,
+        "ri3yr": 0.04,
+        "sp1yr": 0.0594,
+        "sp3yr": 0.04
+      },
+      "costs": {
+        "onDemandCost": 198.99,
+        "commitCost": 110.93,
+        "odValue": 210.7,
+        "customerPays": 149.11,
+        "awsCost": 99.22
+      },
+      "savings": {
+        "grossDiscount": 99.77,
+        "customerSavings": 49.88,
+        "mistMargin": 49.88
+      },
+      "reason": "2 full-month instances committed to a Savings Plan; 620 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "2 full-month instances committed to a Savings Plan; 620 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)"
     },
     {
-      "id": "7e251d3a-fbcf-4c32-97a1-d929bbbb16c6",
+      "id": "1507c299-d3e5-4a90-9c4c-ba42348036a0",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "4c362e93-1214-44a4-ac80-40bbf760c1c4",
-      "onDemandCost": 89.28,
-      "oneYrCost": 56.54,
-      "threeYrCost": 38.69,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 19.34,
-      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "m5.large|Asia Pacific (Singapore)|Linux",
+      "instanceType": "m5.large",
+      "instanceFamily": "M",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 744,
+      "lineItemIds": [
+        "4c362e93-1214-44a4-ac80-40bbf760c1c4"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.12,
+        "ri1yr": 0.076,
+        "ri3yr": 0.052,
+        "sp1yr": 0.076,
+        "sp3yr": 0.052
+      },
+      "costs": {
+        "onDemandCost": 89.28,
+        "commitCost": 47.62,
+        "odValue": 89.28,
+        "customerPays": 68.45,
+        "awsCost": 47.62
+      },
+      "savings": {
+        "grossDiscount": 41.66,
+        "customerSavings": 20.83,
+        "mistMargin": 20.83
+      },
+      "reason": "1 full-month instance committed to a Savings Plan",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Savings Plan"
     },
     {
-      "id": "7859feb3-c7a2-4f2b-86b1-c0b08edf749e",
+      "id": "bdbc6320-4a82-4181-80fc-7909afb84bd2",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "ad045019-fc73-4a7d-ac63-1c9ad0e151fc",
-      "onDemandCost": 101.18,
-      "oneYrCost": 63.98,
-      "threeYrCost": 43.9,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 21.95,
-      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "r5a.large|Asia Pacific (Singapore)|Linux",
+      "instanceType": "r5a.large",
+      "instanceFamily": "R",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 744,
+      "lineItemIds": [
+        "ad045019-fc73-4a7d-ac63-1c9ad0e151fc"
+      ],
+      "plan": "RESERVED_INSTANCE",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.14,
+        "ri1yr": 0.086,
+        "ri3yr": 0.059,
+        "sp1yr": 0.086,
+        "sp3yr": 0.059
+      },
+      "costs": {
+        "onDemandCost": 101.18,
+        "commitCost": 53.94,
+        "odValue": 101.18,
+        "customerPays": 77.56,
+        "awsCost": 53.94
+      },
+      "savings": {
+        "grossDiscount": 47.24,
+        "customerSavings": 23.62,
+        "mistMargin": 23.62
+      },
+      "reason": "1 full-month instance committed to a Reserved Instance",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Reserved Instance"
     },
     {
-      "id": "e48c77d4-b44e-4cd0-a8a6-3e18bc774bc2",
+      "id": "a6303259-fc2e-438f-8bfd-d10d7694833f",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "48c5a8e0-8503-4303-b677-8262162ff8c5",
-      "onDemandCost": 192.44,
-      "oneYrCost": 121.37,
-      "threeYrCost": 83.1,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 41.55,
-      "remarks": "1093 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "c5a.xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "c5a.xlarge",
+      "instanceFamily": "C",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 1093.43,
+      "lineItemIds": [
+        "48c5a8e0-8503-4303-b677-8262162ff8c5"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 349.43,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_on_demand",
+          "hours": 349.43
+        }
+      ],
+      "rates": {
+        "onDemand": 0.18,
+        "ri1yr": 0.111,
+        "ri3yr": 0.076,
+        "sp1yr": 0.111,
+        "sp3yr": 0.076
+      },
+      "costs": {
+        "onDemandCost": 192.44,
+        "commitCost": 69.56,
+        "odValue": 130.94,
+        "customerPays": 161.75,
+        "awsCost": 131.06
+      },
+      "savings": {
+        "grossDiscount": 61.38,
+        "customerSavings": 30.69,
+        "mistMargin": 30.69
+      },
+      "reason": "1 full-month instance committed to a Savings Plan; 349 leftover hrs kept On-Demand (< 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Savings Plan; 349 leftover hrs kept On-Demand (< 500 hrs)"
     },
     {
-      "id": "e83d8c9a-9396-464a-908b-725bdbc17419",
+      "id": "4d525d59-1d9b-463b-9705-a955522a8c71",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "dce13595-4c37-4505-b6e8-c659ecbaa056",
-      "onDemandCost": 480.34,
-      "oneYrCost": 301.99,
-      "threeYrCost": 203.28,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 101.64,
-      "remarks": "2544 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "t3a.xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3a.xlarge",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 2544.16,
+      "lineItemIds": [
+        "dce13595-4c37-4505-b6e8-c659ecbaa056"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 3,
+      "commit1yrQuantity": 1.5,
+      "commit3yrQuantity": 1.5,
+      "odHours": 312.16,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_on_demand",
+          "hours": 312.16
+        }
+      ],
+      "rates": {
+        "onDemand": 0.19,
+        "ri1yr": 0.1187,
+        "ri3yr": 0.0799,
+        "sp1yr": 0.1187,
+        "sp3yr": 0.0799
+      },
+      "costs": {
+        "onDemandCost": 480.34,
+        "commitCost": 221.64,
+        "odValue": 421.4,
+        "customerPays": 380.46,
+        "awsCost": 280.57
+      },
+      "savings": {
+        "grossDiscount": 199.77,
+        "customerSavings": 99.88,
+        "mistMargin": 99.88
+      },
+      "reason": "3 full-month instances committed to a Savings Plan; 312 leftover hrs kept On-Demand (< 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "3 full-month instances committed to a Savings Plan; 312 leftover hrs kept On-Demand (< 500 hrs)"
     },
     {
-      "id": "d9ee4e97-a042-4788-af27-65b34b163f57",
+      "id": "ddb8cdb2-e969-4567-8f1c-999a2d6782c9",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "85894cad-de0d-463b-a749-9a5ce84ec102",
-      "onDemandCost": 370.29,
-      "oneYrCost": 232.79,
-      "threeYrCost": 160.64,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 80.32,
-      "remarks": "1361 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "r5a.xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "r5a.xlarge",
+      "instanceFamily": "R",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 1361.37,
+      "lineItemIds": [
+        "85894cad-de0d-463b-a749-9a5ce84ec102"
+      ],
+      "plan": "RESERVED_INSTANCE",
+      "commitQuantity": 2,
+      "commit1yrQuantity": 1,
+      "commit3yrQuantity": 1,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_promoted",
+          "hours": 617.37,
+          "billedAsHours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.27,
+        "ri1yr": 0.171,
+        "ri3yr": 0.118,
+        "sp1yr": 0.171,
+        "sp3yr": 0.118
+      },
+      "costs": {
+        "onDemandCost": 370.29,
+        "commitCost": 215.02,
+        "odValue": 404.73,
+        "customerPays": 275.43,
+        "awsCost": 180.57
+      },
+      "savings": {
+        "grossDiscount": 189.72,
+        "customerSavings": 94.86,
+        "mistMargin": 94.86
+      },
+      "reason": "1 full-month instance committed to a Reserved Instance; 617 leftover hrs promoted to one more a Reserved Instance commitment (>= 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Reserved Instance; 617 leftover hrs promoted to one more a Reserved Instance commitment (>= 500 hrs)"
     },
     {
-      "id": "e6331e85-cf51-413f-8609-eff5b6301740",
+      "id": "45c6f9ee-9d44-48ad-97d8-eb9f7767ab56",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "6260438b-403c-42e3-81d6-66588ee288c6",
-      "onDemandCost": 490.35,
-      "oneYrCost": 309.25,
-      "threeYrCost": 211.74,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 105.87,
-      "remarks": "1393 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "c5a.2xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "c5a.2xlarge",
+      "instanceFamily": "C",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 1393.03,
+      "lineItemIds": [
+        "6260438b-403c-42e3-81d6-66588ee288c6"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 2,
+      "commit1yrQuantity": 1,
+      "commit3yrQuantity": 1,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "leftover_promoted",
+          "hours": 649.03,
+          "billedAsHours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.35,
+        "ri1yr": 0.222,
+        "ri3yr": 0.152,
+        "sp1yr": 0.222,
+        "sp3yr": 0.152
+      },
+      "costs": {
+        "onDemandCost": 490.35,
+        "commitCost": 278.26,
+        "odValue": 523.78,
+        "customerPays": 367.59,
+        "awsCost": 244.83
+      },
+      "savings": {
+        "grossDiscount": 245.52,
+        "customerSavings": 122.76,
+        "mistMargin": 122.76
+      },
+      "reason": "1 full-month instance committed to a Savings Plan; 649 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "1 full-month instance committed to a Savings Plan; 649 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)"
     },
     {
-      "id": "deb0aafa-8093-4c30-bc17-643582500213",
+      "id": "1353e596-1892-4063-b7f9-63073a38901e",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "4ba3cc60-83b7-4608-b0a1-0212b33596dc",
-      "onDemandCost": 182.75,
-      "oneYrCost": 114.95,
-      "threeYrCost": 77.39,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 484 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "t3a.2xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "t3a.2xlarge",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 483.99,
+      "lineItemIds": [
+        "4ba3cc60-83b7-4608-b0a1-0212b33596dc"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 483.99,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 483.99
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 182.75,
+        "commitCost": 0,
+        "odValue": 182.75,
+        "customerPays": 182.75,
+        "awsCost": 182.75
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "484 hrs/mo (< 500) — kept On-Demand.",
+      "notes": [],
+      "review": false,
+      "remarks": "484 hrs/mo (< 500) — kept On-Demand."
     },
     {
-      "id": "f7eb7478-1f54-424a-8a44-3f78b1da2c5e",
+      "id": "22418b52-acef-45c7-a0be-1555de70e865",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "1fad842b-afd0-433a-b7d4-f6b02b6d4619",
-      "onDemandCost": 199.67,
-      "oneYrCost": 126.03,
-      "threeYrCost": 86.49,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 494 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "c5ad.2xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "c5ad.2xlarge",
+      "instanceFamily": "C",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 494.23,
+      "lineItemIds": [
+        "1fad842b-afd0-433a-b7d4-f6b02b6d4619"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 494.23,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 494.23
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 199.67,
+        "commitCost": 0,
+        "odValue": 199.67,
+        "customerPays": 199.67,
+        "awsCost": 199.67
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "494 hrs/mo (< 500) — kept On-Demand.",
+      "notes": [],
+      "review": false,
+      "remarks": "494 hrs/mo (< 500) — kept On-Demand."
     },
     {
-      "id": "cd44cfb7-908b-4f8e-a5d4-c15d647db452",
+      "id": "0cc2ed2a-2fa6-41cf-b059-01feddfe7ac6",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "3ecfc3ea-eabc-4d53-b812-a40f55ecb04c",
-      "onDemandCost": 1047.55,
-      "oneYrCost": 660.67,
-      "threeYrCost": 452.35,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 226.18,
-      "remarks": "1488 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "c5a.4xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "c5a.4xlarge",
+      "instanceFamily": "C",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 1488,
+      "lineItemIds": [
+        "3ecfc3ea-eabc-4d53-b812-a40f55ecb04c"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 2,
+      "commit1yrQuantity": 1,
+      "commit3yrQuantity": 1,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "full",
+          "hours": 744
+        },
+        {
+          "type": "full",
+          "hours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.7,
+        "ri1yr": 0.444,
+        "ri3yr": 0.304,
+        "sp1yr": 0.444,
+        "sp3yr": 0.304
+      },
+      "costs": {
+        "onDemandCost": 1047.55,
+        "commitCost": 556.51,
+        "odValue": 1047.55,
+        "customerPays": 802.03,
+        "awsCost": 556.51
+      },
+      "savings": {
+        "grossDiscount": 491.04,
+        "customerSavings": 245.52,
+        "mistMargin": 245.52
+      },
+      "reason": "2 full-month instances committed to a Savings Plan",
+      "notes": [],
+      "review": false,
+      "remarks": "2 full-month instances committed to a Savings Plan"
     },
     {
-      "id": "e9981de5-ac48-41df-8353-d4fc5e680feb",
+      "id": "88a16b50-4e10-4f65-8d07-7cf30592c0f6",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "8b612f97-8239-4c91-ae28-c8d86f798798",
-      "onDemandCost": 31.05,
-      "oneYrCost": 19.58,
-      "threeYrCost": 15.1,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 42 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "g4dn.xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "g4dn.xlarge",
+      "instanceFamily": "G",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 42.19,
+      "lineItemIds": [
+        "8b612f97-8239-4c91-ae28-c8d86f798798"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 42.19,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 42.19
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 31.05,
+        "commitCost": 0,
+        "odValue": 31.05,
+        "customerPays": 31.05,
+        "awsCost": 31.05
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "GPU/accelerator family — usage is too variable to commit; kept On-Demand for manual review.",
+      "notes": [],
+      "review": true,
+      "remarks": "GPU/accelerator family — usage is too variable to commit; kept On-Demand for manual review."
     },
     {
-      "id": "736bbe32-2b97-46c7-9897-9180701b7ed1",
+      "id": "69b62a86-f785-431e-b67d-8fc18061fa67",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "8a8f12d1-fd35-4975-b7e6-cc91111cc3a3",
-      "onDemandCost": 1045.26,
-      "oneYrCost": 658.49,
-      "threeYrCost": 451.36,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 225.68,
-      "remarks": "742 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+      "groupKey": "c5a.8xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "c5a.8xlarge",
+      "instanceFamily": "C",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 742.38,
+      "lineItemIds": [
+        "8a8f12d1-fd35-4975-b7e6-cc91111cc3a3"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "leftover_promoted",
+          "hours": 742.38,
+          "billedAsHours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 1.41,
+        "ri1yr": 0.887,
+        "ri3yr": 0.608,
+        "sp1yr": 0.887,
+        "sp3yr": 0.608
+      },
+      "costs": {
+        "onDemandCost": 1045.26,
+        "commitCost": 556.14,
+        "odValue": 1047.55,
+        "customerPays": 799.56,
+        "awsCost": 553.85
+      },
+      "savings": {
+        "grossDiscount": 491.41,
+        "customerSavings": 245.7,
+        "mistMargin": 245.7
+      },
+      "reason": "742 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "742 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)"
     },
     {
-      "id": "0832b8b7-047d-4d51-9478-e392db559cce",
+      "id": "fe77fa14-7d84-42f5-b96d-6908016b0758",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "10e383e8-a92d-4a24-bb15-d946bd5d2e1f",
-      "onDemandCost": 1258.97,
-      "oneYrCost": 793.03,
-      "threeYrCost": 612.65,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 328 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "g5g.16xlarge|Asia Pacific (Singapore)|Linux",
+      "instanceType": "g5g.16xlarge",
+      "instanceFamily": "G",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Linux",
+      "resourceType": "ec2-linux",
+      "totalHours": 327.9,
+      "lineItemIds": [
+        "10e383e8-a92d-4a24-bb15-d946bd5d2e1f"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 327.9,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 327.9
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 1258.97,
+        "commitCost": 0,
+        "odValue": 1258.97,
+        "customerPays": 1258.97,
+        "awsCost": 1258.97
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "GPU/accelerator family — usage is too variable to commit; kept On-Demand for manual review.",
+      "notes": [],
+      "review": true,
+      "remarks": "GPU/accelerator family — usage is too variable to commit; kept On-Demand for manual review."
     },
     {
-      "id": "b0810ba6-2842-404e-8921-c3020af12a89",
+      "id": "a08a8a8f-d51b-4cc0-ad7c-3174e5e3ab8e",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "c078e971-8bc5-4b6f-884f-67839695a59d",
-      "onDemandCost": 44.05,
-      "oneYrCost": 32.3,
-      "threeYrCost": 25.79,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_sp",
-      "projectedSavings": 16.15,
-      "remarks": "672 hrs/mo (500-700) — recommending a 1-Year Savings Plan."
+      "groupKey": "t3a.medium|Asia Pacific (Singapore)|Windows",
+      "instanceType": "t3a.medium",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Windows",
+      "resourceType": "ec2-windows",
+      "totalHours": 671.55,
+      "lineItemIds": [
+        "c078e971-8bc5-4b6f-884f-67839695a59d"
+      ],
+      "plan": "SAVINGS_PLAN",
+      "commitQuantity": 1,
+      "commit1yrQuantity": 0.5,
+      "commit3yrQuantity": 0.5,
+      "odHours": 0,
+      "blocks": [
+        {
+          "type": "leftover_promoted",
+          "hours": 671.55,
+          "billedAsHours": 744
+        }
+      ],
+      "rates": {
+        "onDemand": 0.07,
+        "ri1yr": 0.0481,
+        "ri3yr": 0.0384,
+        "sp1yr": 0.0481,
+        "sp3yr": 0.0384
+      },
+      "costs": {
+        "onDemandCost": 44.05,
+        "commitCost": 32.18,
+        "odValue": 48.8,
+        "customerPays": 35.74,
+        "awsCost": 27.43
+      },
+      "savings": {
+        "grossDiscount": 16.62,
+        "customerSavings": 8.31,
+        "mistMargin": 8.31
+      },
+      "reason": "672 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)",
+      "notes": [],
+      "review": false,
+      "remarks": "672 leftover hrs promoted to one more a Savings Plan commitment (>= 500 hrs)"
     },
     {
-      "id": "80d16763-9e8e-4086-b3c4-4513a17772f6",
+      "id": "f2b72dda-a264-49c3-a7ee-07c2a3beca81",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "b99f87be-d04f-4dd4-a5fe-1231fba8c468",
-      "onDemandCost": 99.04,
-      "oneYrCost": null,
-      "threeYrCost": null,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 0,
-      "remarks": "812 hrs/mo (>=700) — recommending a 3-Year Reserved Instance. AWS's current on-demand rate is 22.6% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
+      "groupKey": "t3a.large|Asia Pacific (Singapore)|Windows",
+      "instanceType": "t3a.large",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Windows",
+      "resourceType": "ec2-windows",
+      "totalHours": 811.84,
+      "lineItemIds": [
+        "b99f87be-d04f-4dd4-a5fe-1231fba8c468"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 811.84,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 811.84
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 99.04,
+        "commitCost": 0,
+        "odValue": 99.04,
+        "customerPays": 99.04,
+        "awsCost": 99.04
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": null,
+      "notes": [
+        "Pricing API found an on-demand rate but no 1yr/3yr Reserved Instance rate for this instance/region/OS combination — commitment pricing not available."
+      ],
+      "review": true,
+      "remarks": "Pricing API found an on-demand rate but no 1yr/3yr Reserved Instance rate for this instance/region/OS combination — commitment pricing not available."
     },
     {
-      "id": "d7dc5ea8-4289-45c3-b3d6-5fc20b68e73b",
+      "id": "36710f0b-7353-4e3a-8652-8c6cc854994c",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "68c5a2bd-74a7-4f50-b58b-5c3f34371d85",
-      "onDemandCost": 141.03,
-      "oneYrCost": null,
-      "threeYrCost": null,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_sp",
-      "projectedSavings": 0,
-      "remarks": "619 hrs/mo (500-700) — recommending a 1-Year Savings Plan. AWS's current on-demand rate is 40.4% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
+      "groupKey": "r5a.large|Asia Pacific (Singapore)|Windows",
+      "instanceType": "r5a.large",
+      "instanceFamily": "R",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Windows",
+      "resourceType": "ec2-windows",
+      "totalHours": 618.55,
+      "lineItemIds": [
+        "68c5a2bd-74a7-4f50-b58b-5c3f34371d85"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 618.55,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 618.55
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 141.03,
+        "commitCost": 0,
+        "odValue": 141.03,
+        "customerPays": 141.03,
+        "awsCost": 141.03
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": null,
+      "notes": [
+        "Pricing API found an on-demand rate but no 1yr/3yr Reserved Instance rate for this instance/region/OS combination — commitment pricing not available."
+      ],
+      "review": true,
+      "remarks": "Pricing API found an on-demand rate but no 1yr/3yr Reserved Instance rate for this instance/region/OS combination — commitment pricing not available."
     },
     {
-      "id": "00aa2eda-756e-4d0f-a66e-df712255569a",
+      "id": "48095118-6c5e-4e2f-bb7e-09e55f3961c6",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "9f13dcab-ba91-4f25-95d1-64768acd44a9",
-      "onDemandCost": 126.31,
-      "oneYrCost": 92.57,
-      "threeYrCost": 73.89,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 481 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "t3a.xlarge|Asia Pacific (Singapore)|Windows",
+      "instanceType": "t3a.xlarge",
+      "instanceFamily": "T",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Windows",
+      "resourceType": "ec2-windows",
+      "totalHours": 481.36,
+      "lineItemIds": [
+        "9f13dcab-ba91-4f25-95d1-64768acd44a9"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 481.36,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 481.36
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 126.31,
+        "commitCost": 0,
+        "odValue": 126.31,
+        "customerPays": 126.31,
+        "awsCost": 126.31
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "481 hrs/mo (< 500) — kept On-Demand.",
+      "notes": [],
+      "review": false,
+      "remarks": "481 hrs/mo (< 500) — kept On-Demand."
     },
     {
-      "id": "61560284-1a63-4aa0-b20c-a2cb341dd205",
+      "id": "973449b8-9c38-4cce-baf0-8d30fe9bf656",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "8f240630-32e3-4d9e-8b88-691ee2a0f973",
-      "onDemandCost": 267.84,
-      "oneYrCost": null,
-      "threeYrCost": null,
-      "recommendedPlan": "3yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 0,
-      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance. AWS's current on-demand rate is 51.1% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
+      "groupKey": "c5a.xlarge|Asia Pacific (Singapore)|Windows",
+      "instanceType": "c5a.xlarge",
+      "instanceFamily": "C",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Windows",
+      "resourceType": "ec2-windows",
+      "totalHours": 744,
+      "lineItemIds": [
+        "8f240630-32e3-4d9e-8b88-691ee2a0f973"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 744,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 744
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 267.84,
+        "commitCost": 0,
+        "odValue": 267.84,
+        "customerPays": 267.84,
+        "awsCost": 267.84
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": null,
+      "notes": [
+        "Pricing API found an on-demand rate but no 1yr/3yr Reserved Instance rate for this instance/region/OS combination — commitment pricing not available."
+      ],
+      "review": true,
+      "remarks": "Pricing API found an on-demand rate but no 1yr/3yr Reserved Instance rate for this instance/region/OS combination — commitment pricing not available."
     },
     {
-      "id": "7a1c4a34-c9a1-47de-8c11-6d0f86eb886e",
+      "id": "a56214ec-d407-4d58-955e-6658ad80e8d2",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "023a33d1-f7ad-46da-9249-0222cee4db0d",
-      "onDemandCost": 91.82,
-      "oneYrCost": 85.34,
-      "threeYrCost": 81.84,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 130 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+      "groupKey": "r5a.large|Asia Pacific (Singapore)|Windows + SQL Server",
+      "instanceType": "r5a.large",
+      "instanceFamily": "R",
+      "region": "Asia Pacific (Singapore)",
+      "os": "Windows + SQL Server",
+      "resourceType": "ec2-windows-sql",
+      "totalHours": 129.7,
+      "lineItemIds": [
+        "023a33d1-f7ad-46da-9249-0222cee4db0d"
+      ],
+      "plan": "ON_DEMAND",
+      "commitQuantity": 0,
+      "commit1yrQuantity": 0,
+      "commit3yrQuantity": 0,
+      "odHours": 129.7,
+      "blocks": [
+        {
+          "type": "on_demand",
+          "hours": 129.7
+        }
+      ],
+      "rates": null,
+      "costs": {
+        "onDemandCost": 91.82,
+        "commitCost": 0,
+        "odValue": 91.82,
+        "customerPays": 91.82,
+        "awsCost": 91.82
+      },
+      "savings": {
+        "grossDiscount": 0,
+        "customerSavings": 0,
+        "mistMargin": 0
+      },
+      "reason": "130 hrs/mo (< 500) — kept On-Demand.",
+      "notes": [],
+      "review": false,
+      "remarks": "130 hrs/mo (< 500) — kept On-Demand."
     }
   ],
   "nonComputeRecommendations": [],

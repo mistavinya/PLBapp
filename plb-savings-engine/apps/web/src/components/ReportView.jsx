@@ -1,19 +1,22 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { ChevronDown, ChevronUp, AlertTriangle } from "lucide-react";
 import { recomputeRecommendation } from "../api/client.js";
 
-// Usage hours alone decide both vehicle and term (19 Dec fix — a growth-trend override that
-// briefly existed on 18 Dec sometimes showed a >=700-hr instance as 1yr, which was wrong).
-// tmc_pooled/r_separate/r_sp_safety/g_evaluate are kept so older stored reports from the
-// superseded 17 Dec family-based rule still render a readable label.
-const STRATEGY_LABEL = {
-  low_usage_od: "Low Usage (<500 hrs/mo) — Kept On-Demand",
-  usage_sp: "Moderate Usage (500-700 hrs/mo) — Savings Plan",
-  usage_ri: "High Usage (>=700 hrs/mo) — Reserved Instance",
-  rds_ri: "RDS — Reserved Instance (manual quote pending)",
-  tmc_pooled: "T/M/C — Pooled Savings Plan",
-  r_separate: "R Family — Reserved Instance",
-  r_sp_safety: "R Family — Savings Plan (moderate usage, safety)",
-  g_evaluate: "G Family (GPU) — Evaluate / On-Demand",
+// "plan" is the vehicle a recommendation item's FULL commitment blocks got assigned, per
+// "PLB Algorithm Spec.md" §3 — family decides this, not usage hours. ON_DEMAND covers every
+// case where nothing got committed (low usage, missing pricing, GPU/accelerator review, or a
+// commitment that wasn't actually worth it).
+const PLAN_LABEL = {
+  SAVINGS_PLAN: "Savings Plan",
+  RESERVED_INSTANCE: "Reserved Instance",
+  RDS_RI: "RDS Reserved Instance",
+  ON_DEMAND: "On-Demand",
+};
+const PLAN_BADGE_CLASS = {
+  SAVINGS_PLAN: "sp",
+  RESERVED_INSTANCE: "ri",
+  RDS_RI: "rds",
+  ON_DEMAND: "od",
 };
 
 const CATEGORY_LABEL = {
@@ -24,30 +27,33 @@ const CATEGORY_LABEL = {
   other: "Other",
 };
 
-const RESOURCE_TYPE_LABEL = {
-  "ec2-linux": "EC2 — Linux",
-  "ec2-windows": "EC2 — Windows",
-  "ec2-windows-sql": "EC2 — Windows + SQL Server",
-  rds: "RDS",
-};
-
-const FAMILY_LABEL = {
-  T: "T family",
-  M: "M family",
-  C: "C family",
-  R: "R family",
-  G: "G family (GPU)",
+const OS_LABEL = {
+  Linux: "EC2 — Linux",
+  Windows: "EC2 — Windows",
+  "Windows + SQL Server": "EC2 — Windows + SQL Server",
   RDS: "RDS",
 };
 
-// A compute instance running fewer hours than this (out of ~720-744 in a full month) gets
-// flagged on the Anomalies tab — the one signal derivable from a single month's bill without
-// AWS Cost Anomaly Detection or a prior month to compare against (neither is wired up yet).
+const BLOCK_LABEL = {
+  full: "Full month",
+  leftover_promoted: "Leftover (promoted)",
+  leftover_on_demand: "Leftover (On-Demand)",
+  on_demand: "On-Demand",
+};
+
+// A compute group running fewer hours than this, with nothing committed at all, gets flagged
+// on the Anomalies tab — the one signal derivable from a single month's bill without AWS Cost
+// Anomaly Detection or a prior month to compare against (neither is wired up yet).
 const PARTIAL_MONTH_HOURS_THRESHOLD = 360;
 
 function money(n) {
   if (n == null) return "—";
   return `$${Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function rate(n) {
+  if (n == null) return "—";
+  return `$${Number(n).toFixed(4)}/hr`;
 }
 
 const TABS = [
@@ -104,35 +110,40 @@ export default function ReportView({ reportId, report, lineItems, recommendation
   );
 }
 
-/** All derived numbers, computed once and shared across tabs. Plain function, not a hook. */
+/**
+ * All derived numbers, computed once and shared across tabs. Plain function, not a hook.
+ *
+ * recommendation.items are now one row per (instanceType, region, OS) GROUP (per the spec),
+ * not one row per raw bill line item — each item is already self-describing (instanceType,
+ * region, os, totalHours, plan, blocks, costs, savings, review, remarks), so the tabs below
+ * use them directly instead of re-joining against lineItems the way the old per-line-item
+ * model needed to.
+ */
 function buildReportData(lineItems, recommendation, report) {
-  const itemsById = new Map((recommendation.items || []).map((i) => [i.billLineItemId, i]));
-  const computeRows = lineItems
-    .filter((li) => li.category === "compute")
-    .map((li) => ({ li, rec: itemsById.get(li.id) }))
-    .filter((row) => row.rec);
+  const computeItems = recommendation.items || [];
 
-  const totalComputeOnDemand = computeRows.reduce((sum, { rec }) => sum + Number(rec.onDemandCost || 0), 0);
-  const totalComputeSavings = computeRows.reduce((sum, { rec }) => sum + Number(rec.projectedSavings || 0), 0);
+  const totalComputeOnDemand = computeItems.reduce((sum, i) => sum + Number(i.costs?.onDemandCost || 0), 0);
+  const totalComputeSavings = computeItems.reduce((sum, i) => sum + Number(i.savings?.customerSavings || 0), 0);
   const computeSavingsPct = totalComputeOnDemand > 0 ? (totalComputeSavings / totalComputeOnDemand) * 100 : 0;
 
-  const familyGroups = {};
-  for (const { rec } of computeRows) {
-    const key = rec.familyGroupStrategy;
-    familyGroups[key] ??= { count: 0, onDemand: 0, savings: 0 };
-    familyGroups[key].count += 1;
-    familyGroups[key].onDemand += Number(rec.onDemandCost || 0);
-    familyGroups[key].savings += Number(rec.projectedSavings || 0);
+  const planGroups = {};
+  for (const item of computeItems) {
+    const key = item.plan;
+    planGroups[key] ??= { count: 0, onDemand: 0, savings: 0, review: 0 };
+    planGroups[key].count += 1;
+    planGroups[key].onDemand += Number(item.costs?.onDemandCost || 0);
+    planGroups[key].savings += Number(item.savings?.customerSavings || 0);
+    if (item.review) planGroups[key].review += 1;
   }
 
-  const resourceTypeGroups = {};
-  for (const { li, rec } of computeRows) {
-    const key = li.resourceType;
-    resourceTypeGroups[key] ??= { count: 0, onDemand: 0, savings: 0, rows: [] };
-    resourceTypeGroups[key].count += 1;
-    resourceTypeGroups[key].onDemand += Number(rec.onDemandCost || 0);
-    resourceTypeGroups[key].savings += Number(rec.projectedSavings || 0);
-    resourceTypeGroups[key].rows.push({ li, rec });
+  const osGroups = {};
+  for (const item of computeItems) {
+    const key = item.os || "Unknown";
+    osGroups[key] ??= { count: 0, onDemand: 0, savings: 0, rows: [] };
+    osGroups[key].count += 1;
+    osGroups[key].onDemand += Number(item.costs?.onDemandCost || 0);
+    osGroups[key].savings += Number(item.savings?.customerSavings || 0);
+    osGroups[key].rows.push(item);
   }
 
   const nonComputeItems = lineItems.filter((li) => li.category !== "compute");
@@ -156,50 +167,52 @@ function buildReportData(lineItems, recommendation, report) {
     else regionGroups[key].nonCompute += Number(li.onDemandCost || 0);
   }
 
-  const partialMonthInstances = computeRows.filter(
-    ({ li }) => Number(li.usageQuantity || 0) > 0 && Number(li.usageQuantity) < PARTIAL_MONTH_HOURS_THRESHOLD
+  const reviewItems = computeItems.filter((i) => i.review);
+  const partialMonthGroups = computeItems.filter(
+    (i) => i.commitQuantity === 0 && Number(i.totalHours || 0) > 0 && Number(i.totalHours) < PARTIAL_MONTH_HOURS_THRESHOLD
   );
 
   return {
-    computeRows,
+    computeItems,
     totalComputeOnDemand,
     totalComputeSavings,
     computeSavingsPct,
-    familyGroups,
-    resourceTypeGroups,
+    planGroups,
+    osGroups,
     nonComputeItems,
     nonComputeByCategory,
     totalNonComputeOnDemand,
     totalBillOnDemand,
     regionGroups,
-    partialMonthInstances,
+    reviewItems,
+    partialMonthGroups,
     recommendation,
     report,
   };
 }
 
-// Editable 1yr/3yr customer discount pass-through % — shared between the Consolidated Summary
-// and Pricing Table tabs so a salesperson can adjust it from either place; both recompute the
-// same server-side recommendation via POST /api/reports/:id/recommendation.
-function DiscountControl({ reportId, oneYrSplitPct, threeYrSplitPct, onRecommendationUpdated }) {
-  const [oneYrInput, setOneYrInput] = useState(oneYrSplitPct);
-  const [threeYrInput, setThreeYrInput] = useState(threeYrSplitPct);
+// Editable customer pass-through % + 1yr/3yr commitment split — shared between the
+// Consolidated Summary and Pricing Table tabs so a salesperson can adjust it from either
+// place; both recompute the same server-side recommendation via
+// POST /api/reports/:id/recommendation (see "PLB Algorithm Spec.md" §2).
+function DiscountControl({ reportId, passThroughPct, split1yrPct, onRecommendationUpdated }) {
+  const [passInput, setPassInput] = useState(passThroughPct);
+  const [splitInput, setSplitInput] = useState(split1yrPct);
   const [applying, setApplying] = useState(false);
   const [applyError, setApplyError] = useState(null);
 
-  // Keep the inputs in sync if the other tab (or a settings change) updated the recommendation.
   useEffect(() => {
-    setOneYrInput(oneYrSplitPct);
-    setThreeYrInput(threeYrSplitPct);
-  }, [oneYrSplitPct, threeYrSplitPct]);
+    setPassInput(passThroughPct);
+    setSplitInput(split1yrPct);
+  }, [passThroughPct, split1yrPct]);
 
   async function apply() {
     setApplying(true);
     setApplyError(null);
     try {
       const updated = await recomputeRecommendation(reportId, {
-        oneYrSplitPct: Number(oneYrInput),
-        threeYrSplitPct: Number(threeYrInput),
+        passThroughPct: Number(passInput),
+        split1yrPct: Number(splitInput),
       });
       onRecommendationUpdated(updated);
     } catch (err) {
@@ -209,15 +222,18 @@ function DiscountControl({ reportId, oneYrSplitPct, threeYrSplitPct, onRecommend
     }
   }
 
+  const split3yr = 100 - Number(splitInput || 0);
+
   return (
     <div className="discount-control no-print">
       <div className="field">
-        <span>1-Yr customer discount %</span>
-        <input type="number" min="0" max="100" value={oneYrInput} onChange={(e) => setOneYrInput(e.target.value)} />
+        <span>Customer pass-through %</span>
+        <input type="number" min="0" max="100" value={passInput} onChange={(e) => setPassInput(e.target.value)} />
       </div>
       <div className="field">
-        <span>3-Yr customer discount %</span>
-        <input type="number" min="0" max="100" value={threeYrInput} onChange={(e) => setThreeYrInput(e.target.value)} />
+        <span>1-Yr commitment split %</span>
+        <input type="number" min="0" max="100" value={splitInput} onChange={(e) => setSplitInput(e.target.value)} />
+        <span className="hint">3-Yr gets the remaining {split3yr}%</span>
       </div>
       <button className="btn btn-p" onClick={apply} disabled={applying}>
         {applying ? "Applying…" : "Apply"}
@@ -231,33 +247,23 @@ function DiscountControl({ reportId, oneYrSplitPct, threeYrSplitPct, onRecommend
   );
 }
 
-// RI/SP coverage flag — green within ±2 points of the Settings-page target, amber 2-10 points
-// away (either direction), red beyond that (admin approval, Phase 2). Internal-only, so it's
-// hidden from the printed customer PDF.
-//
-// Fixed band widths, kept in sync with GREEN_BAND_PCT/AMBER_BAND_PCT in recommendationEngine.js
-// — only the target % is settings-driven, these widths are not.
-const COVERAGE_GREEN_BAND_PCT = 2;
-const COVERAGE_AMBER_BAND_PCT = 10;
-
-function coverageStatusFor(committedPct, workloadPct) {
+// RI/SP coverage flag — green at or under the Settings-page target, amber up to target+band,
+// red beyond that (admin approval, Phase 2). Asymmetric per the spec — there's no "too low"
+// flag, only going over the cap matters. Internal-only, hidden from the printed customer PDF.
+function coverageStatusFor(committedPct, workloadPct, amberBandPct = 10) {
   if (committedPct == null || workloadPct == null) return null;
-  const diff = Math.abs(committedPct - workloadPct);
-  if (diff > COVERAGE_AMBER_BAND_PCT) return "red";
-  if (diff > COVERAGE_GREEN_BAND_PCT) return "amber";
+  if (committedPct > workloadPct + amberBandPct) return "red";
+  if (committedPct > workloadPct) return "amber";
   return "green";
 }
 
-function CoverageBadge({ committedPct, workloadPct, label }) {
-  const coverageStatus = coverageStatusFor(committedPct, workloadPct);
+function CoverageBadge({ committedPct, workloadPct, amberBandPct, label }) {
+  const coverageStatus = coverageStatusFor(committedPct, workloadPct, amberBandPct);
   if (!coverageStatus) return null;
 
-  const diff = committedPct - workloadPct;
-  const direction = diff === 0 ? "at" : diff > 0 ? "above" : "below";
+  const over = committedPct - workloadPct;
   const statusText =
-    coverageStatus === "green"
-      ? "Within target"
-      : `${Math.abs(diff).toFixed(1)} points ${direction} target — flagged for admin approval`;
+    coverageStatus === "green" ? "Within target" : `${over.toFixed(1)} points over target — flagged for admin approval`;
 
   return (
     <div className={`coverage-badge ${coverageStatus} no-print`}>
@@ -267,10 +273,37 @@ function CoverageBadge({ committedPct, workloadPct, label }) {
   );
 }
 
+function PlanPill({ plan, review }) {
+  return (
+    <div>
+      <span className={`plan-pill ${PLAN_BADGE_CLASS[plan] || "od"}`}>{PLAN_LABEL[plan] || plan}</span>
+      {review && (
+        <div className="plan-review-tag">
+          <AlertTriangle size={11} /> Needs review
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TermSplit({ item }) {
+  if (!item.commitQuantity) return <span className="rm">—</span>;
+  return (
+    <div className="term-split">
+      <span>
+        1yr: <b>{item.commit1yrQuantity}</b>
+      </span>
+      <span>
+        3yr: <b>{item.commit3yrQuantity}</b>
+      </span>
+    </div>
+  );
+}
+
 // ---------- Tab 1: Consolidated Summary ----------
 function SummaryTab({ data, reportId, onRecommendationUpdated }) {
-  const { totalComputeOnDemand, totalComputeSavings, computeSavingsPct, familyGroups, recommendation } = data;
-  const { oneYrSplitPct, threeYrSplitPct } = recommendation;
+  const { totalComputeOnDemand, totalComputeSavings, computeSavingsPct, planGroups, recommendation } = data;
+  const { passThroughPct, split1yrPct } = recommendation;
 
   return (
     <>
@@ -284,20 +317,25 @@ function SummaryTab({ data, reportId, onRecommendationUpdated }) {
 
       <DiscountControl
         reportId={reportId}
-        oneYrSplitPct={oneYrSplitPct}
-        threeYrSplitPct={threeYrSplitPct}
+        passThroughPct={passThroughPct}
+        split1yrPct={split1yrPct}
         onRecommendationUpdated={onRecommendationUpdated}
       />
-      <CoverageBadge committedPct={recommendation.committedPct} workloadPct={recommendation.workloadPct} />
+      <CoverageBadge
+        committedPct={recommendation.committedPct}
+        workloadPct={recommendation.workloadPct}
+        amberBandPct={recommendation.config?.amberBandPct}
+      />
 
-      <div className="sh">Instance Family Commitment Strategy</div>
+      <div className="sh">Commitment Vehicle Breakdown</div>
       <div className="fg">
-        {Object.entries(familyGroups).map(([key, g]) => (
+        {Object.entries(planGroups).map(([key, g]) => (
           <div className="fc f1" key={key}>
-            <div className="fn">{STRATEGY_LABEL[key] || key}</div>
+            <div className="fn">{PLAN_LABEL[key] || key}</div>
             <div className="fv">{money(g.onDemand)}</div>
             <div className="fd">
-              {g.count} instance{g.count === 1 ? "" : "s"} &middot; <strong>Savings: {money(g.savings)}/mo</strong>
+              {g.count} group{g.count === 1 ? "" : "s"} &middot; <strong>Savings: {money(g.savings)}/mo</strong>
+              {g.review > 0 && <> &middot; {g.review} flagged for review</>}
             </div>
           </div>
         ))}
@@ -307,66 +345,37 @@ function SummaryTab({ data, reportId, onRecommendationUpdated }) {
 }
 
 // ---------- Tab 2: Pricing Table ----------
-// Column set per the PLB requirements doc (Section 3.A): instance details, OD/1yr/3yr
-// pricing, current commitment, the recommended plan as a clickable 3-way toggle (default
-// highlighted), net customer savings, remarks. The 1yr/3yr customer discount % is editable
-// here and recomputes server-side — it's the pass-through rate a salesperson controls, not a
-// fixed constant.
+// One row per (instanceType, region, OS) group, per "PLB Algorithm Spec.md" §3. Columns: OS,
+// region, hours, the Plan badge (Savings Plan/Reserved Instance/RDS RI/On-Demand, flagged for
+// review where pricing was missing or the family can't commit), the 1yr/3yr commitment split,
+// on-demand cost, customer savings, and a "Compare" toggle that expands the On-Demand-vs-
+// committed breakdown — including the case where a group has BOTH a commitment AND leftover
+// On-Demand hours at once (the "full months" + "leftover" blocks).
 function PricingTab({ data, reportId, onRecommendationUpdated }) {
-  const resourceTypes = Object.keys(data.resourceTypeGroups);
+  const osList = Object.keys(data.osGroups);
   const [subTab, setSubTab] = useState("all");
-  // Per-row plan override from clicking a toggle button — local preview only, not yet saved
-  // to the server (persisting edits + audit trail is FR-5/FR-9, Phase 1.5).
-  const [overrides, setOverrides] = useState({});
+  const [expandedKey, setExpandedKey] = useState(null);
 
-  const { oneYrSplitPct, threeYrSplitPct } = data.recommendation;
+  const { passThroughPct, split1yrPct, workloadPct, committedPct, config } = data.recommendation;
 
-  const rowsToShow = subTab === "all" ? data.computeRows : data.resourceTypeGroups[subTab]?.rows || [];
-
-  function computeRowFigures({ li, rec }) {
-    const selectedPlan = overrides[li.id] ?? rec.recommendedPlan;
-    const onDemandCost = Number(rec.onDemandCost) || 0;
-    const oneYrCost = rec.oneYrCost != null ? Number(rec.oneYrCost) : null;
-    const threeYrCost = rec.threeYrCost != null ? Number(rec.threeYrCost) : null;
-
-    let netCustomerSavings = 0; // pass-through % of the selected plan's full term cost
-    if (selectedPlan === "1yr" && oneYrCost != null) {
-      netCustomerSavings = (oneYrSplitPct / 100) * oneYrCost;
-    } else if (selectedPlan === "3yr" && threeYrCost != null) {
-      netCustomerSavings = (threeYrSplitPct / 100) * threeYrCost;
-    }
-
-    return { selectedPlan, onDemandCost, oneYrCost, threeYrCost, netCustomerSavings };
-  }
+  const rowsToShow = subTab === "all" ? data.computeItems : data.osGroups[subTab]?.rows || [];
 
   // Machine count per instance family, for whatever's currently displayed (respects the
-  // sub-tab filter above, same scope as the "N instances" badge on the table title below).
+  // sub-tab filter above, same scope as the "N groups" badge on the table title below).
   const familyCounts = {};
-  for (const { li } of rowsToShow) {
-    const key = li.instanceFamily || "Other";
+  for (const item of rowsToShow) {
+    const key = item.instanceFamily || "Other";
     familyCounts[key] = (familyCounts[key] || 0) + 1;
   }
 
-  const computedRows = rowsToShow.map((row) => ({ ...row, figures: computeRowFigures(row) }));
-  const totals = computedRows.reduce(
-    (acc, { figures }) => ({
-      onDemand: acc.onDemand + figures.onDemandCost,
-      net: acc.net + figures.netCustomerSavings,
+  const totals = rowsToShow.reduce(
+    (acc, item) => ({
+      onDemand: acc.onDemand + Number(item.costs?.onDemandCost || 0),
+      net: acc.net + Number(item.savings?.customerSavings || 0),
     }),
     { onDemand: 0, net: 0 }
   );
   const customerDiscountPct = totals.onDemand > 0 ? (totals.net / totals.onDemand) * 100 : 0;
-
-  // RI/SP coverage, recomputed live from whatever plan is currently selected on each row
-  // (including un-applied toggle overrides) — a preview of what coverage would be if these
-  // selections were saved, independent of the sub-tab filter above (coverage is a portfolio
-  // metric, same definition the server uses for the Summary tab's badge).
-  const portfolioFigures = data.computeRows.map((row) => computeRowFigures(row));
-  const portfolioOnDemand = portfolioFigures.reduce((sum, f) => sum + f.onDemandCost, 0);
-  const portfolioCommitted = portfolioFigures
-    .filter((f) => f.selectedPlan === "1yr" || f.selectedPlan === "3yr")
-    .reduce((sum, f) => sum + f.onDemandCost, 0);
-  const liveCommittedPct = portfolioOnDemand > 0 ? (portfolioCommitted / portfolioOnDemand) * 100 : 0;
 
   return (
     <>
@@ -374,20 +383,20 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
         <button className={`subtab-btn ${subTab === "all" ? "active" : ""}`} onClick={() => setSubTab("all")}>
           Consolidated
         </button>
-        {resourceTypes.map((rt) => (
-          <button key={rt} className={`subtab-btn ${subTab === rt ? "active" : ""}`} onClick={() => setSubTab(rt)}>
-            {RESOURCE_TYPE_LABEL[rt] || rt} ({data.resourceTypeGroups[rt].count})
+        {osList.map((os) => (
+          <button key={os} className={`subtab-btn ${subTab === os ? "active" : ""}`} onClick={() => setSubTab(os)}>
+            {OS_LABEL[os] || os} ({data.osGroups[os].count})
           </button>
         ))}
       </div>
 
       <DiscountControl
         reportId={reportId}
-        oneYrSplitPct={oneYrSplitPct}
-        threeYrSplitPct={threeYrSplitPct}
+        passThroughPct={passThroughPct}
+        split1yrPct={split1yrPct}
         onRecommendationUpdated={(updated) => {
           onRecommendationUpdated(updated);
-          setOverrides({}); // plan-toggle previews were based on the old percentages, reset them
+          setExpandedKey(null);
         }}
       />
 
@@ -401,69 +410,80 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
         <Stat label="Bill After" value={money(totals.onDemand - totals.net)} small />
       </div>
 
-      <CoverageBadge
-        committedPct={liveCommittedPct}
-        workloadPct={data.recommendation.workloadPct}
-        label="RI/SP coverage — updates as you change Recommended Plan below"
-      />
+      <CoverageBadge committedPct={committedPct} workloadPct={workloadPct} amberBandPct={config?.amberBandPct} />
 
       <div className="family-counts">
         {Object.entries(familyCounts).map(([family, count]) => (
           <span className="pill pill-b" key={family}>
-            {FAMILY_LABEL[family] || family}: {count} machine{count === 1 ? "" : "s"}
+            {family}: {count} machine{count === 1 ? "" : "s"}
           </span>
         ))}
       </div>
 
       <div className="tw">
         <div className="tt">
-          Compute Pricing Table <span className="bg">{rowsToShow.length} instances</span>
+          Compute Pricing Table <span className="bg">{rowsToShow.length} groups</span>
         </div>
         <table>
           <thead>
             <tr>
               <th>Instance</th>
-              <th>Family</th>
+              <th>OS</th>
               <th>Region</th>
               <th>Hours</th>
-              <th>On-Demand</th>
-              <th>1-Yr RI/SP</th>
-              <th>3-Yr RI/SP</th>
-              <th>Current Commitment</th>
-              <th>Recommended Plan</th>
-              <th>Net Customer Savings</th>
-              <th>Remarks</th>
+              <th>Plan</th>
+              <th>Term Split</th>
+              <th>On-Demand Cost</th>
+              <th>Customer Savings</th>
+              <th>Customer Pays</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
-            {computedRows.map(({ li, rec, figures }) => (
-              <tr key={li.id}>
-                <td className="i">{li.instanceType}</td>
-                <td>{li.instanceFamily}</td>
-                <td className="rm">{li.region}</td>
-                <td>{Number(li.usageQuantity).toLocaleString()}</td>
-                <td>{money(figures.onDemandCost)}</td>
-                <td className="rm">{money(figures.oneYrCost)}</td>
-                <td className="rm">{money(figures.threeYrCost)}</td>
-                <td className="rm">None</td>
-                <td>
-                  <PlanToggle
-                    selected={figures.selectedPlan}
-                    defaultPlan={rec.recommendedPlan}
-                    onChange={(plan) => setOverrides((prev) => ({ ...prev, [li.id]: plan }))}
-                  />
-                </td>
-                <td className="s">{money(figures.netCustomerSavings)}</td>
-                <td className="rm">{rec.remarks}</td>
-              </tr>
-            ))}
+            {rowsToShow.map((item) => {
+              const isOpen = expandedKey === item.groupKey;
+              return (
+                <Fragment key={item.groupKey}>
+                  <tr>
+                    <td className="i">{item.instanceType}</td>
+                    <td className="rm">{OS_LABEL[item.os] || item.os}</td>
+                    <td className="rm">{item.region}</td>
+                    <td>{Number(item.totalHours).toLocaleString()}</td>
+                    <td>
+                      <PlanPill plan={item.plan} review={item.review} />
+                    </td>
+                    <td>
+                      <TermSplit item={item} />
+                    </td>
+                    <td>{money(item.costs?.onDemandCost)}</td>
+                    <td className="s">{money(item.savings?.customerSavings)}</td>
+                    <td>{money(item.costs?.customerPays)}</td>
+                    <td className="rm">
+                      <button
+                        className="compare-btn no-print"
+                        onClick={() => setExpandedKey(isOpen ? null : item.groupKey)}
+                      >
+                        {isOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />} Compare
+                      </button>
+                    </td>
+                  </tr>
+                  {isOpen && (
+                    <tr className="compare-row">
+                      <td colSpan={10}>
+                        <ComparePanel item={item} />
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
             <tr className="tot">
-              <td className="i" colSpan={4}>
+              <td className="i" colSpan={6}>
                 TOTAL
               </td>
               <td>{money(totals.onDemand)}</td>
-              <td colSpan={4}></td>
               <td className="s">{money(totals.net)}</td>
+              <td>{money(totals.onDemand - totals.net)}</td>
               <td></td>
             </tr>
           </tbody>
@@ -473,34 +493,87 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
   );
 }
 
-const PLAN_OPTIONS = [
-  { id: "on_demand", label: "OD" },
-  { id: "1yr", label: "1Y" },
-  { id: "3yr", label: "3Y" },
-];
+// Click-to-expand comparison: On-Demand-only total vs the committed total, plus the block
+// breakdown — this is where a group with BOTH a commitment and leftover On-Demand hours (the
+// "RI/SP and On-Demand both" case) shows clearly, since the blocks list literally contains
+// both kinds of block at once.
+function ComparePanel({ item }) {
+  const odOnlyTotal = (item.commitQuantity || 0) > 0 ? item.costs?.odValue : item.costs?.onDemandCost;
+  const committedTotal = item.costs?.commitCost ?? 0;
+  const hasCommitment = (item.commitQuantity || 0) > 0;
 
-function PlanToggle({ selected, defaultPlan, onChange }) {
   return (
-    <div className="plan-toggle">
-      {PLAN_OPTIONS.map((opt) => (
-        <button
-          key={opt.id}
-          className={`plan-btn ${selected === opt.id ? "active" : ""} ${opt.id === defaultPlan ? "is-default" : ""}`}
-          onClick={() => onChange(opt.id)}
-          title={opt.id === defaultPlan ? "System-recommended plan" : undefined}
-        >
-          {opt.label}
-        </button>
-      ))}
+    <div className="compare-panel">
+      <div className="compare-grid">
+        <div className="compare-card">
+          <div className="cc-label">If kept fully On-Demand</div>
+          <div className="cc-value">{money(odOnlyTotal)}</div>
+        </div>
+        {hasCommitment && (
+          <div className="compare-card highlight">
+            <div className="cc-label">Committed ({PLAN_LABEL[item.plan]})</div>
+            <div className="cc-value">{money(committedTotal)}</div>
+          </div>
+        )}
+        {item.odHours > 0 && (
+          <div className="compare-card">
+            <div className="cc-label">Leftover On-Demand ({Math.round(item.odHours)} hrs)</div>
+            <div className="cc-value">{money(item.rates?.onDemand != null ? item.odHours * item.rates.onDemand : null)}</div>
+          </div>
+        )}
+        <div className="compare-card">
+          <div className="cc-label">Gross Discount</div>
+          <div className="cc-value">{money(item.savings?.grossDiscount)}</div>
+        </div>
+      </div>
+
+      {item.blocks?.length > 0 && (
+        <div>
+          <div className="cc-label" style={{ marginBottom: 6 }}>
+            Blocks ({item.blocks.length})
+          </div>
+          <div className="compare-blocks">
+            {item.blocks.map((b, idx) => (
+              <span className={`block-chip ${b.type}`} key={idx}>
+                {BLOCK_LABEL[b.type] || b.type} — {Math.round(b.hours)} hrs
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {item.rates && (
+        <div className="compare-rates">
+          <span>
+            On-Demand: <b>{rate(item.rates.onDemand)}</b>
+          </span>
+          <span>
+            1yr RI: <b>{rate(item.rates.ri1yr)}</b>
+          </span>
+          <span>
+            3yr RI: <b>{rate(item.rates.ri3yr)}</b>
+          </span>
+          <span>
+            1yr SP: <b>{rate(item.rates.sp1yr)}</b>
+          </span>
+          <span>
+            3yr SP: <b>{rate(item.rates.sp3yr)}</b>
+          </span>
+        </div>
+      )}
+
+      {item.remarks && <div className="rm">{item.remarks}</div>}
     </div>
   );
 }
 
 // ---------- Tab 3: Cost & Savings ----------
 function SavingsTab({ data }) {
-  const { totalBillOnDemand, totalComputeOnDemand, totalNonComputeOnDemand, totalComputeSavings, computeSavingsPct, report } = data;
+  const { totalBillOnDemand, totalComputeOnDemand, totalNonComputeOnDemand, totalComputeSavings, computeSavingsPct, report, recommendation } =
+    data;
   const projectedBill = totalBillOnDemand - totalComputeSavings; // non-compute savings not computed yet (Bedrock pending)
-  const annualSavings = totalComputeSavings * 12;
+  const annualFactor = recommendation.annualFactor || 12;
+  const annualSavings = totalComputeSavings * annualFactor;
 
   // Pre-tax (the figure savings % are computed against — tax itself is never discounted) vs
   // post-tax (what the customer actually pays) — read straight off the bill's own summary page
@@ -578,7 +651,7 @@ function SavingsTab({ data }) {
         <div className="fc f1">
           <div className="fn">Annual Compute Savings</div>
           <div className="fv">{money(annualSavings)}</div>
-          <div className="fd">Projected monthly savings &times; 12</div>
+          <div className="fd">Projected monthly savings &times; {annualFactor.toFixed(2)} (8,760 hrs/yr basis)</div>
         </div>
         <div className="fc f1">
           <div className="fn">Compute Discount</div>
@@ -705,19 +778,47 @@ function AnomaliesTab({ data }) {
       <div className="alert no-print">
         <div className="alert-text">
           <strong>Limited to what one month's bill can show.</strong> Month-over-month spend spikes and idle-resource
-          detection need AWS Cost Anomaly Detection and/or Trusted Advisor, neither of which is integrated yet. The
-          one thing derivable from a single bill is below: instances billed for well under a full month's hours,
-          which can mean a resource was started/stopped mid-month, or is newly provisioned/being decommissioned —
-          worth a quick check with the customer either way.
+          detection need AWS Cost Anomaly Detection and/or Trusted Advisor, neither of which is integrated yet.
+          Below is what's derivable from this bill alone: groups billed for well under a full month's hours with
+          nothing committed, and anything flagged for manual review (missing pricing, or an accelerator family that
+          never auto-commits) — worth a quick check either way.
         </div>
       </div>
 
-      {data.partialMonthInstances.length === 0 ? (
-        <div className="empty-state">No partial-month compute usage detected in this bill.</div>
+      {data.reviewItems.length > 0 && (
+        <div className="tw" style={{ marginBottom: 16 }}>
+          <div className="tt">
+            Flagged for Review <span className="bg">{data.reviewItems.length} groups</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Instance</th>
+                <th>OS</th>
+                <th>Hours</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.reviewItems.map((item) => (
+                <tr key={item.groupKey}>
+                  <td className="i">{item.instanceType}</td>
+                  <td className="rm">{OS_LABEL[item.os] || item.os}</td>
+                  <td>{Number(item.totalHours).toLocaleString()} hrs</td>
+                  <td className="rm">{item.remarks}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {data.partialMonthGroups.length === 0 ? (
+        <div className="empty-state">No partial-month, uncommitted compute usage detected in this bill.</div>
       ) : (
         <div className="tw">
           <div className="tt">
-            Partial-Month Usage <span className="bg">{data.partialMonthInstances.length} instances</span>
+            Partial-Month Usage <span className="bg">{data.partialMonthGroups.length} groups</span>
           </div>
           <table>
             <thead>
@@ -729,12 +830,12 @@ function AnomaliesTab({ data }) {
               </tr>
             </thead>
             <tbody>
-              {data.partialMonthInstances.map(({ li, rec }) => (
-                <tr key={li.id}>
-                  <td className="i">{li.instanceType}</td>
-                  <td className="rm">{li.region}</td>
-                  <td>{Number(li.usageQuantity).toLocaleString()} hrs</td>
-                  <td>{money(rec.onDemandCost)}</td>
+              {data.partialMonthGroups.map((item) => (
+                <tr key={item.groupKey}>
+                  <td className="i">{item.instanceType}</td>
+                  <td className="rm">{item.region}</td>
+                  <td>{Number(item.totalHours).toLocaleString()} hrs</td>
+                  <td>{money(item.costs?.onDemandCost)}</td>
                 </tr>
               ))}
             </tbody>
