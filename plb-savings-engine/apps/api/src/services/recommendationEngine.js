@@ -1,27 +1,29 @@
-// Applies the PLB allocation rules (confirmed with the business owner, 18 Dec — supersedes the
-// family-based vehicle rule from 17 Dec) to compute line items and produces the RI/SP
-// recommendation — using real AWS Pricing API rates, not estimates.
+// Applies the PLB allocation rules (confirmed with the business owner, 19 Dec — fixes the 18 Dec
+// bug below) to compute line items and produces the RI/SP recommendation — using real AWS
+// Pricing API rates, not estimates.
 //
-// CALCULATION MODEL — two rules, applied in order:
+// CALCULATION MODEL — usage hours alone decide BOTH the vehicle and the term shown in the
+// Recommended Plan column (On-Demand / 1yr / 3yr), with no other factor overriding it:
 //
-//   Rule 1 — Usage hours decide the VEHICLE, universally (no family exception):
-//     < 500 hrs/mo    -> always On-Demand — a commitment could cost more than actual usage
-//     500-700 hrs/mo  -> Savings Plan
-//     >= 700 hrs/mo   -> Reserved Instance
-//     Exception: RDS has no Savings Plan coverage at all, so once its usage clears the 500-hr
-//     floor it always gets a Reserved Instance (500-700 AND >=700 both -> RI for RDS).
-//     GPU (G-family) instances still get a usage-hours plan like everything else, but carry an
-//     extra remark flagging that GPU usage is often volatile even when the hours look steady —
-//     a caution, not an override, since the business rule no longer exempts GPU outright.
+//     < 500 hrs/mo    -> On-Demand — a commitment could cost more than actual usage
+//     500-700 hrs/mo  -> 1yr (Savings Plan)
+//     >= 700 hrs/mo   -> 3yr (Reserved Instance)
 //
-//   Rule 2 — Growth trajectory decides the TERM, once a commitment is already happening:
-//     growing    -> 1yr, reassess next cycle
-//     stable     -> 3yr, maximum discount
-//     shrinking  -> 1yr max (never 3yr)
-//     Growth is read directly off the bill's own "highest-spend service" MoM trend (see
-//     billParserService.extractComputeGrowthTrendPct) — one number for the whole account, since
-//     a single bill has no per-instance history to compare against. If the bill didn't carry a
-//     usable trend (or the highest-spend service wasn't EC2), this falls back to "stable".
+//   Exception: RDS has no Savings Plan coverage at all, so it's always a Reserved Instance once
+//   it clears the 500-hr floor — but it still follows the same hours -> term mapping (500-700 ->
+//   1yr RI, >=700 -> 3yr RI), it just never becomes a Savings Plan.
+//
+//   GPU (G-family) instances still get a usage-hours plan like everything else, but carry an
+//   extra remark flagging that GPU usage is often volatile even when the hours look steady — a
+//   caution, not an override.
+//
+// FIXED 19 Dec: the 18 Dec version additionally let the bill's own account-wide month-over-month
+// growth trend (see billParserService.extractComputeGrowthTrendPct) override the term — e.g. a
+// "growing" account forced every commitment to 1yr regardless of hours. That silently produced
+// 3yr-eligible (>=700 hrs) instances showing up as 1yr whenever the account happened to be
+// growing, which is the bug reported 19 Dec: "recommending OD/1Y/3Y wrong... based on hours and
+// the range I shared". The growth trend is still extracted and stored on the report (it may be
+// useful context later) but no longer feeds into which plan gets recommended.
 //
 // Net saving for whichever plan ends up recommended is still only a configurable percentage
 // (oneYrSplitPct/threeYrSplitPct, default 50%) of the full-term cost at 100% usage hours — the
@@ -51,12 +53,10 @@ const DEFAULT_THREE_YR_SAVINGS_PCT = 50;
 const GREEN_BAND_PCT = 2;
 const AMBER_BAND_PCT = 10;
 
-// Rule 1 thresholds (usage hours/month).
+// Usage hour thresholds/month — these directly produce the term too (no separate term rule):
+// < MODERATE -> on_demand, MODERATE-STRONG -> 1yr, >= STRONG -> 3yr.
 const USAGE_STRONG_HOURS = 700;
 const USAGE_MODERATE_HOURS = 500;
-
-// Rule 2 threshold (MoM % away from flat before calling it growing/shrinking vs stable).
-const GROWTH_BAND_PCT = 10;
 
 function usageConfidence(usageHours) {
   if (usageHours >= USAGE_STRONG_HOURS) return "strong";
@@ -64,42 +64,22 @@ function usageConfidence(usageHours) {
   return "low";
 }
 
-/** @param {number|null} trendPct — month-over-month % change in compute spend, or null if unknown. */
-function growthTrajectory(trendPct) {
-  if (trendPct == null) return "unknown"; // no usable trend on this bill — treated as stable below
-  if (trendPct > GROWTH_BAND_PCT) return "growing";
-  if (trendPct < -GROWTH_BAND_PCT) return "shrinking";
-  return "stable";
-}
-
-function termForTrajectory(trajectory) {
-  if (trajectory === "growing") return "1yr";
-  if (trajectory === "shrinking") return "1yr"; // "On-Demand or 1-Year max" -> never commit past 1yr
-  return "3yr"; // stable, or unknown (documented fallback)
-}
-
 /**
- * Combines both rules into one plan per instance: usage hours (Rule 1) decide the vehicle
- * universally, with only RDS's SP-incompatibility as an exception; growth (Rule 2) decides the
- * term once a commitment is happening.
+ * Usage hours alone decide both vehicle and term. RDS is the only exception to the vehicle
+ * (always Reserved Instance, never Savings Plan, once it clears the 500-hr floor) — it still
+ * follows the same hours -> term mapping.
  */
-function decidePlan({ instanceFamily, usageHours, trajectory }) {
+function decidePlan({ instanceFamily, usageHours }) {
   const confidence = usageConfidence(usageHours);
   const isRds = instanceFamily === "RDS";
 
   if (confidence === "low") {
     return { recommendedPlan: "on_demand", strategy: "low_usage_od" };
   }
-
-  const term = termForTrajectory(trajectory);
-
-  if (isRds) {
-    return { recommendedPlan: term, strategy: "rds_ri" }; // no SP coverage for RDS at any usage level
-  }
   if (confidence === "moderate") {
-    return { recommendedPlan: term, strategy: "usage_sp" }; // 500-700 hrs/mo
+    return { recommendedPlan: "1yr", strategy: isRds ? "rds_ri" : "usage_sp" }; // 500-700 hrs/mo
   }
-  return { recommendedPlan: term, strategy: "usage_ri" }; // >= 700 hrs/mo
+  return { recommendedPlan: "3yr", strategy: isRds ? "rds_ri" : "usage_ri" }; // >= 700 hrs/mo
 }
 
 /**
@@ -120,8 +100,6 @@ export async function generateRecommendation(reportId, overrides = {}) {
 
   const report = await reportsRepository.getReportById(reportId);
   if (!report) throw new Error(`Report ${reportId} not found`);
-
-  const trajectory = growthTrajectory(report.computeGrowthTrendPct);
 
   const lineItems = await reportsRepository.getLineItemsForReport(reportId);
   const computeItems = lineItems.filter((li) => li.category === "compute" && li.instanceType);
@@ -151,7 +129,6 @@ export async function generateRecommendation(reportId, overrides = {}) {
     const { recommendedPlan, strategy } = decidePlan({
       instanceFamily: li.instanceFamily,
       usageHours: usageQuantity,
-      trajectory,
     });
 
     // Full-term cost at 100% of usage hours — informational for both columns regardless of
@@ -184,8 +161,6 @@ export async function generateRecommendation(reportId, overrides = {}) {
       remarks: remarkFor({
         strategy,
         usageQuantity,
-        trajectory,
-        trendPct: report.computeGrowthTrendPct,
         isRds,
         isGpu: li.instanceFamily === "G",
         onDemandRate,
@@ -223,18 +198,20 @@ export async function generateRecommendation(reportId, overrides = {}) {
   return reportsRepository.saveRecommendation(reportId, { summary, items });
 }
 
-// Rule 1 explanation — which vehicle, and why (usage hours, with the RDS exception called out).
+// Vehicle + term explanation — both come from usage hours alone, with the RDS exception called out.
 function vehicleRemark(strategy, usageQuantity) {
   const hrs = Math.round(usageQuantity);
   switch (strategy) {
     case "low_usage_od":
       return `Only ${hrs} hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage.`;
     case "usage_sp":
-      return `${hrs} hrs/mo (500-700) — recommending a Savings Plan.`;
+      return `${hrs} hrs/mo (500-700) — recommending a 1-Year Savings Plan.`;
     case "usage_ri":
-      return `${hrs} hrs/mo (>=700) — recommending a Reserved Instance.`;
-    case "rds_ri":
-      return "RDS instance — Savings Plans don't cover RDS, so this is flagged for a Reserved Instance regardless of usage tier; exact RI pricing needs a manual AWS RDS quote (not wired into the Pricing API call here, which is scoped to EC2).";
+      return `${hrs} hrs/mo (>=700) — recommending a 3-Year Reserved Instance.`;
+    case "rds_ri": {
+      const term = hrs >= USAGE_STRONG_HOURS ? "3-Year" : "1-Year";
+      return `${hrs} hrs/mo — RDS instance; Savings Plans don't cover RDS, so this is flagged for a ${term} Reserved Instance instead. Exact RI pricing needs a manual AWS RDS quote (not wired into the Pricing API call here, which is scoped to EC2).`;
+    }
     default:
       return null;
   }
@@ -248,16 +225,7 @@ function gpuCautionRemark(isGpu, strategy) {
   return "GPU instance — usage is often volatile even when hours look steady; review actual utilisation before finalising this commitment.";
 }
 
-// Rule 2 explanation — only relevant once a commitment is actually happening.
-function trajectoryRemark(trajectory, trendPct) {
-  const pctText = trendPct != null ? ` (${trendPct > 0 ? "+" : ""}${trendPct.toFixed(1)}% MoM)` : "";
-  if (trajectory === "unknown") return "No month-over-month trend found on this bill's summary page — term defaulted to 3yr as if stable.";
-  if (trajectory === "growing") return `Account compute spend is growing${pctText} — term capped at 1yr, reassess next cycle.`;
-  if (trajectory === "shrinking") return `Account compute spend is shrinking${pctText} — term capped at 1yr max.`;
-  return `Account compute spend is stable${pctText} — 3yr term for maximum discount.`;
-}
-
-function remarkFor({ strategy, usageQuantity, trajectory, trendPct, isRds, isGpu, onDemandRate, oneYrRate, threeYrRate, rateDriftPct }) {
+function remarkFor({ strategy, usageQuantity, isRds, isGpu, onDemandRate, oneYrRate, threeYrRate, rateDriftPct }) {
   const pieces = [];
 
   if (!isRds && onDemandRate == null && oneYrRate == null && threeYrRate == null) {
@@ -268,11 +236,6 @@ function remarkFor({ strategy, usageQuantity, trajectory, trendPct, isRds, isGpu
 
   pieces.push(vehicleRemark(strategy, usageQuantity));
   pieces.push(gpuCautionRemark(isGpu, strategy));
-
-  // Term/growth only matters once a commitment is actually happening — skip it for on-demand outcomes.
-  if (strategy !== "low_usage_od") {
-    pieces.push(trajectoryRemark(trajectory, trendPct));
-  }
 
   if (rateDriftPct != null && Math.abs(rateDriftPct) >= 1) {
     const direction = rateDriftPct > 0 ? "up" : "down";

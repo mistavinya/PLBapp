@@ -26946,7 +26946,19 @@
       "createdAt": "2026-12-17T11:48:35.696Z"
     },
     {
-      "id": "1ed8eb0d-ae21-469f-abe1-a941aaee2ae3",
+      "id": "38f36936-d9bf-442f-ae71-259ec5794a75",
+      "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
+      "workloadPct": 80,
+      "oneYrSplitPct": 50,
+      "threeYrSplitPct": 60,
+      "committedPct": 72.05,
+      "coverageStatus": "amber",
+      "requiresAdminApproval": true,
+      "createdBy": "00000000-0000-0000-0000-000000000001",
+      "createdAt": "2026-12-18T06:31:24.034Z"
+    },
+    {
+      "id": "af2c76aa-5a30-49f6-b1a7-e63bd60f5b08",
       "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
       "workloadPct": 80,
       "oneYrSplitPct": 50,
@@ -26955,19 +26967,7 @@
       "coverageStatus": "amber",
       "requiresAdminApproval": true,
       "createdBy": "00000000-0000-0000-0000-000000000001",
-      "createdAt": "2026-12-17T11:59:01.707Z"
-    },
-    {
-      "id": "2704dbc9-e70b-4865-be84-3dc78abbd7b4",
-      "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
-      "workloadPct": 80,
-      "oneYrSplitPct": 50,
-      "threeYrSplitPct": 50,
-      "committedPct": 72.05,
-      "coverageStatus": "amber",
-      "requiresAdminApproval": true,
-      "createdBy": "00000000-0000-0000-0000-000000000001",
-      "createdAt": "2026-12-17T12:04:13.990Z"
+      "createdAt": "2026-12-18T06:41:37.316Z"
     }
   ],
   "recommendationItems": [
@@ -27812,295 +27812,7 @@
       "remarks": "Only 130 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "f86d52b6-f10a-499d-9524-d2e4af827306",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "99790ff6-7abd-46e4-ad7f-8983e298e83a",
-      "onDemandCost": 8.78,
-      "oneYrCost": 5.5,
-      "threeYrCost": 3.72,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 2.75,
-      "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "5b8170a3-3520-4426-b3c3-883e5e2e535c",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "d6d5f68f-37f4-4c39-8e7b-c87592f87125",
-      "onDemandCost": 0.23,
-      "oneYrCost": 0.14,
-      "threeYrCost": 0.1,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 17 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "f14f0ca0-eb47-4b62-8736-9ed73bce10cc",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "b30f4afc-645d-49d6-9363-8d420f9b9b9a",
-      "onDemandCost": 26.68,
-      "oneYrCost": 16.73,
-      "threeYrCost": 11.31,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 8.37,
-      "remarks": "1131 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "08fb36cc-ef5d-43a3-abf2-80526fb97106",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "55da31b0-9294-401f-9539-1f58eea188dd",
-      "onDemandCost": 231.66,
-      "oneYrCost": 145.77,
-      "threeYrCost": 98.16,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 72.89,
-      "remarks": "4908 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "b23692e2-2c96-4875-aada-1000ee49cfc3",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "2de87c59-21b4-43d9-a431-acebd36c2bc5",
-      "onDemandCost": 39.28,
-      "oneYrCost": 24.7,
-      "threeYrCost": 16.67,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 12.35,
-      "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "c2215833-fa20-4f79-b51b-e481b8c25e45",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "c19ec394-8b48-4117-a480-6276912e5d45",
-      "onDemandCost": 198.99,
-      "oneYrCost": 125.21,
-      "threeYrCost": 84.32,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 62.61,
-      "remarks": "2108 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "33a5fcbc-7d17-4d53-ab42-99ce758e3048",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "4c362e93-1214-44a4-ac80-40bbf760c1c4",
-      "onDemandCost": 89.28,
-      "oneYrCost": 56.54,
-      "threeYrCost": 38.69,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 28.27,
-      "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "0568a476-8841-45ff-97d0-9a62b673862a",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "ad045019-fc73-4a7d-ac63-1c9ad0e151fc",
-      "onDemandCost": 101.18,
-      "oneYrCost": 63.98,
-      "threeYrCost": 43.9,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 31.99,
-      "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "f65d0569-9a0a-4a1f-b290-3ee6be914905",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "48c5a8e0-8503-4303-b677-8262162ff8c5",
-      "onDemandCost": 192.44,
-      "oneYrCost": 121.37,
-      "threeYrCost": 83.1,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 60.69,
-      "remarks": "1093 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "3257e6fa-e65c-4758-8e75-e7fd4dd2e818",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "dce13595-4c37-4505-b6e8-c659ecbaa056",
-      "onDemandCost": 480.34,
-      "oneYrCost": 301.99,
-      "threeYrCost": 203.28,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 151,
-      "remarks": "2544 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "6917f78e-f3f4-48ba-8511-329d4bff084f",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "85894cad-de0d-463b-a749-9a5ce84ec102",
-      "onDemandCost": 370.29,
-      "oneYrCost": 232.79,
-      "threeYrCost": 160.64,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 116.4,
-      "remarks": "1361 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "36acac6a-afa6-429d-af8a-b528b8834fde",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "6260438b-403c-42e3-81d6-66588ee288c6",
-      "onDemandCost": 490.35,
-      "oneYrCost": 309.25,
-      "threeYrCost": 211.74,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 154.63,
-      "remarks": "1393 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "599a9197-bde3-4030-b6cc-b29880e6c6b1",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "4ba3cc60-83b7-4608-b0a1-0212b33596dc",
-      "onDemandCost": 182.75,
-      "oneYrCost": 114.95,
-      "threeYrCost": 77.39,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 484 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "f7fa4969-9320-43ae-9171-f02c1fbb5911",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "1fad842b-afd0-433a-b7d4-f6b02b6d4619",
-      "onDemandCost": 199.67,
-      "oneYrCost": 126.03,
-      "threeYrCost": 86.49,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 494 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "fbee8f8a-79fb-46d5-a43a-53851c2dbc98",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "3ecfc3ea-eabc-4d53-b812-a40f55ecb04c",
-      "onDemandCost": 1047.55,
-      "oneYrCost": 660.67,
-      "threeYrCost": 452.35,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 330.34,
-      "remarks": "1488 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "f9480785-943b-4805-a203-36ed911f51eb",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "8b612f97-8239-4c91-ae28-c8d86f798798",
-      "onDemandCost": 31.05,
-      "oneYrCost": 19.58,
-      "threeYrCost": 15.1,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 42 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "1c5d5fcd-ca8d-4f86-9f9d-f154915da987",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "8a8f12d1-fd35-4975-b7e6-cc91111cc3a3",
-      "onDemandCost": 1045.26,
-      "oneYrCost": 658.49,
-      "threeYrCost": 451.36,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 329.24,
-      "remarks": "742 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "429949e4-5f45-455b-bf17-7a17e0a8f0fa",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "10e383e8-a92d-4a24-bb15-d946bd5d2e1f",
-      "onDemandCost": 1258.97,
-      "oneYrCost": 793.03,
-      "threeYrCost": 612.65,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 328 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "91c67391-4041-4390-b143-eb028150b44f",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "c078e971-8bc5-4b6f-884f-67839695a59d",
-      "onDemandCost": 44.05,
-      "oneYrCost": 32.3,
-      "threeYrCost": 25.79,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_sp",
-      "projectedSavings": 16.15,
-      "remarks": "672 hrs/mo (500-700) — recommending a Savings Plan. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
-    },
-    {
-      "id": "abd2f888-e908-4a1b-aea5-d572dd3e1769",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "b99f87be-d04f-4dd4-a5fe-1231fba8c468",
-      "onDemandCost": 99.04,
-      "oneYrCost": null,
-      "threeYrCost": null,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 0,
-      "remarks": "812 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle. AWS's current on-demand rate is 22.6% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
-    },
-    {
-      "id": "735a65fe-24d1-47b8-b573-1a66e64a0b88",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "68c5a2bd-74a7-4f50-b58b-5c3f34371d85",
-      "onDemandCost": 141.03,
-      "oneYrCost": null,
-      "threeYrCost": null,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_sp",
-      "projectedSavings": 0,
-      "remarks": "619 hrs/mo (500-700) — recommending a Savings Plan. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle. AWS's current on-demand rate is 40.4% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
-    },
-    {
-      "id": "e9a7d68a-0ad7-4486-aab9-edcbd96e0198",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "9f13dcab-ba91-4f25-95d1-64768acd44a9",
-      "onDemandCost": 126.31,
-      "oneYrCost": 92.57,
-      "threeYrCost": 73.89,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 481 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "51a5ce8e-ff4a-4550-af7d-62984b140237",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "8f240630-32e3-4d9e-8b88-691ee2a0f973",
-      "onDemandCost": 267.84,
-      "oneYrCost": null,
-      "threeYrCost": null,
-      "recommendedPlan": "1yr",
-      "familyGroupStrategy": "usage_ri",
-      "projectedSavings": 0,
-      "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle. AWS's current on-demand rate is 51.1% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
-    },
-    {
-      "id": "c6866748-135b-4a33-a684-aaf7875540ee",
-      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
-      "billLineItemId": "023a33d1-f7ad-46da-9249-0222cee4db0d",
-      "onDemandCost": 91.82,
-      "oneYrCost": 85.34,
-      "threeYrCost": 81.84,
-      "recommendedPlan": "on_demand",
-      "familyGroupStrategy": "low_usage_od",
-      "projectedSavings": 0,
-      "remarks": "Only 130 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
-    },
-    {
-      "id": "f9f60d8e-1e1f-413a-983d-5f9f091f718a",
+      "id": "de3edb20-5ea2-42a3-893f-5529870b7628",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "7dde6b46-bc16-4352-9caa-b40f6d8ed368",
       "onDemandCost": 8.78,
@@ -28112,7 +27824,7 @@
       "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "69bf0dfa-0351-4d9e-a7fc-d8b890a18d00",
+      "id": "dad001ec-2fbc-4499-947d-fe32df7c362f",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "c5145fde-b00a-434a-bba3-7dbe7cdb0f4c",
       "onDemandCost": 0.23,
@@ -28124,7 +27836,7 @@
       "remarks": "Only 17 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "32575664-bead-488f-b728-89e56bf90f00",
+      "id": "6a76d620-e667-494c-a84a-26ca6bd0b44d",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "40986995-a9fc-4300-af0e-8e438c77706a",
       "onDemandCost": 26.68,
@@ -28136,7 +27848,7 @@
       "remarks": "1131 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "2c0592ac-6e4d-4bd8-995f-dd4a6e13743c",
+      "id": "232f3fc9-1f3f-443e-87d9-076cf72d582c",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "f6977a78-2528-4321-acc8-d38a32e6006a",
       "onDemandCost": 231.66,
@@ -28148,7 +27860,7 @@
       "remarks": "4908 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "946260bf-562d-467e-868d-9fc9049d4c7e",
+      "id": "4bfcf619-b9ee-48b2-95fb-85ce88f4baa6",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "60015cb5-fa2d-434f-84e5-1cff8e9fbc2a",
       "onDemandCost": 39.28,
@@ -28160,7 +27872,7 @@
       "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "f0978ee9-343e-4ac1-8b61-c2100d2d3bf0",
+      "id": "5b4c930a-9380-45c7-910e-ccd69b182b35",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "72d1e5b8-e3fd-4e8e-89cd-6938dee58e5c",
       "onDemandCost": 198.99,
@@ -28172,7 +27884,7 @@
       "remarks": "2108 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "2924aa50-fb6d-4389-8731-a61e3c0c0579",
+      "id": "78d951f9-edc0-43d4-8582-38c38467b0b1",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "f996f72e-4cf0-4313-a5fd-8b317255541e",
       "onDemandCost": 89.28,
@@ -28184,7 +27896,7 @@
       "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "b9d2d68d-9f0b-4dcc-8e1d-876755ad02bc",
+      "id": "f5033148-67fe-45b2-8b33-bcfd915f4b28",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "51cf8951-66ce-4c5b-97f6-1f4733b56e75",
       "onDemandCost": 101.18,
@@ -28196,7 +27908,7 @@
       "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "e3432653-2863-48ca-8da1-2239377435e3",
+      "id": "d6609833-3d45-4ef0-9b44-87228dd76ddd",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "5d6e2f41-990b-404e-9d42-2fa8bfef6cbf",
       "onDemandCost": 192.44,
@@ -28208,7 +27920,7 @@
       "remarks": "1093 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "59daaffb-43b7-47cb-a695-240d9881fc7b",
+      "id": "ced5ce6d-85bc-412e-a127-8c30185fa291",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "74269e6f-e6c5-478a-8b05-1e2240c61551",
       "onDemandCost": 480.34,
@@ -28220,7 +27932,7 @@
       "remarks": "2544 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "44fa04c1-3c0a-43c0-af5c-f33a05758c14",
+      "id": "53e38151-fb24-440d-864a-be7c2aab1a24",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "b43920de-f762-47b9-9d82-07a449040d21",
       "onDemandCost": 370.29,
@@ -28232,7 +27944,7 @@
       "remarks": "1361 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "ff05c3cc-ad9f-4016-8794-4c9ecf4aad92",
+      "id": "cdbdd06f-b344-41a5-bee1-1f913b01d3b3",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "67ffee0f-9724-472a-9587-a362312a86bd",
       "onDemandCost": 490.35,
@@ -28244,7 +27956,7 @@
       "remarks": "1393 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "4cbabafb-0cfd-4065-9322-8be4f44971f1",
+      "id": "031d9600-95aa-4583-8284-f8f841fa7688",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "9daa1e97-dcd8-4a57-bc27-91302f5758ba",
       "onDemandCost": 182.75,
@@ -28256,7 +27968,7 @@
       "remarks": "Only 484 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "af1b9333-6ec4-4e9e-a8a9-57410da5d693",
+      "id": "5faae0bf-82f3-4447-9802-b9e2ef3c9238",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "8a3e6bde-f7a5-4d6f-a778-9efa8e7776c2",
       "onDemandCost": 199.67,
@@ -28268,7 +27980,7 @@
       "remarks": "Only 494 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "d303fa3f-6d94-4378-8550-ae20f9ace0c8",
+      "id": "2d348449-e5c2-434a-956c-94c87547bf78",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "026357ff-0bfd-4e00-8615-1f2555660f4d",
       "onDemandCost": 1047.55,
@@ -28280,7 +27992,7 @@
       "remarks": "1488 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "86877058-0e00-4ad2-9cac-d16bfec50b16",
+      "id": "a3d3e310-6888-402d-813a-0e7c979d97b3",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "b8655e98-d5ab-443c-adc9-965781bc0494",
       "onDemandCost": 31.05,
@@ -28292,7 +28004,7 @@
       "remarks": "Only 42 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "9c6bff8d-8522-4a22-97da-37f4d772cafa",
+      "id": "682f8570-b6b1-4f36-abd4-67877bdfb56a",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "46891260-3821-4033-a9c1-f1b1c9aa0314",
       "onDemandCost": 1045.26,
@@ -28304,7 +28016,7 @@
       "remarks": "742 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "11d12617-067d-435a-b026-f1ec3981460c",
+      "id": "14676dbd-4eb9-4908-8453-420d586940ad",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "90fe6183-1499-4af5-b1e7-90ce66a48143",
       "onDemandCost": 1258.97,
@@ -28316,7 +28028,7 @@
       "remarks": "Only 328 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "6fccf6cc-85db-41a3-894a-39fa3e10ba45",
+      "id": "38b6c172-ae28-409e-aadf-a2448cde59d8",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "c6c68a20-8cc5-4cd7-9bf8-6c914a296baa",
       "onDemandCost": 44.05,
@@ -28328,7 +28040,7 @@
       "remarks": "672 hrs/mo (500-700) — recommending a Savings Plan. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle."
     },
     {
-      "id": "65eef274-d180-4220-8a29-257ec541a0f6",
+      "id": "4d35c212-2b2b-4a2d-87d3-c0e02e1d79ba",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "5fc860f5-4dc3-47f4-852d-82432e38e9e2",
       "onDemandCost": 99.04,
@@ -28340,7 +28052,7 @@
       "remarks": "812 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle. AWS's current on-demand rate is 22.6% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
     },
     {
-      "id": "a59dbdfd-b2c3-4a5c-9719-96b22ec32bc2",
+      "id": "fb23ae73-438f-47de-a085-5beb8e4ea8b1",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "ef8c93c6-fe1f-43a9-9f4f-3fd687a48f9b",
       "onDemandCost": 141.03,
@@ -28352,7 +28064,7 @@
       "remarks": "619 hrs/mo (500-700) — recommending a Savings Plan. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle. AWS's current on-demand rate is 40.4% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
     },
     {
-      "id": "e693233c-62ce-4076-8e50-7f789f29799c",
+      "id": "4078ee74-03c1-4a8a-8a2d-55f2c18efc8f",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "c43f09c4-cbde-4647-9ca9-1126d8328d7a",
       "onDemandCost": 126.31,
@@ -28364,7 +28076,7 @@
       "remarks": "Only 481 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
     },
     {
-      "id": "a7a217c7-3b62-4938-84d3-b86b59baa7bc",
+      "id": "45c3d6cd-7b3d-4fc5-873c-e8e5acdbee78",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "952d4151-2248-487a-bc34-7d978fee0180",
       "onDemandCost": 267.84,
@@ -28376,9 +28088,297 @@
       "remarks": "744 hrs/mo (>=700) — recommending a Reserved Instance. Account compute spend is growing (+32.0% MoM) — term capped at 1yr, reassess next cycle. AWS's current on-demand rate is 51.1% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
     },
     {
-      "id": "db6bb455-5422-4f01-ab96-a353e0bd609f",
+      "id": "0fb2d170-e09a-4c37-8a6d-5483c1ff235e",
       "billingReportId": "4ff4f13d-86ed-4d42-af58-e7ec7151f47a",
       "billLineItemId": "4a9eaa0f-6b0d-4434-a55f-5ea08d1aaf0a",
+      "onDemandCost": 91.82,
+      "oneYrCost": 85.34,
+      "threeYrCost": 81.84,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 130 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "3b6757f9-b1d3-4718-b779-544644c99378",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "99790ff6-7abd-46e4-ad7f-8983e298e83a",
+      "onDemandCost": 8.78,
+      "oneYrCost": 5.5,
+      "threeYrCost": 3.72,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 1.86,
+      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "6e0b14bd-db20-437d-9755-499276f22137",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "d6d5f68f-37f4-4c39-8e7b-c87592f87125",
+      "onDemandCost": 0.23,
+      "oneYrCost": 0.14,
+      "threeYrCost": 0.1,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 17 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "7b6a5b12-056b-4fa9-a46c-b5498f27f197",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "b30f4afc-645d-49d6-9363-8d420f9b9b9a",
+      "onDemandCost": 26.68,
+      "oneYrCost": 16.73,
+      "threeYrCost": 11.31,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 5.65,
+      "remarks": "1131 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "e7418b95-d82f-478b-87d1-5233c1a515ec",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "55da31b0-9294-401f-9539-1f58eea188dd",
+      "onDemandCost": 231.66,
+      "oneYrCost": 145.77,
+      "threeYrCost": 98.16,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 49.08,
+      "remarks": "4908 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "e75a7ffd-4150-4196-b7af-143b8c072c1d",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "2de87c59-21b4-43d9-a431-acebd36c2bc5",
+      "onDemandCost": 39.28,
+      "oneYrCost": 24.7,
+      "threeYrCost": 16.67,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 8.33,
+      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "720883d0-2cb8-4d98-9fd2-1107febaed08",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "c19ec394-8b48-4117-a480-6276912e5d45",
+      "onDemandCost": 198.99,
+      "oneYrCost": 125.21,
+      "threeYrCost": 84.32,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 42.16,
+      "remarks": "2108 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "7e251d3a-fbcf-4c32-97a1-d929bbbb16c6",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "4c362e93-1214-44a4-ac80-40bbf760c1c4",
+      "onDemandCost": 89.28,
+      "oneYrCost": 56.54,
+      "threeYrCost": 38.69,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 19.34,
+      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "7859feb3-c7a2-4f2b-86b1-c0b08edf749e",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "ad045019-fc73-4a7d-ac63-1c9ad0e151fc",
+      "onDemandCost": 101.18,
+      "oneYrCost": 63.98,
+      "threeYrCost": 43.9,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 21.95,
+      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "e48c77d4-b44e-4cd0-a8a6-3e18bc774bc2",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "48c5a8e0-8503-4303-b677-8262162ff8c5",
+      "onDemandCost": 192.44,
+      "oneYrCost": 121.37,
+      "threeYrCost": 83.1,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 41.55,
+      "remarks": "1093 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "e83d8c9a-9396-464a-908b-725bdbc17419",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "dce13595-4c37-4505-b6e8-c659ecbaa056",
+      "onDemandCost": 480.34,
+      "oneYrCost": 301.99,
+      "threeYrCost": 203.28,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 101.64,
+      "remarks": "2544 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "d9ee4e97-a042-4788-af27-65b34b163f57",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "85894cad-de0d-463b-a749-9a5ce84ec102",
+      "onDemandCost": 370.29,
+      "oneYrCost": 232.79,
+      "threeYrCost": 160.64,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 80.32,
+      "remarks": "1361 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "e6331e85-cf51-413f-8609-eff5b6301740",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "6260438b-403c-42e3-81d6-66588ee288c6",
+      "onDemandCost": 490.35,
+      "oneYrCost": 309.25,
+      "threeYrCost": 211.74,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 105.87,
+      "remarks": "1393 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "deb0aafa-8093-4c30-bc17-643582500213",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "4ba3cc60-83b7-4608-b0a1-0212b33596dc",
+      "onDemandCost": 182.75,
+      "oneYrCost": 114.95,
+      "threeYrCost": 77.39,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 484 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "f7eb7478-1f54-424a-8a44-3f78b1da2c5e",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "1fad842b-afd0-433a-b7d4-f6b02b6d4619",
+      "onDemandCost": 199.67,
+      "oneYrCost": 126.03,
+      "threeYrCost": 86.49,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 494 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "cd44cfb7-908b-4f8e-a5d4-c15d647db452",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "3ecfc3ea-eabc-4d53-b812-a40f55ecb04c",
+      "onDemandCost": 1047.55,
+      "oneYrCost": 660.67,
+      "threeYrCost": 452.35,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 226.18,
+      "remarks": "1488 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "e9981de5-ac48-41df-8353-d4fc5e680feb",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "8b612f97-8239-4c91-ae28-c8d86f798798",
+      "onDemandCost": 31.05,
+      "oneYrCost": 19.58,
+      "threeYrCost": 15.1,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 42 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "736bbe32-2b97-46c7-9897-9180701b7ed1",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "8a8f12d1-fd35-4975-b7e6-cc91111cc3a3",
+      "onDemandCost": 1045.26,
+      "oneYrCost": 658.49,
+      "threeYrCost": 451.36,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 225.68,
+      "remarks": "742 hrs/mo (>=700) — recommending a 3-Year Reserved Instance."
+    },
+    {
+      "id": "0832b8b7-047d-4d51-9478-e392db559cce",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "10e383e8-a92d-4a24-bb15-d946bd5d2e1f",
+      "onDemandCost": 1258.97,
+      "oneYrCost": 793.03,
+      "threeYrCost": 612.65,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 328 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "b0810ba6-2842-404e-8921-c3020af12a89",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "c078e971-8bc5-4b6f-884f-67839695a59d",
+      "onDemandCost": 44.05,
+      "oneYrCost": 32.3,
+      "threeYrCost": 25.79,
+      "recommendedPlan": "1yr",
+      "familyGroupStrategy": "usage_sp",
+      "projectedSavings": 16.15,
+      "remarks": "672 hrs/mo (500-700) — recommending a 1-Year Savings Plan."
+    },
+    {
+      "id": "80d16763-9e8e-4086-b3c4-4513a17772f6",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "b99f87be-d04f-4dd4-a5fe-1231fba8c468",
+      "onDemandCost": 99.04,
+      "oneYrCost": null,
+      "threeYrCost": null,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 0,
+      "remarks": "812 hrs/mo (>=700) — recommending a 3-Year Reserved Instance. AWS's current on-demand rate is 22.6% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
+    },
+    {
+      "id": "d7dc5ea8-4289-45c3-b3d6-5fc20b68e73b",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "68c5a2bd-74a7-4f50-b58b-5c3f34371d85",
+      "onDemandCost": 141.03,
+      "oneYrCost": null,
+      "threeYrCost": null,
+      "recommendedPlan": "1yr",
+      "familyGroupStrategy": "usage_sp",
+      "projectedSavings": 0,
+      "remarks": "619 hrs/mo (500-700) — recommending a 1-Year Savings Plan. AWS's current on-demand rate is 40.4% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
+    },
+    {
+      "id": "00aa2eda-756e-4d0f-a66e-df712255569a",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "9f13dcab-ba91-4f25-95d1-64768acd44a9",
+      "onDemandCost": 126.31,
+      "oneYrCost": 92.57,
+      "threeYrCost": 73.89,
+      "recommendedPlan": "on_demand",
+      "familyGroupStrategy": "low_usage_od",
+      "projectedSavings": 0,
+      "remarks": "Only 481 hrs/mo billed (<500) — kept On-Demand; a commitment could cost more than actual usage."
+    },
+    {
+      "id": "61560284-1a63-4aa0-b20c-a2cb341dd205",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "8f240630-32e3-4d9e-8b88-691ee2a0f973",
+      "onDemandCost": 267.84,
+      "oneYrCost": null,
+      "threeYrCost": null,
+      "recommendedPlan": "3yr",
+      "familyGroupStrategy": "usage_ri",
+      "projectedSavings": 0,
+      "remarks": "744 hrs/mo (>=700) — recommending a 3-Year Reserved Instance. AWS's current on-demand rate is 51.1% down from this bill's rate — current-cost figures here still use the bill's own rate, not the live one."
+    },
+    {
+      "id": "7a1c4a34-c9a1-47de-8c11-6d0f86eb886e",
+      "billingReportId": "37c2dd34-f5a4-4f17-9283-24e234a5e1da",
+      "billLineItemId": "023a33d1-f7ad-46da-9249-0222cee4db0d",
       "onDemandCost": 91.82,
       "oneYrCost": 85.34,
       "threeYrCost": 81.84,

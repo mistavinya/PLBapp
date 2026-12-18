@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { recomputeRecommendation } from "../api/client.js";
 
-// Vehicle is decided by usage hours (Rule 1, 18 Dec), term by growth trajectory (Rule 2) —
-// these labels describe the vehicle/reason only; the Recommended Plan column + remarks carry
-// the actual term. The tmc_pooled/r_separate/r_sp_safety/g_evaluate entries are kept so older
-// stored reports from the superseded 17 Dec family-based rule still render a readable label.
+// Usage hours alone decide both vehicle and term (19 Dec fix — a growth-trend override that
+// briefly existed on 18 Dec sometimes showed a >=700-hr instance as 1yr, which was wrong).
+// tmc_pooled/r_separate/r_sp_safety/g_evaluate are kept so older stored reports from the
+// superseded 17 Dec family-based rule still render a readable label.
 const STRATEGY_LABEL = {
   low_usage_od: "Low Usage (<500 hrs/mo) — Kept On-Demand",
   usage_sp: "Moderate Usage (500-700 hrs/mo) — Savings Plan",
