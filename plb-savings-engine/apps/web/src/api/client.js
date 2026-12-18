@@ -33,6 +33,11 @@ export function getReport(id) {
   return request(`/api/reports/${id}`).then((body) => body.report);
 }
 
+/** Re-runs Textract + pricing for a report from scratch (dev convenience; costs a Textract call). */
+export function retryReport(id) {
+  return request(`/api/reports/${id}/retry`, { method: "POST" }).then((body) => body.report);
+}
+
 export function getLineItems(id) {
   return request(`/api/reports/${id}/line-items`).then((body) => body.lineItems);
 }

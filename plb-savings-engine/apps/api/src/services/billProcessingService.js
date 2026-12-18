@@ -1,4 +1,4 @@
-// Orchestrates the upload -> parse pipeline: Textract analysis -> line-item extraction ->
+﻿// Orchestrates the upload -> parse pipeline: Textract analysis -> line-item extraction ->
 // persistence -> status update. Called in the background right after a report is created
 // (see routes/reports.js) so the upload response itself stays fast.
 
@@ -9,6 +9,7 @@ import {
   extractBillTotals,
   extractComputeGrowthTrendPct,
   extractBillingEntityRegion,
+  extractTaxByService,
 } from "./billParserService.js";
 import { S3_BUCKET, storageMode } from "./storageService.js";
 import { generateRecommendation } from "./recommendationEngine.js";
@@ -39,12 +40,14 @@ export async function processReportAsync(reportId, fileStorageKey, fileType) {
     const { totalPretax, totalInclTax } = extractBillTotals(blocks);
     const computeGrowthTrendPct = extractComputeGrowthTrendPct(blocks);
     const billingEntityRegion = extractBillingEntityRegion(blocks);
+    const taxByService = extractTaxByService(blocks);
+    log(`tax by service: ${taxByService.length} services read from the bill`);
     log(
       `bill summary: pretax=${totalPretax} inclTax=${totalInclTax} computeGrowthTrendPct=${computeGrowthTrendPct} billingEntityRegion=${billingEntityRegion}`
     );
 
     await reportsRepository.replaceLineItems(reportId, lineItems);
-    await reportsRepository.updateReportBillingMeta(reportId, { totalPretax, totalInclTax, computeGrowthTrendPct, billingEntityRegion });
+    await reportsRepository.updateReportBillingMeta(reportId, { totalPretax, totalInclTax, computeGrowthTrendPct, billingEntityRegion, taxByService });
     await reportsRepository.updateReportStatus(reportId, "parsed");
     log("line items saved, status=parsed. Starting recommendation engine...");
 

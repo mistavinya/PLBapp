@@ -1,4 +1,4 @@
-// Dev-only repository backed by a local JSON file. Used automatically when DATABASE_URL is
+﻿// Dev-only repository backed by a local JSON file. Used automatically when DATABASE_URL is
 // not set, so the app runs with zero external dependencies while RDS access is pending.
 // Same method signatures as pgReportsRepository.js — swapping is a one-line change in
 // src/db/index.js, nothing else in the app needs to know which one is active.
@@ -82,7 +82,7 @@ export async function updateReportStatus(id, status, parseError = null) {
 
 /** Pre-tax/post-tax totals, the compute MoM trend, and the invoicing entity's region — read off
  *  the bill's own summary page at parse time (see billParserService's extract* functions). */
-export async function updateReportBillingMeta(id, { totalPretax, totalInclTax, computeGrowthTrendPct, billingEntityRegion }) {
+export async function updateReportBillingMeta(id, { totalPretax, totalInclTax, computeGrowthTrendPct, billingEntityRegion, taxByService }) {
   const db = readDb();
   const report = db.billingReports.find((r) => r.id === id);
   if (!report) return null;
@@ -90,6 +90,7 @@ export async function updateReportBillingMeta(id, { totalPretax, totalInclTax, c
   report.totalInclTax = totalInclTax ?? null;
   report.computeGrowthTrendPct = computeGrowthTrendPct ?? null;
   report.billingEntityRegion = billingEntityRegion ?? null;
+  report.taxByService = taxByService ?? null;
   writeDb(db);
   return report;
 }

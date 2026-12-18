@@ -1,4 +1,4 @@
-// Production repository — matches schema.sql on the plb_savings_engine database.
+﻿// Production repository — matches schema.sql on the plb_savings_engine database.
 // Active automatically once DATABASE_URL is set. No RDS instance exists in this AWS
 // account yet (checked 16 Dec) — review carefully against schema.sql once one does,
 // before relying on this for the real demo.
@@ -34,7 +34,7 @@ export async function listReportsForUser(userId) {
             br.source_file_key AS "fileStorageKey", br.source_file_type AS "fileType",
             br.status, br.parse_error AS "parseError", br.created_at AS "createdAt",
             br.total_pretax AS "totalPretax", br.total_incl_tax AS "totalInclTax",
-            br.compute_growth_trend_pct AS "computeGrowthTrendPct", br.billing_entity_region AS "billingEntityRegion"
+            br.compute_growth_trend_pct AS "computeGrowthTrendPct", br.billing_entity_region AS "billingEntityRegion", br.tax_by_service AS "taxByService"
      FROM billing_reports br
      JOIN clients c ON c.id = br.client_id
      WHERE br.uploaded_by = $1
@@ -68,7 +68,7 @@ export async function getReportById(id) {
             br.source_file_key AS "fileStorageKey", br.source_file_type AS "fileType",
             br.status, br.parse_error AS "parseError", br.created_at AS "createdAt",
             br.total_pretax AS "totalPretax", br.total_incl_tax AS "totalInclTax",
-            br.compute_growth_trend_pct AS "computeGrowthTrendPct", br.billing_entity_region AS "billingEntityRegion"
+            br.compute_growth_trend_pct AS "computeGrowthTrendPct", br.billing_entity_region AS "billingEntityRegion", br.tax_by_service AS "taxByService"
      FROM billing_reports br
      JOIN clients c ON c.id = br.client_id
      WHERE br.id = $1`,
@@ -85,11 +85,11 @@ export async function updateReportStatus(id, status, parseError = null) {
 
 /** Pre-tax/post-tax totals, the compute MoM trend, and the invoicing entity's region — read off
  *  the bill's own summary page at parse time (see billParserService's extract* functions). */
-export async function updateReportBillingMeta(id, { totalPretax, totalInclTax, computeGrowthTrendPct, billingEntityRegion }) {
+export async function updateReportBillingMeta(id, { totalPretax, totalInclTax, computeGrowthTrendPct, billingEntityRegion, taxByService }) {
   const db = getPool();
   await db.query(
-    `UPDATE billing_reports SET total_pretax = $2, total_incl_tax = $3, compute_growth_trend_pct = $4, billing_entity_region = $5 WHERE id = $1`,
-    [id, totalPretax ?? null, totalInclTax ?? null, computeGrowthTrendPct ?? null, billingEntityRegion ?? null]
+    `UPDATE billing_reports SET total_pretax = $2, total_incl_tax = $3, compute_growth_trend_pct = $4, billing_entity_region = $5, tax_by_service = $6 WHERE id = $1`,
+    [id, totalPretax ?? null, totalInclTax ?? null, computeGrowthTrendPct ?? null, billingEntityRegion ?? null, taxByService ? JSON.stringify(taxByService) : null]
   );
   return getReportById(id);
 }

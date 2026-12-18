@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
+import { Info } from "lucide-react";
 import { recomputeRecommendation } from "../api/client.js";
 
 // Vehicle is decided by usage hours (Rule 1, 18 Dec), term by growth trajectory (Rule 2) —
@@ -58,8 +59,38 @@ const TABS = [
   { id: "additional", label: "Additional Recommendations" },
 ];
 
+// Per-row figures for the selected plan. Shared by the Pricing Table and the Consolidated
+// Summary so both always agree. `overrides` maps line-item id -> plan picked with the OD/1Y/3Y
+// toggle (page-only preview, never saved to the server).
+function rowFigures({ li, rec }, overrides, oneYrSplitPct, threeYrSplitPct) {
+  const selectedPlan = overrides[li.id] ?? rec.recommendedPlan;
+  const onDemandCost = Number(rec.onDemandCost) || 0;
+  const oneYrCost = rec.oneYrCost != null ? Number(rec.oneYrCost) : null;
+  const threeYrCost = rec.threeYrCost != null ? Number(rec.threeYrCost) : null;
+
+  let netCustomerSavings = 0; // pass-through % of the selected plan's full term cost
+  if (selectedPlan === "1yr" && oneYrCost != null) {
+    netCustomerSavings = (oneYrSplitPct / 100) * oneYrCost;
+  } else if (selectedPlan === "3yr" && threeYrCost != null) {
+    netCustomerSavings = (threeYrSplitPct / 100) * threeYrCost;
+  }
+  return { selectedPlan, onDemandCost, oneYrCost, threeYrCost, netCustomerSavings };
+}
+
+// RI/SP coverage % (by on-demand $) for the plans currently selected, incl. un-saved toggles.
+function liveCoveragePct(computeRows, overrides, oneYrSplitPct, threeYrSplitPct) {
+  const figs = computeRows.map((row) => rowFigures(row, overrides, oneYrSplitPct, threeYrSplitPct));
+  const total = figs.reduce((s, f) => s + f.onDemandCost, 0);
+  const committed = figs
+    .filter((f) => f.selectedPlan === "1yr" || f.selectedPlan === "3yr")
+    .reduce((s, f) => s + f.onDemandCost, 0);
+  return total > 0 ? (committed / total) * 100 : 0;
+}
+
 export default function ReportView({ reportId, report, lineItems, recommendation, onRecommendationUpdated }) {
   const [tab, setTab] = useState("summary");
+  // Plan toggles from the Pricing Table, lifted here so the Consolidated Summary follows them.
+  const [overrides, setOverrides] = useState({});
 
   if (!recommendation) {
     return <div className="empty-state">Parsed, but no recommendation was computed — this shouldn't happen; check the server logs.</div>;
@@ -82,11 +113,25 @@ export default function ReportView({ reportId, report, lineItems, recommendation
           report export. */}
       <div className={`print-panel ${tab === "summary" ? "active" : ""}`}>
         <div className="print-section-title">Consolidated Summary</div>
-        <SummaryTab data={data} reportId={reportId} onRecommendationUpdated={onRecommendationUpdated} />
+        <SummaryTab
+          data={data}
+          reportId={reportId}
+          onRecommendationUpdated={(updated) => {
+            onRecommendationUpdated(updated);
+            setOverrides({});
+          }}
+          overrides={overrides}
+        />
       </div>
       <div className={`print-panel ${tab === "pricing" ? "active" : ""}`}>
         <div className="print-section-title">Pricing Table</div>
-        <PricingTab data={data} reportId={reportId} onRecommendationUpdated={onRecommendationUpdated} />
+        <PricingTab
+          data={data}
+          reportId={reportId}
+          onRecommendationUpdated={onRecommendationUpdated}
+          overrides={overrides}
+          setOverrides={setOverrides}
+        />
       </div>
       <div className={`print-panel ${tab === "savings" ? "active" : ""}`}>
         <div className="print-section-title">Cost &amp; Savings</div>
@@ -248,7 +293,7 @@ function coverageStatusFor(committedPct, workloadPct) {
   return "green";
 }
 
-function CoverageBadge({ committedPct, workloadPct, label }) {
+function CoverageBadge({ committedPct, workloadPct, label, prominent }) {
   const coverageStatus = coverageStatusFor(committedPct, workloadPct);
   if (!coverageStatus) return null;
 
@@ -260,26 +305,212 @@ function CoverageBadge({ committedPct, workloadPct, label }) {
       : `${Math.abs(diff).toFixed(1)} points ${direction} target — flagged for admin approval`;
 
   return (
-    <div className={`coverage-badge ${coverageStatus} no-print`}>
+    <div className={`coverage-badge ${coverageStatus} ${prominent ? "prominent" : ""} no-print`}>
       <span className="coverage-dot" />
       {label || "RI/SP coverage"}: {Number(committedPct).toFixed(1)}% — {statusText}
     </div>
   );
 }
 
+// Compact RI/SP coverage status for the summary card header. Same bands as CoverageBadge.
+function CoveragePill({ committedPct, workloadPct }) {
+  const status = coverageStatusFor(committedPct, workloadPct);
+  if (!status) return null;
+  const diff = committedPct - workloadPct;
+  const detail =
+    status === "green"
+      ? "Within target"
+      : `${Math.abs(diff).toFixed(1)} pts ${diff > 0 ? "above" : "below"} target`;
+  return (
+    <div
+      className={`coverage-pill ${status} no-print`}
+      title={status === "green" ? "Coverage is within target" : "Flagged for admin approval"}
+    >
+      <span className="coverage-dot" />
+      <strong>RI/SP coverage {Number(committedPct).toFixed(1)}%</strong>
+      <span>· {detail}</span>
+      {status !== "green" && <span className="coverage-flag">Needs approval</span>}
+    </div>
+  );
+}
+// ---------- Post-tax from the bill's own "Taxes by service" table ----------
+// report.taxByService = [{ service, postTax, preTax, tax }] parsed from the bill. A row's
+// post-tax = its pre-tax x (that service's post-tax / pre-tax) from the bill. Rows whose service
+// isn't in that table use the bill's overall rate (flagged as estimated); if the report has no
+// taxByService at all, post-tax is unavailable (null) — never guessed.
+const BILL_SERVICE_KEY = {
+  EC2: "elasticcomputecloud",
+  S3: "simplestorageservice",
+  VPC: "virtualprivatecloud",
+  "Data Transfer": "datatransfer",
+  ECR: "ec2containerregistryecr",
+};
+const normName = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function makeTaxCalc(report) {
+  const entries = Array.isArray(report?.taxByService) ? report.taxByService : [];
+  const ratios = new Map(entries.filter((e) => e.preTax > 0).map((e) => [normName(e.service), e.postTax / e.preTax]));
+  const overall = report?.totalPretax && report?.totalInclTax ? report.totalInclTax / report.totalPretax : null;
+  const available = ratios.size > 0;
+
+  function postOfRow({ li, rec }) {
+    const cost = Number(rec ? rec.onDemandCost : li.onDemandCost) || 0;
+    if (!available) return { post: null, estimated: false };
+    const label = resolveService(li).service;
+    const key = (li.serviceName || "").startsWith("Amazon S3 Glacier") ? "s3glacierdeeparchive" : BILL_SERVICE_KEY[label] ?? normName(label);
+    const ratio = ratios.get(key);
+    if (ratio != null) return { post: cost * ratio, estimated: false };
+    if (cost < 0.005) return { post: cost, estimated: false };
+    if (overall != null) return { post: cost * overall, estimated: true };
+    return { post: null, estimated: false };
+  }
+  function postOfRows(rs) {
+    let post = 0;
+    let estimated = false;
+    for (const r of rs) {
+      const x = postOfRow(r);
+      if (x.post == null) return { post: null, estimated: false };
+      post += x.post;
+      estimated ||= x.estimated;
+    }
+    return { post: available ? post : null, estimated };
+  }
+  return { available, postOfRows };
+}
 // ---------- Tab 1: Consolidated Summary ----------
-function SummaryTab({ data, reportId, onRecommendationUpdated }) {
-  const { totalComputeOnDemand, totalComputeSavings, computeSavingsPct, familyGroups, recommendation } = data;
+function SummaryTab({ data, reportId, onRecommendationUpdated, overrides }) {
+  const { totalComputeOnDemand, totalNonComputeOnDemand, familyGroups, recommendation, computeRows, report } = data;
   const { oneYrSplitPct, threeYrSplitPct } = recommendation;
+  const [groupBy, setGroupBy] = useState("service");
+  const [serviceFilter, setServiceFilter] = useState("all");
+  const [expanded, setExpanded] = useState(() => new Set());
+
+  // Savings per row come from the same function the Pricing Table uses, including any plan
+  // toggles made there (page-only), so the two tabs always agree.
+  const rowSavings = (row) => rowFigures(row, overrides, oneYrSplitPct, threeYrSplitPct).netCustomerSavings;
+  const computeSavings = computeRows.reduce((sum, row) => sum + rowSavings(row), 0);
+  const computeSavingsPct = totalComputeOnDemand > 0 ? (computeSavings / totalComputeOnDemand) * 100 : 0;
+  // Non-compute savings logic doesn't exist yet (Bedrock pending) -> counted as 0 in the totals.
+  const totalBillCost = totalComputeOnDemand + totalNonComputeOnDemand;
+  const netCustomerSavings = computeSavings;
+  const totalDiscountPct = totalBillCost > 0 ? (netCustomerSavings / totalBillCost) * 100 : 0;
+  const liveCommittedPct = liveCoveragePct(computeRows, overrides, oneYrSplitPct, threeYrSplitPct);
+  const taxCalc = makeTaxCalc(report);
+  const computePost = taxCalc.postOfRows(computeRows);
+  const nonComputePost = taxCalc.postOfRows(data.nonComputeItems.map((li) => ({ li, rec: null })));
+
+  const tree = buildBreakdownTree(data, groupBy, rowSavings, taxCalc);
+  const visibleTree = serviceFilter === "all" ? tree : tree.filter((n) => n.key === serviceFilter);
+  const computeNodes = visibleTree.filter((n) => n.isCompute);
+  const otherNodes = visibleTree.filter((n) => !n.isCompute);
+
+  function toggle(path) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(path)) next.delete(path);
+      else next.add(path);
+      return next;
+    });
+  }
+  function expandAll() {
+    const all = new Set();
+    const walk = (nodes, prefix) =>
+      nodes.forEach((n) => {
+        const p = `${prefix}/${n.key}`;
+        if (n.children.length) {
+          all.add(p);
+          walk(n.children, p);
+        }
+      });
+    walk(visibleTree, "");
+    setExpanded(all);
+  }
+
+  function renderNodes(nodes, prefix, depth) {
+    return nodes.flatMap((n) => {
+      const path = `${prefix}/${n.key}`;
+      const open = expanded.has(path);
+      const hasKids = n.children.length > 0;
+      const post = n.post;
+      const pct = n.cost > 0 && n.savings > 0 ? ((n.savings / n.cost) * 100).toFixed(1) + "%" : "—";
+      const row = (
+        <tr key={path} className={`bd-row depth-${Math.min(depth, 4)}`}>
+          <td className="i" style={{ paddingLeft: 12 + depth * 22 }}>
+            {hasKids ? (
+              <button className="bd-toggle" onClick={() => toggle(path)} aria-label={open ? "Collapse" : "Expand"}>
+                {open ? "▾" : "▸"}
+              </button>
+            ) : (
+              <span className="bd-toggle-spacer" />
+            )}
+            {n.label}
+          </td>
+          <td>{n.machines > 0 ? n.machines : "—"}</td>
+          <td>{money(n.cost)}</td>
+          <td>{post != null ? money(post) : "—"}</td>
+          <td className="s">{n.savings > 0 ? money(n.savings) : "—"}</td>
+          <td className="s">{pct}</td>
+        </tr>
+      );
+      return hasKids && open ? [row, ...renderNodes(n.children, path, depth + 1)] : [row];
+    });
+  }
+
+  const sectionRow = (title, nodes) => {
+    const cost = nodes.reduce((s, n) => s + n.cost, 0);
+    const sav = nodes.reduce((s, n) => s + n.savings, 0);
+    const post = nodes.some((n) => n.post == null) ? null : nodes.reduce((s, n) => s + n.post, 0);
+    return (
+      <tr className="bd-section">
+        <td>{title}</td>
+        <td>{nodes.reduce((s, n) => s + n.machines, 0) || "—"}</td>
+        <td>{money(cost)}</td>
+        <td>{post != null ? money(post) : "—"}</td>
+        <td>{sav > 0 ? money(sav) : "—"}</td>
+        <td />
+      </tr>
+    );
+  };
 
   return (
     <>
-      <div className="disc-banner">
-        <Stat label="Current Compute Cost" value={money(totalComputeOnDemand)} />
-        <div className="disc-divider" />
-        <Stat label="Net Customer Savings" value={money(totalComputeSavings)} highlight />
-        <div className="disc-divider" />
-        <Stat label="Blended Discount" value={`${computeSavingsPct.toFixed(1)}%`} highlight="gold" />
+      <div className="summary-card">
+        <div className="sc-header">
+          <div className="sc-title">Consolidated Summary</div>
+          <CoveragePill committedPct={liveCommittedPct} workloadPct={recommendation.workloadPct} />
+        </div>
+        <div className="sc-grid sc-head">
+          <div />
+          <div>Cost (pre-tax)</div>
+          <div>Cost (post-tax)</div>
+          <div>Savings (pre-tax)</div>
+          <div>Savings % (pre-tax)</div>
+        </div>
+        <div className="sc-grid sc-row">
+          <div className="sc-name">Compute</div>
+          <div className="sc-val">{money(totalComputeOnDemand)}</div>
+          <div className="sc-val">{computePost.post != null ? money(computePost.post) : "—"}</div>
+          <div className="sc-val green">{money(computeSavings)}</div>
+          <div className="sc-val gold">{computeSavingsPct.toFixed(1)}%</div>
+        </div>
+        <div className="sc-grid sc-row">
+          <div className="sc-name">Non-Compute</div>
+          <div className="sc-val">{money(totalNonComputeOnDemand)}</div>
+          <div className="sc-val">{nonComputePost.post != null ? money(nonComputePost.post) : "—"}</div>
+          <div className="sc-val muted">—</div>
+          <div className="sc-val muted">—</div>
+        </div>
+        <div className="sc-totals">
+          <div>
+            <div className="sc-head-label">Customer Discount % (total bill, pre-tax)</div>
+            <div className="sc-val gold">{totalDiscountPct.toFixed(1)}%</div>
+          </div>
+          <div>
+            <div className="sc-head-label">Net Customer Savings (total bill, pre-tax)</div>
+            <div className="sc-val green">{money(netCustomerSavings)}</div>
+          </div>
+        </div>
+        <div className="sc-note">Non-compute savings are pending (not computed yet), so totals include compute savings only.</div>
       </div>
 
       <DiscountControl
@@ -288,7 +519,81 @@ function SummaryTab({ data, reportId, onRecommendationUpdated }) {
         threeYrSplitPct={threeYrSplitPct}
         onRecommendationUpdated={onRecommendationUpdated}
       />
-      <CoverageBadge committedPct={recommendation.committedPct} workloadPct={recommendation.workloadPct} />
+      <div className="bd-controls no-print">
+        <div className="field">
+          <span>Group by</span>
+          <div className="subtabs" style={{ margin: 0 }}>
+            {[
+              { id: "service", label: "Service" },
+              { id: "region", label: "Region" },
+            ].map((g) => (
+              <button
+                key={g.id}
+                className={`subtab-btn ${groupBy === g.id ? "active" : ""}`}
+                onClick={() => {
+                  setGroupBy(g.id);
+                  setServiceFilter("all");
+                  setExpanded(new Set());
+                }}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="field">
+          <span>{groupBy === "service" ? "Service" : "Region"}</span>
+          <select value={serviceFilter} onChange={(e) => setServiceFilter(e.target.value)}>
+            <option value="all">{groupBy === "service" ? "All Services" : "All Regions"}</option>
+            {tree.map((n) => (
+              <option key={n.key} value={n.key}>
+                {n.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button className="btn" onClick={expandAll}>
+          Expand all
+        </button>
+        <button className="btn" onClick={() => setExpanded(new Set())}>
+          Collapse all
+        </button>
+      </div>
+
+      <div className="tw">
+        <div className="tt">
+          {groupBy === "service" ? "All Services" : "All Regions"} <span className="bg">{visibleTree.length}</span>
+        </div>
+        <div className="bd-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{groupBy === "service" ? "Service" : "Region"}</th>
+              <th>Machines</th>
+              <th>Pre-tax charges</th>
+              <th>Post-tax charges</th>
+              <th>Savings (pre-tax)</th>
+              <th>Savings %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {computeNodes.length > 0 && sectionRow("COMPUTE", computeNodes)}
+            {renderNodes(computeNodes, "", 0)}
+            {otherNodes.length > 0 && sectionRow("OTHERS", otherNodes)}
+            {renderNodes(otherNodes, "", 0)}
+          </tbody>
+        </table>
+        </div>
+        <div className="disclaimer">
+          <Info size={14} />
+          <span>Disclaimer: all these prices and recommendations are indicative and may vary.</span>
+        </div>
+        {!taxCalc.available && (
+          <div className="rm no-print" style={{ padding: "0 20px 14px" }}>
+            Post-tax is unavailable for this report (no “Taxes by service” data). Use Reparse to read it from the bill.
+          </div>
+        )}
+      </div>
 
       <div className="sh">Instance Family Commitment Strategy</div>
       <div className="fg">
@@ -312,32 +617,18 @@ function SummaryTab({ data, reportId, onRecommendationUpdated }) {
 // highlighted), net customer savings, remarks. The 1yr/3yr customer discount % is editable
 // here and recomputes server-side — it's the pass-through rate a salesperson controls, not a
 // fixed constant.
-function PricingTab({ data, reportId, onRecommendationUpdated }) {
+function PricingTab({ data, reportId, onRecommendationUpdated, overrides, setOverrides }) {
   const resourceTypes = Object.keys(data.resourceTypeGroups);
   const [subTab, setSubTab] = useState("all");
-  // Per-row plan override from clicking a toggle button — local preview only, not yet saved
-  // to the server (persisting edits + audit trail is FR-5/FR-9, Phase 1.5).
-  const [overrides, setOverrides] = useState({});
+  // `overrides` (per-row plan from the toggle buttons) is page-only state owned by ReportView,
+  // shared with the Consolidated Summary — not saved to the server (persisting edits + audit
+  // trail is FR-5/FR-9, Phase 1.5).
 
   const { oneYrSplitPct, threeYrSplitPct } = data.recommendation;
 
   const rowsToShow = subTab === "all" ? data.computeRows : data.resourceTypeGroups[subTab]?.rows || [];
 
-  function computeRowFigures({ li, rec }) {
-    const selectedPlan = overrides[li.id] ?? rec.recommendedPlan;
-    const onDemandCost = Number(rec.onDemandCost) || 0;
-    const oneYrCost = rec.oneYrCost != null ? Number(rec.oneYrCost) : null;
-    const threeYrCost = rec.threeYrCost != null ? Number(rec.threeYrCost) : null;
-
-    let netCustomerSavings = 0; // pass-through % of the selected plan's full term cost
-    if (selectedPlan === "1yr" && oneYrCost != null) {
-      netCustomerSavings = (oneYrSplitPct / 100) * oneYrCost;
-    } else if (selectedPlan === "3yr" && threeYrCost != null) {
-      netCustomerSavings = (threeYrSplitPct / 100) * threeYrCost;
-    }
-
-    return { selectedPlan, onDemandCost, oneYrCost, threeYrCost, netCustomerSavings };
-  }
+  const computeRowFigures = (row) => rowFigures(row, overrides, oneYrSplitPct, threeYrSplitPct);
 
   // Machine count per instance family, for whatever's currently displayed (respects the
   // sub-tab filter above, same scope as the "N instances" badge on the table title below).
@@ -356,6 +647,7 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
     { onDemand: 0, net: 0 }
   );
   const customerDiscountPct = totals.onDemand > 0 ? (totals.net / totals.onDemand) * 100 : 0;
+  const portfolioPost = makeTaxCalc(data.report).postOfRows(data.computeRows).post;
 
   // RI/SP coverage, recomputed live from whatever plan is currently selected on each row
   // (including un-applied toggle overrides) — a preview of what coverage would be if these
@@ -367,6 +659,10 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
     .filter((f) => f.selectedPlan === "1yr" || f.selectedPlan === "3yr")
     .reduce((sum, f) => sum + f.onDemandCost, 0);
   const liveCommittedPct = portfolioOnDemand > 0 ? (portfolioCommitted / portfolioOnDemand) * 100 : 0;
+  // All-compute totals for the Pricing Summary card (same figures as the Consolidated Summary),
+  // independent of the sub-tab filter, which only scopes the instance table below.
+  const portfolioNet = portfolioFigures.reduce((s, f) => s + f.netCustomerSavings, 0);
+  const portfolioPct = portfolioOnDemand > 0 ? (portfolioNet / portfolioOnDemand) * 100 : 0;
 
   return (
     <>
@@ -391,21 +687,44 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
         }}
       />
 
-      <div className="disc-banner">
-        <Stat label="Customer Discount %" value={`${customerDiscountPct.toFixed(1)}%`} highlight="gold" />
-        <div className="disc-divider" />
-        <Stat label="Total Customer Savings" value={money(totals.net)} highlight />
-        <div className="disc-divider" />
-        <Stat label="Bill Before" value={money(totals.onDemand)} small />
-        <div className="disc-divider" />
-        <Stat label="Bill After" value={money(totals.onDemand - totals.net)} small />
+      <div className="pricing-cards">
+      <div className="summary-card compact">
+        <div className="sc-header">
+          <div className="sc-title">Pricing Summary</div>
+          <CoveragePill committedPct={liveCommittedPct} workloadPct={data.recommendation.workloadPct} />
+        </div>
+        <div className="sc-grid sc-head">
+          <div />
+          <div>Cost (pre-tax)</div>
+          <div>Cost (post-tax)</div>
+          <div>Savings (pre-tax)</div>
+          <div>Savings % (pre-tax)</div>
+        </div>
+        <div className="sc-grid sc-row">
+          <div className="sc-name">Compute</div>
+          <div className="sc-val">{money(portfolioOnDemand)}</div>
+          <div className="sc-val">{portfolioPost != null ? money(portfolioPost) : "—"}</div>
+          <div className="sc-val green">{money(portfolioNet)}</div>
+          <div className="sc-val gold">{portfolioPct.toFixed(1)}%</div>
+        </div>
       </div>
 
-      <CoverageBadge
-        committedPct={liveCommittedPct}
-        workloadPct={data.recommendation.workloadPct}
-        label="RI/SP coverage — updates as you change Recommended Plan below"
-      />
+      <div className="summary-card compact">
+        <div className="sc-header">
+          <div className="sc-title">Bill Before vs After</div>
+        </div>
+        <div className="sc-totals sc-totals-first">
+          <div>
+            <div className="sc-head-label">Bill Before</div>
+            <div className="sc-val">{money(portfolioOnDemand)}</div>
+          </div>
+          <div>
+            <div className="sc-head-label">Bill After</div>
+            <div className="sc-val">{money(portfolioOnDemand - portfolioNet)}</div>
+          </div>
+        </div>
+      </div>
+      </div>
 
       <div className="family-counts">
         {Object.entries(familyCounts).map(([family, count]) => (
@@ -419,6 +738,7 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
         <div className="tt">
           Compute Pricing Table <span className="bg">{rowsToShow.length} instances</span>
         </div>
+        <div className="bd-scroll pricing-scroll">
         <table>
           <thead>
             <tr>
@@ -468,6 +788,7 @@ function PricingTab({ data, reportId, onRecommendationUpdated }) {
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
     </>
   );
@@ -745,10 +1066,159 @@ function AnomaliesTab({ data }) {
   );
 }
 
-function Stat({ label, value, highlight, small }) {
+// The parser's `serviceName` is the bill's sub-header, which is often a usage type
+// ("Amazon Elastic Compute Cloud running Linux/UNIX", "EBS", "Bandwidth"), not the service.
+// Map it to the real service (EC2, S3, ...) and the part within that service.
+const SERVICE_PREFIXES = [
+  ["Amazon Elastic Compute Cloud", "EC2"],
+  ["Amazon Simple Storage Service", "S3"],
+  ["Amazon S3 Glacier Deep Archive", "S3"],
+  ["Amazon Virtual Private Cloud", "VPC"],
+  ["AmazonCloudWatch", "CloudWatch"],
+  ["Amazon CloudWatch", "CloudWatch"],
+  ["AWS Data Transfer", "Data Transfer"],
+  ["Bandwidth", "Data Transfer"],
+  ["AWS Directory Service", "Directory Service"],
+  ["AWS Database Migration Service", "Database Migration Service"],
+  ["Amazon GuardDuty", "GuardDuty"],
+  ["AWS CloudTrail", "CloudTrail"],
+  ["AWS Config", "Config"],
+  ["AWS Key Management Service", "Key Management Service"],
+  ["AWS Cost Explorer", "Cost Explorer"],
+  ["Amazon EC2 Container Registry (ECR)", "ECR"],
+  ["Amazon Simple Notification Service", "SNS"],
+  ["AWS Secrets Manager", "Secrets Manager"],
+  ["AWS Glue", "Glue"],
+];
+
+function resolveService(li) {
+  const raw = (li.serviceName || "").trim();
+  if (!raw) return { service: "Other", sub: "General" };
+  if (raw === "EBS") return { service: "EC2", sub: "EBS" };
+  const hit = SERVICE_PREFIXES.find(([prefix]) => raw.startsWith(prefix));
+  if (hit) {
+    const rest = raw.slice(hit[0].length).trim();
+    if (hit[1] === "EC2") {
+      if (li.category === "compute") return { service: "EC2", sub: "Compute" };
+      if (/nat/i.test(rest)) return { service: "EC2", sub: "NAT Gateway" };
+      if (/cpucredits/i.test(rest)) return { service: "EC2", sub: "CPU Credits" };
+      return { service: "EC2", sub: rest || "Other" };
+    }
+    if (hit[1] === "S3") {
+      // Split plain S3 (Standard / Infrequent Access) from the Glacier storage classes.
+      const glacier = raw.startsWith("Amazon S3 Glacier") || /GIR|GDA|Glacier/.test(rest);
+      return { service: "S3", sub: glacier ? "Glacier (Instant, Flexible, Deep Archive)" : "S3 (Standard / Infrequent Access)" };
+    }
+    return { service: hit[1], sub: rest || "General" };
+  }
+  // Unknown service: drop the vendor prefix and use the whole header as the service.
+  return { service: raw.replace(/^(Amazon|AWS)\s*/, "") || raw, sub: "General" };
+}
+
+// Builds the drill-down tree for the Consolidated Summary. Groups all parsed line items by
+// service (breakdown starts at service) or by region (starts at region); compute rows carry the
+// recommendation's projectedSavings, non-compute rows have none.
+function buildBreakdownTree(data, groupBy, rowSavings, taxCalc) {
+  const rows = [...data.computeRows, ...data.nonComputeItems.map((li) => ({ li, rec: null }))];
+
+  const node = (key, label, rs, children = [], extra = {}) => ({
+    key,
+    label,
+    // One compute line item = one machine (instance type in a region), same as the Pricing Table.
+    machines: rs.filter((r) => r.li.category === "compute").length,
+    // Compute rows use the recommendation's onDemandCost (same field the Pricing Table shows),
+    // so changes to the pricing logic flow through. Non-compute has no recommendation, so it
+    // falls back to the parsed bill line's cost.
+    cost: rs.reduce((s, r) => s + Number(r.rec ? r.rec.onDemandCost : r.li.onDemandCost || 0), 0),
+    // Per-row savings follow the Pricing Table's selected plan (rowSavings), not the stored value.
+    savings: rs.reduce((s, r) => s + (r.rec ? rowSavings(r) : 0), 0),
+    post: taxCalc.postOfRows(rs).post,
+    children: children.filter((c) => c.cost >= 0.01 || c.savings > 0),
+    ...extra,
+  });
+  const group = (rs, keyFn) => {
+    const m = new Map();
+    for (const r of rs) {
+      const k = keyFn(r) ?? "Unspecified";
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(r);
+    }
+    return [...m.entries()];
+  };
+  const byCostDesc = (a, b) => b.cost - a.cost;
+
+  const descLeaves = (rs) =>
+    group(rs, (r) => r.li.description || "Usage")
+      .map(([desc, dRows]) => node(`d:${desc}`, desc, dRows))
+      .sort(byCostDesc);
+
+  // Children of one service (or of one service within a region): its parts (Compute, EBS,
+  // NAT Gateway, usage types...), then optionally a Regions node.
+  const serviceChildren = (rs, includeRegions) => {
+    const out = [];
+    for (const [sub, subRows] of group(rs, (r) => resolveService(r.li).sub)) {
+      if (sub === "Compute") {
+        const osNodes = group(subRows, (r) => r.li.resourceType).map(([os, osRows]) =>
+          node(
+            `os:${os}`,
+            RESOURCE_TYPE_LABEL[os] || os,
+            osRows,
+            group(osRows, (r) => r.li.instanceFamily || "Other")
+              .map(([fam, famRows]) =>
+                node(
+                  `fam:${fam}`,
+                  FAMILY_LABEL[fam] || fam,
+                  famRows,
+                  famRows
+                    .map((r) => node(`i:${r.li.id}`, `${r.li.instanceType} (${Number(r.li.usageQuantity).toLocaleString()} hrs)`, [r]))
+                    .sort(byCostDesc)
+                )
+              )
+              .sort(byCostDesc)
+          )
+        );
+        out.push(node("compute", "Compute", subRows, osNodes.sort(byCostDesc)));
+      } else if (sub === "EBS") {
+        const kinds = group(subRows, (r) => (/snapshot/i.test(r.li.description || "") ? "Snapshots" : "Block storage")).map(
+          ([kind, kRows]) => node(`k:${kind}`, kind, kRows, descLeaves(kRows))
+        );
+        out.push(node("sub:EBS", "EBS", subRows, kinds.sort(byCostDesc)));
+      } else {
+        out.push(node(`sub:${sub}`, sub, subRows, descLeaves(subRows)));
+      }
+    }
+    if (includeRegions) {
+      const regionNodes = group(rs, (r) => r.li.region)
+        .map(([reg, regRows]) => node(`reg:${reg}`, reg, regRows))
+        .sort(byCostDesc);
+      out.push(node("regions", "Regions", rs, regionNodes));
+    }
+    return out;
+  };
+
+  const isCompute = (rs) => rs.some((r) => r.li.category === "compute");
+
+  let top;
+  if (groupBy === "region") {
+    top = group(rows, (r) => r.li.region).map(([reg, regRows]) => {
+      const svcNodes = group(regRows, (r) => resolveService(r.li).service)
+        .map(([svc, svcRows]) => node(`svc:${svc}`, svc, svcRows, serviceChildren(svcRows, false), { isCompute: isCompute(svcRows) }))
+        .sort(byCostDesc);
+      return node(`reg:${reg}`, reg, regRows, svcNodes, { isCompute: isCompute(regRows) });
+    });
+  } else {
+    top = group(rows, (r) => resolveService(r.li).service).map(([svc, svcRows]) =>
+      node(`svc:${svc}`, svc, svcRows, serviceChildren(svcRows, true), { isCompute: isCompute(svcRows) })
+    );
+  }
+  return top.filter((n) => n.cost >= 0.01 || n.savings > 0).sort(byCostDesc);
+}
+
+function Stat({ label, value, highlight, small, sub }) {
   return (
     <div className="disc-main">
       <div className="disc-label">{label}</div>
+      {sub && <div className="disc-sub">{sub}</div>}
       <div className={`disc-value ${highlight === "gold" ? "gold" : highlight ? "green" : ""} ${small ? "sm" : ""}`}>
         {value}
       </div>
