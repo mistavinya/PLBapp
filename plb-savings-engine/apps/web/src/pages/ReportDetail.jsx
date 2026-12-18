@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Loader2, AlertTriangle, FileOutput } from "lucide-react";
-import { getReport, getLineItems, getRecommendation } from "../api/client.js";
+import { ArrowLeft, Loader2, AlertTriangle, FileOutput, RefreshCw } from "lucide-react";
+import { getReport, getLineItems, getRecommendation, retryReport } from "../api/client.js";
 import ReportView from "../components/ReportView.jsx";
 
 const ACTIVE_STATUSES = new Set(["uploaded", "parsing"]);
@@ -34,6 +34,24 @@ export default function ReportDetail() {
   const [recommendation, setRecommendation] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [reparsing, setReparsing] = useState(false);
+
+  async function reparse() {
+    if (
+      !window.confirm(
+        "Re-parse this bill? This runs Amazon Textract and the pricing lookups again and replaces the current line items and recommendation (the 1-Yr/3-Yr discount % goes back to the default)."
+      )
+    )
+      return;
+    setReparsing(true);
+    try {
+      setReport(await retryReport(id)); // status becomes "uploaded"; the polling effect takes over
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setReparsing(false);
+    }
+  }
 
   async function load() {
     try {
@@ -89,6 +107,11 @@ export default function ReportDetail() {
           <a href={report.fileUrl} target="_blank" rel="noreferrer" className="btn btn-o">
             View original bill
           </a>
+          {(report.status === "parsed" || report.status === "failed") && (
+            <button className="btn btn-o" onClick={reparse} disabled={reparsing} title="Re-run Textract and pricing for this bill">
+              <RefreshCw size={14} /> {reparsing ? "Starting…" : "Reparse"}
+            </button>
+          )}
           {report.status === "parsed" && (
             <button className="btn btn-p" onClick={() => window.print()}>
               <FileOutput size={14} /> Generate Report (PDF)

@@ -1,4 +1,4 @@
--- PLB Savings Engine — v1 Database Schema (PostgreSQL)
+﻿-- PLB Savings Engine — v1 Database Schema (PostgreSQL)
 -- Designed to satisfy the auditability requirement from the source requirements doc:
 -- "The system must retain the original recommended values and the modified values
 --  for audit and approval purposes."
@@ -68,6 +68,7 @@ CREATE TABLE billing_reports (
     compute_growth_trend_pct NUMERIC(6,2),                -- MoM % change for the bill's highest-spend service, read off
                                                            -- the same summary page — only trusted when that service is EC2;
                                                            -- drives the growth-trajectory term rule in the recommendation engine
+    tax_by_service          JSONB,                        -- [{service, postTax, preTax, tax}] from the bill's "Taxes by service" table; NULL if not found
     billing_entity_region   VARCHAR(50),                  -- invoicing entity's region (e.g. "EMEA" from "Amazon Web
                                                            -- Services EMEA SARL"), not the AWS resource region
     status               VARCHAR(20) NOT NULL DEFAULT 'uploaded'

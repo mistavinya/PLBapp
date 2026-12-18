@@ -1,4 +1,4 @@
-// Turns Textract Blocks into structured bill_line_items rows.
+﻿// Turns Textract Blocks into structured bill_line_items rows.
 //
 // Ported from a Python prototype validated against the real sample bill (Stemz Global FZCO,
 // Oct 2026) on 16 Dec — EC2 Linux/Windows/SQL totals matched the previously-verified figures
@@ -256,4 +256,64 @@ function inferCategory(serviceName) {
     if (keywords.some((kw) => serviceName.includes(kw))) return category;
   }
   return "other";
+}
+
+// ---------------------------------------------------------------------------------------
+// "Taxes by service" — the table near the end of an AWS bill with, per service:
+//   Service name | Post-tax charges | Pre-tax charges | Taxes
+// e.g. "Elastic Compute Cloud  USD 9,692.74  USD 9,231.18  USD 461.56". This is the bill's own
+// post-tax amount per service, so the UI doesn't have to estimate it from a global tax rate.
+// ---------------------------------------------------------------------------------------
+
+function parseAmount(s) {
+  const m = /([\d,]+\.\d+)/.exec(s || "");
+  return m ? parseFloat(m[1].replace(/,/g, "")) : null;
+}
+
+const norm = (s) => (s || "").toLowerCase().replace(/[^a-z]/g, "");
+
+/**
+ * @returns {{service: string, postTax: number, preTax: number, tax: number|null}[]} empty array
+ *   if the bill has no recognisable "Taxes by service" table (callers must show "—", not guess).
+ */
+export function extractTaxByService(blocks) {
+  const byId = new Map(blocks.map((b) => [b.Id, b]));
+  const out = [];
+  const seen = new Set();
+  const push = (service, postTax, preTax, tax) => {
+    const name = (service || "").trim();
+    if (!name || /total\s*tax/i.test(name) || postTax == null || preTax == null || seen.has(norm(name))) return;
+    seen.add(norm(name));
+    out.push({ service: name, postTax, preTax, tax: tax ?? Math.round((postTax - preTax) * 100) / 100 });
+  };
+
+  // 1) Textract TABLE whose header has Service name / Post-tax / Pre-tax columns.
+  for (const table of blocks.filter((b) => b.BlockType === "TABLE")) {
+    const rows = tableRows(table, byId);
+    if (rows.length < 2) continue;
+    const header = rows[0].map(norm);
+    const nameCol = header.findIndex((h) => h.includes("servicename"));
+    const postCol = header.findIndex((h) => h.includes("posttax"));
+    const preCol = header.findIndex((h) => h.includes("pretax"));
+    if (nameCol < 0 || postCol < 0 || preCol < 0) continue;
+    const taxCol = header.findIndex((h) => h === "taxes" || h === "tax");
+    for (const row of rows.slice(1)) {
+      push(row[nameCol], parseAmount(row[postCol]), parseAmount(row[preCol]), taxCol >= 0 ? parseAmount(row[taxCol]) : null);
+    }
+  }
+  if (out.length > 0) return out;
+
+  // 2) Fallback: scan the running text after the "Taxes by service" heading.
+  const pages = [...new Set(blocks.map((b) => b.Page || 1))].sort((a, b) => a - b);
+  const text = wordTextForPages(blocks, new Set(pages));
+  const at = text.search(/Taxes\s*by\s*service/i);
+  if (at < 0) return out;
+  const re = /([A-Za-z][A-Za-z0-9 ()&.,\-]*?)\s*USD\s*([\d,]+\.\d+)\s*USD\s*([\d,]+\.\d+)\s*USD\s*([\d,]+\.\d+)/g;
+  let m;
+  const tail = text.slice(at);
+  while ((m = re.exec(tail))) {
+    const name = m[1].split(/\bTaxes\s+/).pop();
+    push(name, parseAmount(m[2]), parseAmount(m[3]), parseAmount(m[4]));
+  }
+  return out;
 }
